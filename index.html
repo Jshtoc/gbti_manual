@@ -385,6 +385,24 @@
       max-height: 88vh;
       overflow-y: auto;
       position: relative;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+    }
+    #text-modal-inner::-webkit-scrollbar, #reserve-modal-inner::-webkit-scrollbar,
+    #group-modal-inner::-webkit-scrollbar, #steam-modal-inner::-webkit-scrollbar { width: 6px; }
+    #text-modal-inner::-webkit-scrollbar-track, #reserve-modal-inner::-webkit-scrollbar-track,
+    #group-modal-inner::-webkit-scrollbar-track, #steam-modal-inner::-webkit-scrollbar-track {
+      background: transparent;
+      margin: 20px 0;
+    }
+    #text-modal-inner::-webkit-scrollbar-thumb, #reserve-modal-inner::-webkit-scrollbar-thumb,
+    #group-modal-inner::-webkit-scrollbar-thumb, #steam-modal-inner::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+    }
+    #text-modal-inner::-webkit-scrollbar-thumb:hover, #reserve-modal-inner::-webkit-scrollbar-thumb:hover,
+    #group-modal-inner::-webkit-scrollbar-thumb:hover, #steam-modal-inner::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.32);
     }
 
     #text-modal-inner h2, #reserve-modal-inner h2, #group-modal-inner h2, #steam-modal-inner h2 {
@@ -779,15 +797,28 @@
         <p>· 투표 제작 시 종료시간 '체크 해제' 필수!</p>
         <p>· 댓글에 게임 관련 정보(가격, 게임설명) 및 링크를 넣어주시면 모집이 용이합니다.</p>
       </div>
-      <div class="example-box bad" style="margin-top:16px;">
+      <div class="example-box" style="margin-top:16px; background:var(--bg); border:1px solid var(--border);">
+        <span class="example-label">📌 정기게임 규칙</span>
+        · 투표게임 외 스레드 생성 금지<br>
+        · 똑같은 정기게임 중복 참여 금지<br>
+        · 스팀게임 단발성 게임은 정예부터 생성 가능<br>
+        · 뉴비분들은 투표 참여, 개설된 방 이용해 주세요<br>
+        · <b>정기게임 호스트는 공작원 or 3개월 이상부터 개설 가능</b><br>
+        · 24시간 서버 풀 가동 금지 ► 시간 맞춰서 같이 즐기세요<br>
+        · 동일 정기게임 주 3회 이상 금지 ► 조율이 필요한 경우 보스에게 문의
+      </div>
+      <div class="example-box bad" style="margin-top:12px;">
         <span class="example-label">⚠️ 인원 안내</span>
         스팀 정기게임은 <b>5인 이하</b>로 진행해야 합니다.<br>
-        5인 이상의 인원으로 게임을 모집할 경우 <b>'91 아로'</b>님에게 문의해 주세요.
+        <b>6인 이상 게임</b>은 <b>토요일·일요일 21시 ~ 01시</b>에 개설 가능합니다.<br>
+        토요일 21시 ~ 01시에는 정기게임을 잡지 않습니다 (8인 이상 게임 시간).<br>
+        그 외 시간에 5인 이상의 인원으로 게임을 모집할 경우 <b>'91 아로'</b>님에게 문의해 주세요.
       </div>
       <div class="example-box bad" style="margin-top:12px;">
         <span class="example-label">⚠️ 플레이타임 안내</span>
-        <b>기본 2시간 이상 플레이는 염두에 두셔야 합니다.</b><br>
-        그 외적으로 짧은 플레이타임, 즉 <b>'환불런 또는 개인사정'</b> 일시 따로 명시하거나 같이하는 구성원들에게 공지해주세요.
+        <b>기본 2시간 이상 플레이는 염두에 두고 투표해 주세요.</b><br>
+        그 외적으로 짧은 플레이타임, 즉 <b>'환불런 또는 개인사정'</b> 일시 따로 명시하거나 같이하는 구성원들에게 공지해주세요.<br>
+        멀미가 있는 유저는 테스트 후 참여해 주세요.
       </div>
       <button class="menu-item" style="margin-top:6px;" onclick="closeSteamModal(); openZoom('steam.png')">
         <span class="menu-body"><span class="menu-title">투표 예시 이미지 보기</span></span>
