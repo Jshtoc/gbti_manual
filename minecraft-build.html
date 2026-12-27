@@ -28,6 +28,7 @@
       --border-hover: rgba(237,237,232,0.34);
       --accent:    #FF3D00;
       --radius:    18px;
+      --gutter:    clamp(16px, 2vw, 32px);
     }
 
     html { scroll-behavior: smooth; }
@@ -37,7 +38,7 @@
       color: var(--fg);
       font-family: 'Inter', 'Noto Sans KR', system-ui, sans-serif;
       min-height: 100vh;
-      padding: 0 16px 80px;
+      padding: 0 var(--gutter) 80px;
       word-break: keep-all;
       overflow-wrap: anywhere;
     }
@@ -55,9 +56,8 @@
       z-index: 1;
     }
 
-    .container { max-width: 840px; margin: 0 auto; }
 
-    .hero { padding: 64px 0 40px; }
+    .hero { padding: 48px 0 32px; }
     .hero h1 {
       font-size: clamp(34px, 8vw, 56px);
       font-weight: 900;
@@ -73,8 +73,8 @@
       z-index: 2;
       display: flex;
       gap: 8px;
-      margin: 0 -16px 24px;
-      padding: 12px 16px;
+      margin: 0 calc(var(--gutter) * -1) 24px;
+      padding: 12px var(--gutter);
       background: var(--bg);
       border-bottom: 1px solid var(--border);
       overflow-x: auto;
@@ -95,6 +95,37 @@
     }
     .toc a:hover { border-color: var(--border-hover); }
 
+    .layout { display: grid; gap: 40px; }
+    .layout > * { min-width: 0; }
+    .board { display: grid; gap: 12px; align-content: start; }
+    .board section {
+      padding: 18px 20px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .board h2 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+    .board ul { padding-left: 18px; font-size: 14px; line-height: 1.65; }
+    .board li + li { margin-top: 6px; }
+    .board li::marker { color: var(--muted); }
+    .board .done { color: var(--muted); text-decoration: line-through; }
+    .board p { font-size: 14px; color: var(--muted); }
+
+    /* 넓은 화면: 게시판을 우측에 고정 */
+    @media (min-width: 1000px) {
+      .layout { grid-template-columns: minmax(0, 1fr) clamp(280px, 24vw, 380px); }
+      .board {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: start;
+        position: sticky;
+        top: 88px;
+        max-height: calc(100vh - 104px);
+        overflow-y: auto;
+      }
+      #builds { grid-column: 1; grid-row: 1; }
+    }
+
     .build { scroll-margin-top: 88px; }
     .build + .build { margin-top: 80px; }
     .build h2 {
@@ -107,7 +138,7 @@
 
     .part { margin-top: 32px; }
     .part h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
-    .concept { font-size: 15px; line-height: 1.75; white-space: pre-line; }
+    .concept { max-width: 70ch; font-size: 15px; line-height: 1.75; white-space: pre-line; }
     .empty {
       padding: 14px 18px;
       border: 1px dashed var(--border-hover);
@@ -119,7 +150,7 @@
     .concept + .plans { margin-top: 16px; }
     .links { margin-top: 16px; list-style: none; font-size: 14px; line-height: 1.6; }
     .links a { display: inline-block; padding: 6px 0; color: var(--fg); text-underline-offset: 4px; }
-    .plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+    .plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
     .plans a {
       display: block;
       background: var(--bg2);
@@ -173,13 +204,16 @@
   </style>
 </head>
 <body>
-  <main class="container">
+  <main>
     <header class="hero">
       <h1>마크 2팀 건축 설계 참고 페이지</h1>
       <p>건축 컨셉과 도안, 필요한 재료를 모아두는 곳이에요.</p>
     </header>
     <nav class="toc" id="toc" aria-label="건축 목록" hidden></nav>
-    <div id="builds"></div>
+    <div class="layout">
+      <aside class="board" id="board" aria-label="2팀 게시판"></aside>
+      <div id="builds"></div>
+    </div>
   </main>
 
   <dialog id="viewer" aria-label="이미지 크게 보기">
@@ -189,7 +223,15 @@
   </dialog>
 
   <script>
-    /* ── 기록은 여기만 수정하면 됩니다. 건축을 추가하려면 { } 블록을 하나 더 넣으세요. ──
+    /* ── 우측 게시판. 한 줄에 하나씩 '내용' 을 추가하세요. ──
+       끝난 일은 { text: '내용', done: true } 로 바꾸면 취소선이 그어집니다. */
+    const BOARD = [
+      { title: '2팀 전달사항', empty: '아직 전달사항이 없어요.', items: [] },
+      { title: '현재 진행상황', empty: '아직 적힌 진행상황이 없어요.', items: [] },
+      { title: '해야할 것', empty: '아직 정해진 할 일이 없어요.', items: [] },
+    ];
+
+    /* ── 건축 기록은 여기만 수정하면 됩니다. 건축을 추가하려면 { } 블록을 하나 더 넣으세요. ──
        concept   : 컨셉 설명. 줄바꿈은 \n
        refs      : 컨셉 참고 이미지. { src: 'builds/sky-island.jpg', caption: '설명 (없으면 빈칸)' }
        links     : 참고 링크.    { url: 'https://...', label: '표시할 이름' }
@@ -296,6 +338,16 @@
     const conceptHtml = b =>
       (b.concept ? `<p class="concept">${esc(b.concept)}</p>` : '') +
       imagesHtml(b.refs, b.title, '참고 이미지') + linksHtml(b.links);
+
+    const boardItemHtml = item => typeof item === 'string'
+      ? `<li>${esc(item)}</li>`
+      : `<li${item.done ? ' class="done"' : ''}>${esc(item.text)}</li>`;
+
+    document.getElementById('board').innerHTML = BOARD.map(s => `
+      <section>
+        <h2>${esc(s.title)}</h2>
+        ${s.items.length ? `<ul>${s.items.map(boardItemHtml).join('')}</ul>` : `<p>${s.empty}</p>`}
+      </section>`).join('');
 
     document.getElementById('builds').innerHTML = BUILDS.map((b, i) => `
       <article class="build" id="build-${i + 1}">
