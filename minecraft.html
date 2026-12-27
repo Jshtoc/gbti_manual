@@ -1,0 +1,2161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>마인크래프트 다이아 시세표 | GBTI</title>
+  <meta name="description" content="GBTI 마인크래프트 서버의 전체 아이템 다이아 시세표" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jshtoc.github.io/gbti_manual/minecraft.html" />
+  <meta property="og:title" content="마인크래프트 다이아 시세표 | GBTI" />
+  <meta property="og:description" content="GBTI 마인크래프트 서버의 전체 아이템 다이아 시세표" />
+  <meta property="og:image" content="https://jshtoc.github.io/gbti_manual/og-image.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    [hidden] { display: none !important; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0C0C0B;
+      --bg2:       #141413;
+      --fg:        #EDEDE8;
+      --muted:     #93938F;
+      --border:    rgba(237,237,232,0.10);
+      --border-hover: rgba(237,237,232,0.34);
+      --accent:    #FF3D00;
+      --accent2:   #FF7A5C;
+      --good:      #00C96B;
+      --good2:     #6EE7B7;
+      --radius:    18px;
+      --transition: 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: 'Inter', 'Noto Sans KR', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 16px 60px;
+      position: relative;
+      overflow-x: clip;
+    }
+
+    ::selection { background: var(--accent); color: #fff; }
+
+    /* film-grain texture overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .container { align-items: stretch; max-width: 1040px; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    .back {
+      align-self: flex-start;
+      margin-top: 24px;
+      padding: 10px 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .back:hover { color: var(--fg); }
+
+    .hero { padding: 28px 0 28px; }
+    .hero h1 {
+      font-size: clamp(38px, 10vw, 64px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      word-break: keep-all;
+      margin-bottom: 18px;
+    }
+    .hero p { font-size: 14px; font-weight: 500; line-height: 1.65; color: var(--muted); word-break: keep-all; }
+
+    h2 {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 span { font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+    section { margin-bottom: 44px; scroll-margin-top: 130px; }
+
+    /* ─── 검색 · 분류 ─── */
+    .tools {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--bg);
+      padding: 12px 0;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .search {
+      width: 100%;
+      height: 48px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg2);
+      color: var(--fg);
+      font: 500 16px 'Inter', 'Noto Sans KR', system-ui, sans-serif;
+    }
+    .search::placeholder { color: var(--muted); }
+    .search:focus-visible, .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 3px 3px; margin: 0 -3px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: none;
+      color: var(--muted);
+      font: 600 13px 'Inter', 'Noto Sans KR', system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--border-hover); color: var(--fg); }
+    .chip[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+    @media (min-width: 720px) { .chips { flex-wrap: wrap; } }
+
+    /* ─── 아이템 ─── */
+    .items { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px; }
+    .item {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 158px;
+    }
+    .slot { width: 64px; height: 64px; border-radius: 10px; background: #484842; display: grid; place-items: center; }
+    .slot svg { width: 48px; height: 48px; }
+    .name { flex: 1; margin: 10px 0 6px; font-size: 13px; font-weight: 600; line-height: 1.4; color: #B9B9B4; word-break: keep-all; overflow-wrap: anywhere; }
+    .price { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .price svg { width: 17px; height: 17px; }
+    .price b { font-size: 17px; font-weight: 700; }
+    .price.none { color: var(--muted); }
+    .empty { padding: 40px 0 80px; font-size: 14px; color: var(--muted); }
+    @media (max-width: 400px) { .items { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="s0" viewBox="0 0 48 48"><path fill="#E3D3A8" d="M5 9l12-3 14 4 12-3v32l-12 3-14-4-12 3z"/><path fill="var(--a)" d="M10 14l10-1 6 6-3 8-8 1-6-6z"/><path fill="#000" opacity="0.08" d="M17 6l14 4v32l-14-4z"/><path fill="none" stroke="#C43B31" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M31 24l6 6M37 24l-6 6"/></symbol>
+    <symbol id="s1" viewBox="0 0 48 48"><path fill="var(--a)" d="M3 21h42l-6 15H9z"/><path fill="#000" opacity="0.25" d="M7 31h34l-2 5H9z"/><path fill="var(--a)" d="M8 21l4-5h24l4 5z"/><path fill="#000" opacity="0.45" d="M8 21l4-5h24l4 5z"/><path fill="none" stroke="#6B4A29" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M34 8L20 33"/></symbol>
+    <symbol id="s2" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 19L34 24.0 24.0 29.0 14 24.0z"/><path fill="#fff" opacity="0.16" d="M24.0 19L34 24.0 24.0 29.0 14 24.0z"/><path fill="var(--a)" d="M14 24.0L24.0 29.0v7L14 31.0z"/><path fill="#000" opacity="0.12" d="M14 24.0L24.0 29.0v7L14 31.0z"/><path fill="var(--a)" d="M34 24.0L24.0 29.0v7L34 31.0z"/><path fill="#000" opacity="0.36" d="M34 24.0L24.0 29.0v7L34 31.0z"/></symbol>
+    <symbol id="s3" viewBox="0 0 48 48"><rect x="16" y="8" width="17" height="14" rx="1" fill="#B07B3C"/><rect x="23" y="13" width="3" height="4" rx="0" fill="#D8D8D5"/><path fill="var(--a)" d="M3 21h42l-6 15H9z"/><path fill="#000" opacity="0.25" d="M7 31h34l-2 5H9z"/></symbol>
+    <symbol id="s4" viewBox="0 0 48 48"><rect x="12" y="3" width="24" height="42" rx="1" fill="var(--a)"/><path fill="#000" opacity="0.28" d="M16 7h7v11h-7zM25 7h7v11h-7zM16 22h7v18h-7zM25 22h7v18h-7z"/><circle cx="32.5" cy="21" r="1.7" fill="#EEE"/></symbol>
+    <symbol id="s5" viewBox="0 0 48 48"><rect x="4" y="15" width="40" height="5" rx="0" fill="var(--a)"/><rect x="4" y="27" width="40" height="5" rx="0" fill="var(--a)"/><path fill="#000" opacity="0.25" d="M4 18h40v2H4zM4 30h40v2H4z"/><rect x="9" y="7" width="7" height="35" rx="1" fill="var(--a)"/><rect x="32" y="7" width="7" height="35" rx="1" fill="var(--a)"/><path fill="#000" opacity="0.25" d="M14 7h2v35h-2zM37 7h2v35h-2z"/></symbol>
+    <symbol id="s6" viewBox="0 0 48 48"><rect x="5" y="9" width="6" height="32" rx="1" fill="var(--a)"/><rect x="37" y="9" width="6" height="32" rx="1" fill="var(--a)"/><rect x="11" y="14" width="26" height="5" rx="0" fill="var(--a)"/><rect x="11" y="28" width="26" height="5" rx="0" fill="var(--a)"/><rect x="20" y="14" width="8" height="19" rx="0" fill="var(--a)"/><path fill="#000" opacity="0.25" d="M11 17h26v2H11zM11 31h26v2H11zM26 14h2v19h-2z"/></symbol>
+    <symbol id="s7" viewBox="0 0 48 48"><path fill="none" stroke="#9A9A9A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 6v11M36 6v11"/><rect x="8" y="3" width="32" height="4" rx="0" fill="var(--a)"/><rect x="6" y="17" width="36" height="22" rx="1" fill="var(--a)"/><path fill="#000" opacity="0.25" d="M6 36h36v3H6z"/><path fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M11 24h26M11 30h18" opacity=".4"/></symbol>
+    <symbol id="s8" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="#fff" opacity="0.16" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="var(--a)" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="#000" opacity="0.12" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="var(--a)" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="#000" opacity="0.36" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="var(--b)" d="M11 18q5 0 5 5-5 0-5-5z"/><path fill="var(--b)" d="M17 27q5 0 5 6-5-1-5-6z"/><path fill="var(--b)" d="M9 28q4 0 5 5-5-1-5-5z"/><path fill="var(--b)" d="M37 18q-5 0-5 5 5 0 5-5z"/><path fill="var(--b)" d="M31 27q-5 0-5 6 5-1 5-6z"/><path fill="var(--b)" d="M39 27q-4 0-5 5 5 0 5-5z"/><path fill="var(--b)" d="M20 11q5-3 8 1-5 3-8-1z"/></symbol>
+    <symbol id="s9" viewBox="0 0 48 48"><path fill="var(--a)" d="M14 10l24 8v19l-24-8z"/><path fill="#000" opacity="0.25" d="M14 22l24 8v7l-24-8z"/><path fill="none" stroke="#000" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M22 17l12 4M20 24l15 5" opacity=".35"/><ellipse cx="14" cy="19.5" rx="7.5" ry="9.5" fill="var(--b)"/><g fill="none" stroke="#000" stroke-width="1.200" opacity=".35"><ellipse cx="14" cy="19.500" rx="5" ry="6.500"/><ellipse cx="14" cy="19.500" rx="2.200" ry="3"/></g></symbol>
+    <symbol id="s10" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="#fff" opacity="0.16" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="var(--a)" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="#000" opacity="0.12" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="var(--a)" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="#000" opacity="0.36" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="none" stroke="#000" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M7 20l17 8.500L41 20M7 27l17 8.500L41 27M15.500 9.500l17 8.500" opacity=".35"/></symbol>
+    <symbol id="s11" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 18L42 27.0 24.0 36.0 6 27.0z"/><path fill="#fff" opacity="0.16" d="M24.0 18L42 27.0 24.0 36.0 6 27.0z"/><path fill="var(--a)" d="M6 27.0L24.0 36.0v4L6 31.0z"/><path fill="#000" opacity="0.12" d="M6 27.0L24.0 36.0v4L6 31.0z"/><path fill="var(--a)" d="M42 27.0L24.0 36.0v4L42 31.0z"/><path fill="#000" opacity="0.36" d="M42 27.0L24.0 36.0v4L42 31.0z"/></symbol>
+    <symbol id="s12" viewBox="0 0 48 48"><path fill="none" stroke="#7A5532" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 43V22"/><path fill="var(--a)" d="M24 27C12 27 9 19 10 12c9 0 14 5 14 15z"/><path fill="var(--a)" d="M24 24c0-11 5-17 14-18 1 9-4 17-14 18z"/><path fill="#000" opacity="0.18" d="M24 24c0-11 5-17 14-18-3 8-6 13-14 18z"/></symbol>
+    <symbol id="s13" viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="32" rx="1" fill="var(--a)"/><path fill="#000" opacity="0.45" d="M9 12h30v18H9z"/><rect x="12" y="17" width="6" height="13" rx="0" fill="#B8604A"/><rect x="19" y="14" width="5" height="16" rx="0" fill="#5C86A8"/><rect x="29" y="19" width="7" height="11" rx="0" fill="#D9B45A"/><path fill="#000" opacity="0.25" d="M5 36h38v4H5z"/></symbol>
+    <symbol id="s14" viewBox="0 0 48 48"><rect x="21.5" y="28" width="5" height="16" rx="0" fill="#8A6238"/><rect x="6" y="8" width="36" height="21" rx="1" fill="var(--a)"/><path fill="#000" opacity="0.25" d="M6 26h36v3H6z"/><path fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M11 14h26M11 20h18" opacity=".4"/></symbol>
+    <symbol id="s15" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 15L41 23.5 24.0 32.0 7 23.5z"/><path fill="#fff" opacity="0.16" d="M24.0 15L41 23.5 24.0 32.0 7 23.5z"/><path fill="var(--a)" d="M7 23.5L24.0 32.0v9L7 32.5z"/><path fill="#000" opacity="0.12" d="M7 23.5L24.0 32.0v9L7 32.5z"/><path fill="var(--a)" d="M41 23.5L24.0 32.0v9L41 32.5z"/><path fill="#000" opacity="0.36" d="M41 23.5L24.0 32.0v9L41 32.5z"/></symbol>
+    <symbol id="s16" viewBox="0 0 48 48"><path fill="var(--a)" d="M7 24l8.500-4 17 8.500-8.500 4z"/><path fill="var(--a)" d="M15.500 10L24 5.800 41 14.300 32.500 18.500z"/><path fill="#fff" opacity="0.16" d="M15.500 10L24 5.800 41 14.300 32.500 18.500zM7 24l8.500-4 17 8.500-8.500 4z"/><path fill="var(--a)" d="M15.500 10l17 8.500v10l-17-8.500zM7 24l17 8.500v9.500L7 33.500z"/><path fill="#000" opacity="0.12" d="M15.500 10l17 8.500v10l-17-8.500zM7 24l17 8.500v9.500L7 33.500z"/><path fill="var(--a)" d="M41 14.300l-8.500 4.200v10L24 32.500V42l17-8.500z"/><path fill="#000" opacity="0.36" d="M41 14.300l-8.500 4.200v10L24 32.500V42l17-8.500z"/></symbol>
+    <symbol id="s17" viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="34" rx="1" fill="var(--a)"/><path fill="#000" opacity="0.35" d="M12 12h10v10H12zM26 12h10v10H26zM12 26h10v10H12zM26 26h10v10H26z"/></symbol>
+    <symbol id="s18" viewBox="0 0 48 48"><rect x="8" y="7" width="32" height="4" rx="0" fill="#8A6238"/><rect x="8" y="17" width="32" height="4" rx="0" fill="#8A6238"/><rect x="8" y="27" width="32" height="4" rx="0" fill="#8A6238"/><rect x="8" y="37" width="32" height="4" rx="0" fill="#8A6238"/><rect x="12" y="3" width="4" height="42" rx="0" fill="var(--a)"/><rect x="32" y="3" width="4" height="42" rx="0" fill="var(--a)"/><rect x="22" y="3" width="4" height="42" rx="0" fill="var(--b)"/></symbol>
+    <symbol id="s19" viewBox="0 0 48 48"><path fill="var(--a)" d="M24 5c8 0 14 13 14 22s-6 16-14 16-14-7-14-16S16 5 24 5z"/><path fill="#fff" opacity="0.35" d="M16 22c0-6 3-11 6-13-2 5-3 9-3 14z"/><circle cx="20" cy="30" r="2.5" fill="var(--b)"/><circle cx="29" cy="20" r="2.5" fill="var(--b)"/><circle cx="30" cy="33" r="3" fill="var(--b)"/><circle cx="23" cy="18" r="1.8" fill="var(--b)"/></symbol>
+    <symbol id="s20" viewBox="0 0 48 48"><path fill="none" stroke="#4F8A45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M24 44V22"/><path fill="#4F8A45" d="M24 36c-7 0-9-4-9-7 6 0 9 3 9 7z"/><circle cx="24" cy="8" r="5.5" fill="var(--a)"/><circle cx="32" cy="13.5" r="5.5" fill="var(--a)"/><circle cx="29" cy="22" r="5.5" fill="var(--a)"/><circle cx="19" cy="22" r="5.5" fill="var(--a)"/><circle cx="16" cy="13.5" r="5.5" fill="var(--a)"/><circle cx="24" cy="15.5" r="4" fill="var(--b)"/></symbol>
+    <symbol id="s21" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="#fff" opacity="0.16" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="var(--a)" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="#000" opacity="0.12" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="var(--a)" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="#000" opacity="0.36" d="M41 13.5L24.0 22.0v20L41 33.5z"/></symbol>
+    <symbol id="s22" viewBox="0 0 48 48"><path fill="var(--a)" d="M20 40l-3-24 7-12 7 12-3 24z"/><path fill="#000" opacity="0.22" d="M24 4l7 12-3 24h-4z"/><path fill="var(--a)" d="M14 41L6 24l5-6 8 14zM34 41l8-17-5-6-8 14z"/><path fill="#fff" opacity="0.25" d="M11 18l8 14-2 5z"/></symbol>
+    <symbol id="s23" viewBox="0 0 48 48"><path fill="var(--a)" d="M14 42l-4-14L22 6l8 10-4 26z"/><path fill="#fff" opacity="0.3" d="M10 28L22 6l-2 22-6 14z"/><path fill="var(--a)" d="M30 42l-2-12 8-10 4 8-4 14z"/><path fill="#000" opacity="0.25" d="M36 20l4 8-4 14-2-12z"/></symbol>
+    <symbol id="s24" viewBox="0 0 48 48"><path fill="var(--a)" d="M12.0 20L21 24.5 12.0 29.0 3 24.5z"/><path fill="#fff" opacity="0.16" d="M12.0 20L21 24.5 12.0 29.0 3 24.5z"/><path fill="var(--a)" d="M3 24.5L12.0 29.0v14L3 38.5z"/><path fill="#000" opacity="0.12" d="M3 24.5L12.0 29.0v14L3 38.5z"/><path fill="var(--a)" d="M21 24.5L12.0 29.0v14L21 38.5z"/><path fill="#000" opacity="0.36" d="M21 24.5L12.0 29.0v14L21 38.5z"/><path fill="var(--a)" d="M36.0 20L45 24.5 36.0 29.0 27 24.5z"/><path fill="#fff" opacity="0.16" d="M36.0 20L45 24.5 36.0 29.0 27 24.5z"/><path fill="var(--a)" d="M27 24.5L36.0 29.0v14L27 38.5z"/><path fill="#000" opacity="0.12" d="M27 24.5L36.0 29.0v14L27 38.5z"/><path fill="var(--a)" d="M45 24.5L36.0 29.0v14L45 38.5z"/><path fill="#000" opacity="0.36" d="M45 24.5L36.0 29.0v14L45 38.5z"/><path fill="var(--a)" d="M24.0 5L34 10.0 24.0 15.0 14 10.0z"/><path fill="#fff" opacity="0.16" d="M24.0 5L34 10.0 24.0 15.0 14 10.0z"/><path fill="var(--a)" d="M14 10.0L24.0 15.0v28L14 38.0z"/><path fill="#000" opacity="0.12" d="M14 10.0L24.0 15.0v28L14 38.0z"/><path fill="var(--a)" d="M34 10.0L24.0 15.0v28L34 38.0z"/><path fill="#000" opacity="0.36" d="M34 10.0L24.0 15.0v28L34 38.0z"/></symbol>
+    <symbol id="s25" viewBox="0 0 48 48"><path fill="var(--a)" d="M8 12l17-7 16 9-3 19-13 9-15-7z"/><path fill="#000" opacity="0.15" d="M41 14l-3 19-13 9 3-20z"/><path fill="none" stroke="var(--b)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M18 18q6-5 11 0t-4 9-9 1"/></symbol>
+    <symbol id="s26" viewBox="0 0 48 48"><path fill="var(--a)" d="M4 9h40v9H33v8h-4v7h9v8H10v-8h9v-7h-4v-8H4z"/><path fill="#000" opacity="0.3" d="M4 15h40v3H4zM10 38h28v3H10z"/></symbol>
+    <symbol id="s27" viewBox="0 0 48 48"><path fill="none" stroke="#6B4A29" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M24 14q0-6 5-9"/><path fill="var(--a)" d="M24 14c-5-4-17-2-17 11 0 10 7 18 12 18 3 0 3-1 5-1s2 1 5 1c5 0 12-8 12-18 0-13-12-15-17-11z"/><path fill="#5C9A4A" d="M27 10q5-6 11-3-4 6-11 3z"/><path fill="#fff" opacity="0.4" d="M12 24c0-5 3-7 6-7-2 2-4 5-4 9z"/></symbol>
+    <symbol id="s28" viewBox="0 0 48 48"><path fill="var(--a)" d="M24 5l16 9v19l-16 10L8 33V14z"/><path fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M24 13l9 5v11l-9 6-9-6V18z" opacity=".25"/></symbol>
+    <symbol id="s29" viewBox="0 0 48 48"><path fill="none" stroke="#6B4A29" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M24 8v32M12 18h24M17 32h14"/><circle cx="24" cy="8" r="4" fill="#8A6238"/><rect x="11" y="39" width="26" height="4" rx="0" fill="#8A8A86"/></symbol>
+    <symbol id="s30" viewBox="0 0 48 48"><path fill="none" stroke="#9A7448" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M10 38l24-24"/><path fill="var(--a)" d="M42 6l-3 13-10-10z"/><path fill="#D8D8D5" d="M6 34l6-2 4 4-2 6-4-4zM10 38l-6 2 4 4z"/></symbol>
+    <symbol id="s31" viewBox="0 0 48 48"><path fill="none" stroke="#8E8E8C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M9 14C10 2 38 2 39 14"/><path fill="#C9C9C6" d="M7 14h34l-5 28H12z"/><path fill="#000" opacity="0.18" d="M24 14h17l-5 28H24z"/><ellipse cx="24" cy="14" rx="17" ry="5" fill="#8E8E8C"/><ellipse cx="24" cy="14.5" rx="14" ry="3.6" fill="var(--a)"/></symbol>
+    <symbol id="s32" viewBox="0 0 48 48"><path fill="none" stroke="#7A5532" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 42V26"/><circle cx="16" cy="24" r="9" fill="var(--a)"/><circle cx="32" cy="24" r="9" fill="var(--a)"/><circle cx="24" cy="16" r="10" fill="var(--a)"/><circle cx="18" cy="20" r="2.5" fill="var(--b)"/><circle cx="29" cy="15" r="2.5" fill="var(--b)"/><circle cx="32" cy="26" r="2.5" fill="var(--b)"/><circle cx="22" cy="28" r="2.5" fill="var(--b)"/></symbol>
+    <symbol id="s33" viewBox="0 0 48 48"><path fill="var(--a)" d="M9 28C7 18 17 8 27 9s15 9 13 18-10 14-18 14S10 36 9 28z"/><circle cx="17" cy="24" r="1.5" fill="var(--b)"/><circle cx="24" cy="16" r="1.5" fill="var(--b)"/><circle cx="31" cy="24" r="1.5" fill="var(--b)"/><circle cx="22" cy="33" r="1.5" fill="var(--b)"/><circle cx="33" cy="31" r="1.5" fill="var(--b)"/></symbol>
+    <symbol id="s34" viewBox="0 0 48 48"><rect x="11" y="10" width="5" height="35" rx="2" fill="var(--a)"/><path fill="#000" opacity="0.25" d="M11 19h5v2h-5zM11 30h5v2h-5z"/><rect x="21" y="4" width="5" height="41" rx="2" fill="var(--a)"/><path fill="#000" opacity="0.25" d="M21 13h5v2h-5zM21 24h5v2h-5z"/><rect x="31" y="13" width="5" height="32" rx="2" fill="var(--a)"/><path fill="#000" opacity="0.25" d="M31 22h5v2h-5zM31 33h5v2h-5z"/><path fill="none" stroke="var(--b)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M26 12l8-5M16 20l-8-5"/></symbol>
+    <symbol id="s35" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="#fff" opacity="0.16" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="var(--a)" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="#000" opacity="0.12" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="var(--a)" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="#000" opacity="0.36" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="none" stroke="#000" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M15.500 17.800v20M32.500 17.800v20M7 23.500L24 32l17-8.500M15.500 9.500l17 8.500M32.500 9.500l-17 8.500" opacity=".35"/></symbol>
+    <symbol id="s36" viewBox="0 0 48 48"><rect x="9" y="5" width="30" height="38" rx="3" fill="var(--a)"/><path fill="#000" opacity="0.5" d="M9 11h30v4H9zM9 33h30v4H9z"/><path fill="none" stroke="#000" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" d="M17 15v18M24 15v18M31 15v18" opacity=".35"/></symbol>
+    <symbol id="s37" viewBox="0 0 48 48"><g opacity=".45"><path fill="var(--a)" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="#fff" opacity="0.16" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="var(--a)" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="#000" opacity="0.12" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="var(--a)" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="#000" opacity="0.36" d="M41 13.5L24.0 22.0v20L41 33.5z"/></g><path fill="none" stroke="var(--a)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M24 5l17 8.500v20L24 42 7 33.500v-20zM7 13.500L24 22l17-8.500M24 22v20"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21l5 9" opacity=".6"/></symbol>
+    <symbol id="s38" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="#fff" opacity="0.16" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="var(--a)" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="#000" opacity="0.12" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="var(--a)" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="#000" opacity="0.36" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="none" stroke="#000" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M12 16v19M17 18.500v19M31 18.500v19M36 16v19" opacity=".3"/><path fill="var(--b)" d="M24 9l9 4.500-9 4.500-9-4.500z"/></symbol>
+    <symbol id="s39" viewBox="0 0 48 48"><g opacity=".4"><path fill="#CFEAF0" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="#fff" opacity="0.16" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="#CFEAF0" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="#000" opacity="0.12" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="#CFEAF0" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="#000" opacity="0.36" d="M41 13.5L24.0 22.0v20L41 33.5z"/></g><path fill="#2B2B2E" d="M12 33l12 6 12-6v3l-12 6-12-6z"/><path fill="var(--a)" d="M24 14l8 8-8 10-8-10z"/><path fill="#fff" opacity="0.5" d="M24 14l-8 8 8 2z"/></symbol>
+    <symbol id="s40" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="#fff" opacity="0.16" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="var(--a)" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="#000" opacity="0.12" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="var(--a)" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="#000" opacity="0.36" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M12 17l3 6-3 4 5 7M36 17l-4 5 2 5-5 6M20 9l5 4" opacity=".45"/></symbol>
+    <symbol id="s41" viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="2" fill="var(--a)"/><path fill="#000" opacity="0.3" d="M10 11h28v11H10zM10 26h28v11H10z"/><rect x="21" y="15" width="6" height="3" rx="0" fill="var(--b)"/><rect x="21" y="30" width="6" height="3" rx="0" fill="var(--b)"/></symbol>
+    <symbol id="s42" viewBox="0 0 48 48"><path fill="var(--a)" d="M8 26C6 14 18 5 29 8s14 14 9 22-14 12-20 10S9 34 8 26z"/><path fill="var(--b)" d="M13 26c-1-8 7-14 14-12s9 9 6 14-9 8-13 7-6-4-7-9z"/><circle cx="23" cy="23" r="3" fill="#F0E8DC"/></symbol>
+    <symbol id="s43" viewBox="0 0 48 48"><path fill="var(--a)" d="M16 16c2-4 14-4 16 0 3 7-4 20-8 28-4-8-11-21-8-28z"/><path fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M19 22h5M25 29h4M21 34h3" opacity=".3"/><path fill="none" stroke="#5C9A4A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 15V4M22 15L15 6M26 15l7-9"/></symbol>
+    <symbol id="s44" viewBox="0 0 48 48"><ellipse cx="14" cy="14" rx="4.600" ry="3" transform="rotate(30 14 14)" fill="var(--a)"/><ellipse cx="28" cy="11" rx="4.600" ry="3" transform="rotate(-20 28 11)" fill="var(--b)"/><ellipse cx="20" cy="24" rx="4.600" ry="3" transform="rotate(10 20 24)" fill="var(--b)"/><ellipse cx="34" cy="22" rx="4.600" ry="3" transform="rotate(50 34 22)" fill="var(--a)"/><ellipse cx="12" cy="33" rx="4.600" ry="3" transform="rotate(-30 12 33)" fill="var(--a)"/><ellipse cx="26" cy="35" rx="4.600" ry="3" transform="rotate(25 26 35)" fill="var(--a)"/><ellipse cx="37" cy="34" rx="4.600" ry="3" transform="rotate(-10 37 34)" fill="var(--b)"/></symbol>
+    <symbol id="s45" viewBox="0 0 48 48"><ellipse cx="24" cy="21" rx="18" ry="6" fill="var(--b)"/><path fill="var(--a)" d="M5 21h38c0 11-7 19-19 19S5 32 5 21z"/><ellipse cx="24" cy="21" rx="16" ry="4" fill="var(--b)"/><path fill="#000" opacity="0.2" d="M8 30h32c-3 6-8 10-16 10S11 36 8 30z"/></symbol>
+    <symbol id="s46" viewBox="0 0 48 48"><path fill="none" stroke="#6B4A29" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M8 7h32"/><path fill="var(--a)" d="M24 9c9 0 11 8 11 18l5 9H8l5-9C13 17 15 9 24 9z"/><circle cx="24" cy="39" r="4" fill="var(--b)"/></symbol>
+    <symbol id="s47" viewBox="0 0 48 48"><path fill="var(--a)" d="M24 25L41 14C46 27 38 38 24 38S2 27 8 17s23-13 30-6z"/><path fill="none" stroke="#000" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M24 25L10 20M24 25l-8 10M24 25l9 10" opacity=".3"/></symbol>
+    <symbol id="s48" viewBox="0 0 48 48"><rect x="7" y="4" width="34" height="4" rx="1" fill="#8A6238"/><path fill="var(--a)" d="M10 8h28v34l-14-8-14 8z"/><path fill="#000" opacity="0.12" d="M24 8h14v34l-14-8z"/></symbol>
+    <symbol id="s49" viewBox="0 0 48 48"><path fill="var(--a)" d="M4 24l28-9 12 8-28 11z"/><path fill="#8A6238" d="M4 24l12 10v7L4 31zM16 34l28-11v7L16 41z"/><path fill="var(--b)" d="M4 24l9-3 12 9-9 4z"/></symbol>
+    <symbol id="s50" viewBox="0 0 48 48"><path fill="var(--a)" d="M14 14h20c8 8 9 28-10 28S6 22 14 14z"/><path fill="var(--a)" d="M15 5l9 5 9-5-2 9H17z"/><path fill="none" stroke="var(--b)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M14 15h20"/></symbol>
+    <symbol id="s51" viewBox="0 0 48 48"><path fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M24 18v-4"/><path fill="#FFB347" d="M24 3c4 5 4 10 0 11-4-1-4-6 0-11z"/><rect x="18" y="17" width="12" height="26" rx="2" fill="var(--a)"/><path fill="#000" opacity="0.18" d="M25 17h5v26h-5z"/><path fill="var(--b)" d="M18 19q0 9 3 8t1-8z"/></symbol>
+    <symbol id="s52" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 17L44 27.0 24.0 37.0 4 27.0z"/><path fill="#fff" opacity="0.16" d="M24.0 17L44 27.0 24.0 37.0 4 27.0z"/><path fill="var(--a)" d="M4 27.0L24.0 37.0v3L4 30.0z"/><path fill="#000" opacity="0.12" d="M4 27.0L24.0 37.0v3L4 30.0z"/><path fill="var(--a)" d="M44 27.0L24.0 37.0v3L44 30.0z"/><path fill="#000" opacity="0.36" d="M44 27.0L24.0 37.0v3L44 30.0z"/></symbol>
+    <symbol id="s53" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="#fff" opacity="0.16" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="var(--a)" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="#000" opacity="0.12" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="var(--a)" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="#000" opacity="0.36" d="M41 13.5L24.0 22.0v20L41 33.5z"/><circle cx="11" cy="20" r="1.300" fill="#000" opacity=".28"/><circle cx="16" cy="26" r="1.300" fill="#000" opacity=".28"/><circle cx="12" cy="30" r="1.300" fill="#000" opacity=".28"/><circle cx="20" cy="34" r="1.300" fill="#000" opacity=".28"/><circle cx="20" cy="27" r="1.300" fill="#000" opacity=".28"/><circle cx="28" cy="27" r="1.300" fill="#000" opacity=".28"/><circle cx="33" cy="23" r="1.300" fill="#000" opacity=".28"/><circle cx="37" cy="28" r="1.300" fill="#000" opacity=".28"/><circle cx="31" cy="34" r="1.300" fill="#000" opacity=".28"/><circle cx="37" cy="20" r="1.300" fill="#000" opacity=".28"/><circle cx="24" cy="12" r="1.300" fill="#000" opacity=".28"/><circle cx="18" cy="14" r="1.300" fill="#000" opacity=".28"/><circle cx="30" cy="14" r="1.300" fill="#000" opacity=".28"/></symbol>
+    <symbol id="s54" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 15L43 24.5 24.0 34.0 5 24.5z"/><path fill="#fff" opacity="0.16" d="M24.0 15L43 24.5 24.0 34.0 5 24.5z"/><path fill="var(--a)" d="M5 24.5L24.0 34.0v8L5 32.5z"/><path fill="#000" opacity="0.12" d="M5 24.5L24.0 34.0v8L5 32.5z"/><path fill="var(--a)" d="M43 24.5L24.0 34.0v8L43 32.5z"/><path fill="#000" opacity="0.36" d="M43 24.5L24.0 34.0v8L43 32.5z"/><circle cx="24" cy="24" r="2.5" fill="var(--b)"/></symbol>
+    <symbol id="s55" viewBox="0 0 48 48"><path fill="#C9B79A" d="M10 23h28c0 10-5 18-14 18s-14-8-14-18z"/><path fill="var(--a)" d="M9 23c3-10 9-15 15-15s12 5 15 15z"/><path fill="#fff" opacity="0.35" d="M16 18c2-5 5-7 8-7-3 2-4 5-4 8z"/></symbol>
+    <symbol id="s56" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="#fff" opacity="0.16" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="var(--a)" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="#000" opacity="0.12" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="var(--a)" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="#000" opacity="0.36" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="none" stroke="var(--b)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M12 24l6 3v5M36 24l-6 3v5"/></symbol>
+    <symbol id="s57" viewBox="0 0 48 48"><path fill="var(--a)" d="M5 20c4-12 34-12 38 0v8c-8-6-30-6-38 0z"/><rect x="9" y="28" width="6" height="14" rx="0" fill="#8A6238"/><rect x="33" y="28" width="6" height="14" rx="0" fill="#8A6238"/><circle cx="17" cy="17" r="5" fill="var(--b)"/><circle cx="31" cy="17" r="5" fill="var(--b)"/></symbol>
+    <symbol id="s58" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 4L41 12.5 24.0 21.0 7 12.5z"/><path fill="#fff" opacity="0.16" d="M24.0 4L41 12.5 24.0 21.0 7 12.5z"/><path fill="var(--a)" d="M7 12.5L24.0 21.0v9L7 21.5z"/><path fill="#000" opacity="0.12" d="M7 12.5L24.0 21.0v9L7 21.5z"/><path fill="var(--a)" d="M41 12.5L24.0 21.0v9L41 21.5z"/><path fill="#000" opacity="0.36" d="M41 12.5L24.0 21.0v9L41 21.5z"/><path fill="var(--a)" d="M7 24l17 8.500v9.500L7 33.500z"/><path fill="var(--a)" d="M41 24l-17 8.500V42l17-8.500z"/><path fill="#000" opacity="0.4" d="M41 24l-17 8.500V42l17-8.500z"/><path fill="#000" opacity="0.18" d="M7 24l17 8.500v9.500L7 33.500z"/><path fill="#2B2B2E" d="M12 22l12 6 12-6v3l-12 6-12-6z"/></symbol>
+    <symbol id="s59" viewBox="0 0 48 48"><g opacity=".5"><rect x="12" y="6" width="24" height="36" rx="0" fill="var(--a)"/></g><path fill="none" stroke="var(--a)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 6h24v36H12z"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M18 14l8 12" opacity=".6"/></symbol>
+    <symbol id="s60" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="#fff" opacity="0.16" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="var(--a)" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="#000" opacity="0.12" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="var(--a)" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="#000" opacity="0.36" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M10 19q3 0 4 3t4 2M10 27q3 0 4 3t4 2M38 19q-3 0-4 3t-4 2M38 27q-3 0-4 3t-4 2M18 11q4 3 8 1" opacity=".3"/></symbol>
+    <symbol id="s61" viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="2" fill="var(--a)"/><path fill="#000" opacity="0.6" d="M11 11h26v8H11zM11 24h26v14H11z"/><path fill="#FF9A3C" d="M16 38c0-6 4-5 4-10 4 2 3 5 5 5s1-2 1-4c4 2 6 5 6 9z"/></symbol>
+    <symbol id="s62" viewBox="0 0 48 48"><path fill="var(--a)" d="M4 38c3-7 8-7 10-13s7-9 11-8 5 7 9 10 8 5 10 11z"/><circle cx="17" cy="30" r="1.8" fill="var(--b)"/><circle cx="25" cy="24" r="1.8" fill="var(--b)"/><circle cx="31" cy="33" r="1.8" fill="var(--b)"/><circle cx="23" cy="35" r="1.8" fill="var(--b)"/><circle cx="12" cy="35" r="1.8" fill="var(--b)"/><circle cx="38" cy="35" r="1.8" fill="var(--b)"/></symbol>
+    <symbol id="s63" viewBox="0 0 48 48"><path fill="none" stroke="var(--a)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M9 39L39 9"/><path fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M12 33L33 12" opacity=".4"/></symbol>
+    <symbol id="s64" viewBox="0 0 48 48"><path fill="#8A8A86" d="M9 6h30v30l-6 6H15l-6-6z"/><path fill="#000" opacity="0.25" d="M9 36h30l-6 6H15z"/><path fill="var(--a)" d="M24 12l9 9-9 9-9-9z"/><path fill="#000" opacity="0.25" d="M24 12l9 9-9 9z"/></symbol>
+    <symbol id="s65" viewBox="0 0 48 48"><path fill="none" stroke="var(--a)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M14 34l20-20"/><circle cx="9" cy="34" r="4.5" fill="var(--a)"/><circle cx="14" cy="39" r="4.5" fill="var(--a)"/><circle cx="34" cy="9" r="4.5" fill="var(--a)"/><circle cx="39" cy="14" r="4.5" fill="var(--a)"/></symbol>
+    <symbol id="s66" viewBox="0 0 48 48"><path fill="var(--a)" d="M9 6h28q3 0 3 3v33H12q-4 0-4-4V9q0-3 1-3z"/><rect x="12" y="36" width="27" height="5" rx="0" fill="#F1E8D2"/><path fill="#000" opacity="0.3" d="M9 6h4v31H8V9q0-3 1-3z"/><rect x="19" y="14" width="14" height="9" rx="1" fill="var(--b)"/></symbol>
+    <symbol id="s67" viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="1" fill="var(--a)"/><path fill="#000" opacity="0.5" d="M9 10h30v12H9zM9 26h30v12H9z"/><rect x="10" y="11" width="4" height="11" rx="0" fill="#B8604A"/><rect x="15" y="13" width="4" height="9" rx="0" fill="#5C86A8"/><rect x="20" y="11" width="4" height="11" rx="0" fill="#6E9A5B"/><rect x="26" y="12" width="4" height="10" rx="0" fill="#D9B45A"/><rect x="33" y="11" width="4" height="11" rx="0" fill="#8A6BA8"/><rect x="10" y="28" width="4" height="10" rx="0" fill="#D9B45A"/><rect x="17" y="27" width="4" height="11" rx="0" fill="#8A6BA8"/><rect x="22" y="28" width="4" height="10" rx="0" fill="#B8604A"/><rect x="29" y="27" width="4" height="11" rx="0" fill="#5C86A8"/><rect x="34" y="29" width="4" height="9" rx="0" fill="#6E9A5B"/></symbol>
+    <symbol id="s68" viewBox="0 0 48 48"><path fill="#E8DCC0" d="M9 5h30v38H9z"/><path fill="none" stroke="#A89A7A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M15 12h18"/><path fill="var(--a)" d="M24 17l10 8-4 11H18l-4-11z"/></symbol>
+    <symbol id="s69" viewBox="0 0 48 48"><path fill="none" stroke="#6B4A29" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M12 6c22 2 30 12 30 30"/><path fill="none" stroke="#DDD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M12 6l30 30"/><path fill="none" stroke="#B9B9B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 38l20-20"/><path fill="#D8D8D5" d="M34 12l2 8-8-2z"/></symbol>
+    <symbol id="s70" viewBox="0 0 48 48"><path fill="none" stroke="var(--a)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M24 43V20M24 32L12 22V12M24 28l12-9V9M24 20l-5-8M24 20l5-12M12 22l-6-3M36 19l6-2"/></symbol>
+    <symbol id="s71" viewBox="0 0 48 48"><path fill="var(--a)" d="M24 43C6 34 4 18 10 7l5 8 4-10 5 9 5-9 4 10 5-8c6 11 4 27-14 36z"/><path fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M24 40V20M22 38L13 19M26 38l9-19" opacity=".25"/></symbol>
+    <symbol id="s72" viewBox="0 0 48 48"><path fill="var(--a)" d="M5 27c0-9 9-16 20-16s18 5 18 12c0 9-10 14-21 14S5 34 5 27z"/><path fill="none" stroke="var(--b)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M14 18l5 8M23 15l5 8M32 15l4 8"/></symbol>
+    <symbol id="s73" viewBox="0 0 48 48"><rect x="22" y="6" width="4" height="30" rx="0" fill="#E8B84A"/><path fill="var(--a)" d="M7 36h34v7H7z"/><path fill="none" stroke="#8A8A86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M24 14q-12 2-12 12M24 14q12 2 12 12"/><circle cx="12" cy="29" r="5" fill="var(--b)"/><circle cx="36" cy="29" r="5" fill="var(--b)"/></symbol>
+    <symbol id="s74" viewBox="0 0 48 48"><path fill="var(--a)" d="M17 12l23 7-7 7-24-8z"/><path fill="#fff" opacity="0.25" d="M17 12l23 7-7 7-24-8z"/><path fill="var(--a)" d="M9 18l24 8-2 12L5 29z"/><path fill="#000" opacity="0.08" d="M9 18l24 8-2 12L5 29z"/><path fill="var(--a)" d="M40 19l-7 7-2 12 12-9z"/><path fill="#000" opacity="0.32" d="M40 19l-7 7-2 12 12-9z"/></symbol>
+    <symbol id="s75" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="#fff" opacity="0.16" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="var(--a)" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="#000" opacity="0.12" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="var(--a)" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="#000" opacity="0.36" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="none" stroke="#000" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M7 20l17 8.500L41 20M7 27l17 8.500L41 27M15 18v6M12 23v6M19 27v6M15 31v6M33 18v6M36 23v6M29 27v6M33 31v6" opacity=".35"/></symbol>
+    <symbol id="s76" viewBox="0 0 48 48"><rect x="20" y="22" width="8" height="20" rx="3" fill="#E6DCC8"/><path fill="var(--a)" d="M5 25C5 13 13 6 24 6s19 7 19 19z"/><circle cx="16" cy="17" r="3" fill="var(--b)"/><circle cx="27" cy="12" r="3" fill="var(--b)"/><circle cx="34" cy="20" r="2.5" fill="var(--b)"/></symbol>
+    <symbol id="s77" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="#fff" opacity="0.16" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="var(--a)" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="#000" opacity="0.12" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="var(--a)" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="#000" opacity="0.36" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="var(--b)" d="M11 20l4 2v4l-4-2z"/><path fill="var(--b)" d="M17 30l4 2v4l-4-2z"/><path fill="var(--b)" d="M29 27l4-2v4l-4 2z"/><path fill="var(--b)" d="M35 18l3-1.500v4L35 22z"/><path fill="var(--b)" d="M33 33l3-1.500v3L33 36z"/><path fill="var(--b)" d="M22 10l4 2-3 1.500-4-2z"/><path fill="var(--b)" d="M31 13l3 1.500-3 1.500-3-1.500z"/></symbol>
+    <symbol id="s78" viewBox="0 0 48 48"><path fill="none" stroke="#6B4A29" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M8 40l18-18"/><path fill="none" stroke="var(--a)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M24 24l6-6"/><path fill="var(--b)" d="M28 13l7-9 9 9-9 7z"/></symbol>
+    <symbol id="s79" viewBox="0 0 48 48"><rect x="17" y="5" width="14" height="39" rx="4" fill="var(--a)"/><path fill="var(--a)" d="M17 28H9V16h4v7h4zM31 24h8V12h-4v7h-4z"/><path fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" d="M22 10v30M27 10v30" opacity=".35"/></symbol>
+    <symbol id="s80" viewBox="0 0 48 48"><rect x="5" y="18" width="38" height="20" rx="2" fill="var(--b)"/><path fill="var(--a)" d="M5 18q0-5 5-5h28q5 0 5 5v6q-3 4-6 0-3 5-7 0-3 4-6 0-3 5-7 0-3 4-6 0-3 3-6 0z"/><circle cx="14" cy="17" r="2" fill="#D5443B"/><circle cx="24" cy="16" r="2" fill="#D5443B"/><circle cx="34" cy="17" r="2" fill="#D5443B"/></symbol>
+    <symbol id="s81" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="#fff" opacity="0.16" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="var(--a)" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="#000" opacity="0.12" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="var(--a)" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="#000" opacity="0.36" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="var(--b)" d="M11 20l9 4.500v11L11 31zM37 20l-9 4.500v11L37 31z"/><path fill="var(--b)" d="M24 9l9 4.500-9 4.500-9-4.500z"/></symbol>
+    <symbol id="s82" viewBox="0 0 48 48"><path fill="none" stroke="#6B4A29" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M6 40l36-8M6 32l36 8"/><path fill="var(--a)" d="M24 5c3 8 12 11 9 22-2 6-16 6-18 0-2-8 7-10 9-22z"/><path fill="var(--b)" d="M24 16c2 5 6 6 4 11-1 3-7 3-8 0-1-4 3-5 4-11z"/></symbol>
+    <symbol id="s83" viewBox="0 0 48 48"><path fill="none" stroke="#6B4A29" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M6 42L38 6"/><path fill="none" stroke="#DDD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M38 6v24q0 6-5 6t-4-5"/><circle cx="12" cy="35" r="3.5" fill="#8A8A86"/><g fill="none"></g></symbol>
+    <symbol id="s84" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 8L41 16.5 24.0 25.0 7 16.5z"/><path fill="#fff" opacity="0.16" d="M24.0 8L41 16.5 24.0 25.0 7 16.5z"/><path fill="var(--a)" d="M7 16.5L24.0 25.0v17L7 33.5z"/><path fill="#000" opacity="0.12" d="M7 16.5L24.0 25.0v17L7 33.5z"/><path fill="var(--a)" d="M41 16.5L24.0 25.0v17L41 33.5z"/><path fill="#000" opacity="0.36" d="M41 16.5L24.0 25.0v17L41 33.5z"/><path fill="var(--b)" d="M24 8l17 8.500L24 25 7 16.500z"/><path fill="none" stroke="#000" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M15.500 12.300l17 8.500M32.500 12.300l-17 8.500" opacity=".4"/></symbol>
+    <symbol id="s85" viewBox="0 0 48 48"><rect x="21" y="4" width="6" height="8" rx="1" fill="#5B7A3A"/><path fill="var(--a)" d="M24 10c10-3 20 4 20 16S35 43 24 43 4 38 4 26 14 7 24 10z"/><path fill="none" stroke="var(--b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M24 11v31M15 11q-6 15 0 30M33 11q6 15 0 30"/><path fill="#2B2B2E" d="M12 22l8 3-7 3zM36 22l-8 3 7 3zM13 32h22l-4 5-3-3-4 3-4-3-3 3z"/></symbol>
+    <symbol id="s86" viewBox="0 0 48 48"><path fill="var(--a)" d="M6 9h36v27H6zM8 36h7v7H8zM33 36h7v7h-7z"/><path fill="#000" opacity="0.5" d="M11 9h26v7H11z"/></symbol>
+    <symbol id="s87" viewBox="0 0 48 48"><path fill="var(--a)" d="M7 10h12v18h2v10H4V29l3-3zM29 10h12v16l3 3v9H27V28h2z"/><path fill="#000" opacity="0.3" d="M4 34h17v4H4zM27 34h17v4H27z"/></symbol>
+    <symbol id="s88" viewBox="0 0 48 48"><path fill="var(--a)" d="M5 12l11-6c2 5 14 5 16 0l11 6-3 14-6-2v18H14V24l-6 2z"/><path fill="#000" opacity="0.2" d="M24 10c4 0 7-1 8-4l11 6-3 14-6-2v18H24z"/></symbol>
+    <symbol id="s89" viewBox="0 0 48 48"><path fill="var(--a)" d="M8 36V22C8 12 15 7 24 7s16 5 16 15v14h-9V25H17v11z"/><path fill="#000" opacity="0.2" d="M31 36V25h-7V7c9 0 16 5 16 15v14z"/><path fill="#fff" opacity="0.35" d="M12 20c1-5 4-8 9-8-3 2-5 5-5 9z"/></symbol>
+    <symbol id="s90" viewBox="0 0 48 48"><path fill="var(--a)" d="M11 6h26l2 37h-10l-5-24-5 24H9z"/><path fill="#000" opacity="0.2" d="M24 6h13l2 37H29l-5-24z"/><path fill="#000" opacity="0.2" d="M11 6h26v5H11z"/></symbol>
+    <symbol id="s91" viewBox="0 0 48 48"><path fill="var(--a)" d="M8 28l5-14 12-6 11 7 5 14-9 11H16z"/><path fill="#fff" opacity="0.25" d="M13 14l12-6 11 7-10 7z"/><path fill="#000" opacity="0.28" d="M41 29l-9 11-6-18 10-7z"/><path fill="#000" opacity="0.1" d="M8 28l8 12h16l-6-18z"/></symbol>
+    <symbol id="s92" viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="30" rx="2" fill="var(--a)"/><path fill="#000" opacity="0.45" d="M6 20h36v3H6z"/><path fill="#fff" opacity="0.2" d="M6 12a2 2 0 012-2h32a2 2 0 012 2v2H6z"/><rect x="21" y="17" width="6" height="9" rx="1" fill="var(--b)"/></symbol>
+    <symbol id="s93" viewBox="0 0 48 48"><rect x="13" y="5" width="22" height="16" rx="1" fill="var(--b)"/><path fill="var(--a)" d="M4 15h40l-5 20H9z"/><circle cx="15" cy="38" r="5" fill="#2B2B2E"/><circle cx="33" cy="38" r="5" fill="#2B2B2E"/><circle cx="15" cy="38" r="2" fill="#D8D8D5"/><circle cx="33" cy="38" r="2" fill="#D8D8D5"/></symbol>
+    <symbol id="s94" viewBox="0 0 48 48"><path fill="none" stroke="#F0E8DC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M30 31l9 9"/><circle cx="40" cy="41" r="3" fill="#F0E8DC"/><path fill="var(--a)" d="M7 17C8 8 18 5 26 9s13 14 9 21-14 7-20 2S6 24 7 17z"/><path fill="#fff" opacity="0.4" d="M12 17c1-5 6-7 10-6-4 1-7 4-8 8z"/></symbol>
+    <symbol id="s95" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="#fff" opacity="0.16" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="var(--a)" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="#000" opacity="0.12" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="var(--a)" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="#000" opacity="0.36" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M10 18l11 5.500v13L10 31zM38 18l-11 5.500v13L38 31zM13.500 24l4 2v4l-4-2zM34.500 24l-4 2v4l4-2z" opacity=".4"/></symbol>
+    <symbol id="s96" viewBox="0 0 48 48"><path fill="none" stroke="#4F8A45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M24 44V24"/><path fill="#4F8A45" d="M24 40c-8 0-9-7-9-12 6 1 9 6 9 12z"/><path fill="var(--a)" d="M14 7l5 5 5-7 5 7 5-5c2 11-2 19-10 19S12 18 14 7z"/><path fill="#000" opacity="0.18" d="M24 5l5 7 5-5c2 11-2 19-10 19z"/></symbol>
+    <symbol id="s97" viewBox="0 0 48 48"><path fill="none" stroke="var(--a)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M24 5v36M24 14Q14 18 12 32M24 14q10 4 12 18M24 24q-6 4-6 16M24 24q6 4 6 16"/></symbol>
+    <symbol id="s98" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="var(--a)"/><path fill="#fff" opacity="0.5" d="M13 23c0-6 5-10 10-10-4 2-7 6-7 11z"/><path fill="#000" opacity="0.18" d="M39 20c2 12-8 21-20 19 10-2 17-9 20-19z"/></symbol>
+    <symbol id="s99" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="var(--a)"/><circle cx="24" cy="24" r="13" fill="#EDE8DA"/><path fill="var(--b)" d="M24 13l4 11-4 11-4-11z"/><circle cx="24" cy="24" r="2" fill="#2B2B2E"/></symbol>
+    <symbol id="s100" viewBox="0 0 48 48"><path fill="none" stroke="var(--a)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M24 4v40M4 24h40M10 10l28 28M38 10L10 38M24 13l8 3 3 8-3 8-8 3-8-3-3-8 3-8z"/></symbol>
+    <symbol id="s101" viewBox="0 0 48 48"><path fill="var(--a)" d="M4 24C10 12 24 10 34 21l9-8v22l-9-8C24 38 10 36 4 24z"/><path fill="var(--b)" d="M18 13l8-5 3 8zM20 35l6 5 2-7z"/><circle cx="12" cy="22" r="2" fill="#2B2B2E"/></symbol>
+    <symbol id="s102" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 18L43 27.5 24.0 37.0 5 27.5z"/><path fill="#fff" opacity="0.16" d="M24.0 18L43 27.5 24.0 37.0 5 27.5z"/><path fill="var(--a)" d="M5 27.5L24.0 37.0v4L5 31.5z"/><path fill="#000" opacity="0.12" d="M5 27.5L24.0 37.0v4L5 31.5z"/><path fill="var(--a)" d="M43 27.5L24.0 37.0v4L43 31.5z"/><path fill="#000" opacity="0.36" d="M43 27.5L24.0 37.0v4L43 31.5z"/><path fill="none" stroke="var(--b)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M14 24l10 5 10-5"/><path fill="none" stroke="#8A6238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M17 22V10M31 22V13"/><circle cx="17" cy="9" r="3" fill="var(--b)"/><circle cx="31" cy="12" r="3" fill="var(--b)"/></symbol>
+    <symbol id="s103" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="var(--a)"/><ellipse cx="24" cy="24" rx="5" ry="11" fill="var(--b)"/><path fill="#fff" opacity="0.5" d="M13 21c1-4 4-7 8-8-3 3-5 6-5 9z"/></symbol>
+    <symbol id="s104" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="var(--a)"/><circle cx="17" cy="17" r="2.6" fill="var(--b)"/><circle cx="29" cy="15" r="2.6" fill="var(--b)"/><circle cx="24" cy="25" r="2.6" fill="var(--b)"/><circle cx="14" cy="28" r="2.6" fill="var(--b)"/><circle cx="33" cy="27" r="2.6" fill="var(--b)"/><circle cx="24" cy="35" r="2.6" fill="var(--b)"/></symbol>
+    <symbol id="s105" viewBox="0 0 48 48"><path fill="none" stroke="#6B4A29" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M10 40L31 17"/><path fill="var(--a)" d="M20 12l10-7c8 1 13 7 13 15l-8 8-6-8-3 1-6-6z"/><path fill="#000" opacity="0.2" d="M43 20l-8 8-6-8 5-5z"/></symbol>
+    <symbol id="s106" viewBox="0 0 48 48"><rect x="8" y="5" width="4" height="38" rx="0" fill="var(--a)"/><rect x="18" y="5" width="4" height="38" rx="0" fill="var(--a)"/><rect x="28" y="5" width="4" height="38" rx="0" fill="var(--a)"/><rect x="38" y="5" width="4" height="38" rx="0" fill="var(--a)"/><rect x="6" y="11" width="38" height="4" rx="0" fill="var(--a)"/><rect x="6" y="33" width="38" height="4" rx="0" fill="var(--a)"/></symbol>
+    <symbol id="s107" viewBox="0 0 48 48"><g fill="none" stroke="var(--a)" stroke-width="4"><rect x="18" y="3" width="12" height="15" rx="6"/><rect x="18" y="30" width="12" height="15" rx="6"/></g><rect x="21.5" y="13" width="5" height="22" rx="2.5" fill="var(--a)"/></symbol>
+    <symbol id="s108" viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="13" rx="2" fill="var(--a)"/><rect x="22" y="2" width="4" height="5" rx="0" fill="var(--a)"/><rect x="17" y="20" width="14" height="14" rx="0" fill="var(--a)"/><rect x="10" y="20" width="5" height="14" rx="0" fill="var(--a)"/><rect x="33" y="20" width="5" height="14" rx="0" fill="var(--a)"/><rect x="17" y="35" width="5" height="8" rx="0" fill="var(--a)"/><rect x="26" y="35" width="5" height="8" rx="0" fill="var(--a)"/><path fill="#000" opacity="0.6" d="M18 11h4v3h-4zM26 11h4v3h-4z"/><path fill="#000" opacity="0.15" d="M24 20h7v14h-7z"/></symbol>
+    <symbol id="s109" viewBox="0 0 48 48"><path fill="none" stroke="#6B4A29" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M10 40L31 17"/><path fill="var(--a)" d="M16 11l5-5 20 14-4 6-9-7-3 3-4-4 1-2z"/><path fill="#000" opacity="0.2" d="M41 20l-4 6-9-7 3-3z"/></symbol>
+    <symbol id="s110" viewBox="0 0 48 48"><path fill="var(--a)" d="M4 20l8-12 6 2 2 9h16c5 0 8 4 8 9v12h-7V29H18v11h-7V27z"/><path fill="#000" opacity="0.18" d="M20 19h16c5 0 8 4 8 9v12h-7V29H18z"/><circle cx="13" cy="14" r="1.7" fill="#2B2B2E"/></symbol>
+    <symbol id="s111" viewBox="0 0 48 48"><path fill="none" stroke="#7A7A78" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M20 9q0-6 4-6t4 6"/><path fill="var(--a)" d="M17 9h14l4 6H13z"/><rect x="12" y="15" width="24" height="26" rx="2" fill="var(--a)"/><rect x="16" y="19" width="16" height="18" rx="1" fill="var(--b)"/><path fill="#000" opacity="0.3" d="M23 19h2v18h-2z"/></symbol>
+    <symbol id="s112" viewBox="0 0 48 48"><path fill="var(--a)" d="M24 42C10 42 5 30 8 19S22 4 32 8s12 14 8 21-13 8-17 3 1-12 7-9"/><path fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M24 42C10 42 5 30 8 19S22 4 32 8s12 14 8 21-13 8-17 3 1-12 7-9" opacity=".25"/></symbol>
+    <symbol id="s113" viewBox="0 0 48 48"><path fill="var(--a)" d="M12 27l8-10 12 2 6 9-7 8H17z"/><path fill="#fff" opacity="0.3" d="M12 27l8-10 12 2-9 7z"/><path fill="#000" opacity="0.18" d="M38 28l-7 8H17l6-10z"/></symbol>
+    <symbol id="s114" viewBox="0 0 48 48"><path fill="none" stroke="#6B4A29" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M10 40L31 17"/><path fill="var(--a)" d="M13 9c12-4 25 7 27 24-2 1-4 0-5-2-3-9-11-16-21-18-2-1-2-3-1-4z"/><path fill="#000" opacity="0.2" d="M40 33c-2 1-4 0-5-2-2-6-6-11-12-14l3-3c7 4 13 11 14 19z"/></symbol>
+    <symbol id="s115" viewBox="0 0 48 48"><path fill="none" stroke="#6B4A29" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M10 40L31 17"/><path fill="var(--a)" d="M26 15c4-7 9-10 16-10 1 7-2 13-9 17z"/><path fill="#000" opacity="0.2" d="M42 5c1 7-2 13-9 17l-3-3z"/></symbol>
+    <symbol id="s116" viewBox="0 0 48 48"><path fill="none" stroke="#6B4A29" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M6 43L30 18"/><path fill="var(--a)" d="M27 21C28 12 33 7 43 5c-2 10-7 15-16 16z"/><path fill="#000" opacity="0.2" d="M43 5c-2 10-7 15-16 16z"/></symbol>
+    <symbol id="s117" viewBox="0 0 48 48"><path fill="none" stroke="#6B4A29" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M8 41l7-7"/><path fill="var(--a)" d="M14 30L36 7l6-1-1 6-23 22z"/><path fill="#000" opacity="0.2" d="M41 12L18 34l-2-2L42 6z"/><path fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M10 27l11 11"/></symbol>
+    <symbol id="s118" viewBox="0 0 48 48"><path fill="none" stroke="#6B4A29" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M24 44V20"/><path fill="var(--a)" d="M24 3c8 8 8 17 0 19-8-2-8-11 0-19z"/><path fill="var(--b)" d="M24 11c4 4 4 9 0 10-4-1-4-6 0-10z"/></symbol>
+    <symbol id="s119" viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="2" fill="var(--a)"/><path fill="#000" opacity="0.18" d="M6 6h36v5H6z"/><path fill="#000" opacity="0.5" d="M12 15h24v20H12z"/><rect x="16" y="20" width="16" height="10" rx="1" fill="var(--b)"/></symbol>
+    <symbol id="s120" viewBox="0 0 48 48"><path fill="var(--a)" d="M7 8h34v26h-6v8H13v-8H7z"/><rect x="12" y="19" width="8" height="7" rx="1" fill="var(--b)"/><rect x="28" y="19" width="8" height="7" rx="1" fill="var(--b)"/><path fill="#000" opacity="0.4" d="M19 36h2v6h-2zM27 36h2v6h-2zM23 28h2v4h-2z"/></symbol>
+    <symbol id="s121" viewBox="0 0 48 48"><rect x="21" y="24" width="6" height="19" rx="2" fill="var(--b)"/><path fill="var(--a)" d="M8 27c1-13 8-21 16-21s15 8 16 21l-6-3-4 5-6-4-6 4-4-5z"/></symbol>
+    <symbol id="s122" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="#fff" opacity="0.16" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="var(--a)" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="#000" opacity="0.12" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="var(--a)" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="#000" opacity="0.36" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="var(--b)" d="M24 5l17 8.500L24 22 7 13.500z"/><path fill="var(--b)" d="M7 13.500L24 22v5l-4-3-3 2-4-5-3 1-3-3z"/><path fill="#000" opacity="0.14" d="M7 13.500L24 22v5l-4-3-3 2-4-5-3 1-3-3z"/><path fill="var(--b)" d="M41 13.500L24 22v5l4-3 3 2 4-5 3 1 3-3z"/><path fill="#000" opacity="0.3" d="M41 13.500L24 22v5l4-3 3 2 4-5 3 1 3-3z"/></symbol>
+    <symbol id="s123" viewBox="0 0 48 48"><path fill="none" stroke="#6B4A29" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M8 40L34 14"/><path fill="none" stroke="#8A8A86" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M14 10c8-4 22 6 24 24"/><path fill="none" stroke="#DDD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M14 10l10 14 14 10"/></symbol>
+    <symbol id="s124" viewBox="0 0 48 48"><path fill="var(--a)" d="M15 5h18v7l7 9v13l-7 9H15l-7-9V21l7-9z"/><path fill="#000" opacity="0.18" d="M24 5h9v7l7 9v13l-7 9h-9z"/><path fill="none" stroke="var(--b)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M12 24h24"/></symbol>
+    <symbol id="s125" viewBox="0 0 48 48"><path fill="var(--a)" d="M15 9h18l10 10-19 22L5 19z"/><path fill="#fff" opacity="0.45" d="M15 9h18l-4 10H19z"/><path fill="#fff" opacity="0.2" d="M15 9l4 10H5z"/><path fill="#000" opacity="0.12" d="M33 9l10 10H29z"/><path fill="#000" opacity="0.28" d="M43 19H29l-5 22z"/></symbol>
+    <symbol id="s126" viewBox="0 0 48 48"><path fill="#2B2B2E" d="M24 5l17 9-5 12-12-2-7 8-9-9z"/><path fill="var(--a)" d="M24 24l3-6 6 3-3 5z"/></symbol>
+    <symbol id="s127" viewBox="0 0 48 48"><rect x="20" y="4" width="8" height="5" rx="1" fill="#A97F4C"/><path fill="#D5E4EA" d="M20 9h8v8c7 3 11 8 11 14 0 8-7 13-15 13S9 39 9 31c0-6 4-11 11-14z" opacity=".45"/><path fill="var(--a)" d="M12 27h24c1 9-4 14-12 14S11 36 12 27z"/><path fill="#fff" opacity="0.5" d="M15 30q0 6 4 8-6-1-6-8z"/></symbol>
+    <symbol id="s128" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 8L40 16.0 24.0 24.0 8 16.0z"/><path fill="#fff" opacity="0.16" d="M24.0 8L40 16.0 24.0 24.0 8 16.0z"/><path fill="var(--a)" d="M8 16.0L24.0 24.0v17L8 33.0z"/><path fill="#000" opacity="0.12" d="M8 16.0L24.0 24.0v17L8 33.0z"/><path fill="var(--a)" d="M40 16.0L24.0 24.0v17L40 33.0z"/><path fill="#000" opacity="0.36" d="M40 16.0L24.0 24.0v17L40 33.0z"/><path fill="var(--b)" d="M16 24l4 2v5l-4-2zM32 24l-4 2v5l4-2z"/></symbol>
+    <symbol id="s129" viewBox="0 0 48 48"><path fill="var(--a)" d="M10 7l25-3 4 36-26 4z"/><path fill="#000" opacity="0.1" d="M36 12l3 28-26 4v-4z"/><path fill="none" stroke="var(--b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M16 16l16-2M17 23l16-2M18 30l11-1"/></symbol>
+    <symbol id="s130" viewBox="0 0 48 48"><path fill="var(--a)" d="M23 10C13 9 6 16 5 34c4-3 6-3 8 1 3-4 6-4 8 1 2-8 2-17 2-26zM25 10c10-1 17 6 18 24-4-3-6-3-8 1-3-4-6-4-8 1-2-8-2-17-2-26z"/><path fill="none" stroke="var(--b)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M21 13C15 17 13 24 13 33M27 13c6 4 8 11 8 20"/></symbol>
+    <symbol id="s131" viewBox="0 0 48 48"><path fill="var(--a)" d="M24 4l12 8v24l-12 8-12-8V12z"/><path fill="#fff" opacity="0.4" d="M24 4l12 8-6 4H18l-6-4z"/><path fill="#000" opacity="0.25" d="M36 12v24l-12 8V32l6-4V16z"/></symbol>
+    <symbol id="s132" viewBox="0 0 48 48"><rect x="10" y="36" width="28" height="7" rx="0" fill="#4A4A4D"/><g opacity=".55"><path fill="#D8E8F0" d="M24 3l14 15-14 15-14-15z"/></g><path fill="var(--a)" d="M24 10l7 8-7 8-7-8z"/></symbol>
+    <symbol id="s133" viewBox="0 0 48 48"><rect x="16" y="38" width="16" height="5" rx="1" fill="var(--b)"/><rect x="21" y="4" width="6" height="35" rx="3" fill="var(--a)"/></symbol>
+    <symbol id="s134" viewBox="0 0 48 48"><rect x="17" y="3" width="14" height="12" rx="1" fill="var(--a)"/><rect x="22" y="15" width="4" height="28" rx="0" fill="var(--a)"/><path fill="#000" opacity="0.18" d="M24 3h7v12h-7z"/></symbol>
+    <symbol id="s135" viewBox="0 0 48 48"><path fill="var(--a)" d="M10 38C8 22 20 6 41 5c0 20-13 32-28 30z"/><path fill="none" stroke="var(--b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 42L32 15"/></symbol>
+    <symbol id="s136" viewBox="0 0 48 48"><path fill="none" stroke="var(--a)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 44V8M24 16l-9-5M24 16l9-5M24 24l-12-6M24 24l12-6M24 32l-13-6M24 32l13-6M24 39l-9-4M24 39l9-4"/></symbol>
+    <symbol id="s137" viewBox="0 0 48 48"><path fill="none" stroke="#DDD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M24 36v9"/><path fill="var(--b)" d="M24 3l8 10H16z"/><rect x="17" y="13" width="14" height="24" rx="0" fill="var(--a)"/><path fill="#000" opacity="0.18" d="M25 13h6v24h-6z"/></symbol>
+    <symbol id="s138" viewBox="0 0 48 48"><path fill="var(--a)" d="M24 3l5 15 16 1-13 9 5 16-13-10-13 10 5-16L3 19l16-1z"/><path fill="#fff" opacity="0.4" d="M24 3l-5 15 5 6z"/><path fill="#000" opacity="0.15" d="M24 24l13 20-13-10z"/></symbol>
+    <symbol id="s139" viewBox="0 0 48 48"><path fill="none" stroke="#B9B9B5" stroke-width="5" d="M30 8H16a8 8 0 000 24h8"/><path fill="#2B2B2E" d="M26 24l12-3 5 10-9 11-10-6z"/></symbol>
+    <symbol id="s140" viewBox="0 0 48 48"><path fill="var(--a)" d="M9 20h30l-5 22H14z"/><path fill="#000" opacity="0.25" d="M9 20h30v5H9z"/><ellipse cx="24" cy="20" rx="13" ry="3" fill="#5B3F28"/></symbol>
+    <symbol id="s141" viewBox="0 0 48 48"><path fill="none" stroke="#4F8A45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M24 5q-8 6-10 16M24 5q6 6 9 14M24 5v18"/><circle cx="14" cy="27" r="7" fill="var(--a)"/><circle cx="33" cy="25" r="7" fill="var(--a)"/><circle cx="24" cy="34" r="7" fill="var(--a)"/><path fill="#fff" opacity="0.6" d="M11 25q1-3 4-3-3 1-4 3zM30 23q1-3 4-3-3 1-4 3zM21 32q1-3 4-3-3 1-4 3z"/></symbol>
+    <symbol id="s142" viewBox="0 0 48 48"><path fill="var(--a)" d="M24 4c6 12 13 18 13 27 0 7-6 13-13 13s-13-6-13-13C11 22 18 16 24 4z"/><path fill="#fff" opacity="0.6" d="M16 30c0-5 3-9 6-13-1 6-2 9-2 14z"/></symbol>
+    <symbol id="s143" viewBox="0 0 48 48"><rect x="20" y="4" width="8" height="5" rx="1" fill="#A97F4C"/><path fill="#E8F2F5" d="M20 9h8v8c7 3 11 8 11 14 0 8-7 13-15 13S9 39 9 31c0-6 4-11 11-14z" opacity=".45"/><path fill="var(--a)" d="M12 27h24c1 9-4 14-12 14S11 36 12 27z"/><path fill="#fff" opacity="0.5" d="M15 30q0 6 4 8-6-1-6-8z"/></symbol>
+    <symbol id="s144" viewBox="0 0 48 48"><path fill="#5C9A4A" d="M5 15h38C42 31 34 40 24 40S6 31 5 15z"/><path fill="var(--a)" d="M8 15h32c-1 13-8 21-16 21S9 28 8 15z"/><ellipse cx="17" cy="20" rx="1.3" ry="2" fill="#2B2B2E"/><ellipse cx="24" cy="24" rx="1.3" ry="2" fill="#2B2B2E"/><ellipse cx="31" cy="20" rx="1.3" ry="2" fill="#2B2B2E"/><ellipse cx="20" cy="29" rx="1.3" ry="2" fill="#2B2B2E"/><ellipse cx="28" cy="30" rx="1.3" ry="2" fill="#2B2B2E"/></symbol>
+    <symbol id="s145" viewBox="0 0 48 48"><path fill="var(--a)" d="M20 6h8l-2 8c10 3 14 10 14 17 0 8-7 12-16 12S8 39 8 31c0-7 4-14 14-17z"/><path fill="#fff" opacity="0.35" d="M14 28c1-5 4-8 8-9-3 3-4 6-4 10z"/></symbol>
+    <symbol id="s146" viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="1" fill="var(--a)"/><rect x="11" y="11" width="26" height="26" rx="0" fill="var(--b)"/><path fill="#000" opacity="0.2" d="M11 11h26v3H11z"/></symbol>
+    <symbol id="s147" viewBox="0 0 48 48"><path fill="none" stroke="var(--a)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M12 4q4 10 0 20t2 18M24 4q-4 10 0 18t-1 20M36 4q4 10 0 18t1 14"/><ellipse cx="9" cy="14" rx="3.6" ry="2.6" fill="var(--b)"/><ellipse cx="16" cy="22" rx="3.6" ry="2.6" fill="var(--b)"/><ellipse cx="10" cy="32" rx="3.6" ry="2.6" fill="var(--b)"/><ellipse cx="21" cy="13" rx="3.6" ry="2.6" fill="var(--b)"/><ellipse cx="27" cy="23" rx="3.6" ry="2.6" fill="var(--b)"/><ellipse cx="20" cy="34" rx="3.6" ry="2.6" fill="var(--b)"/><ellipse cx="34" cy="12" rx="3.6" ry="2.6" fill="var(--b)"/><ellipse cx="40" cy="21" rx="3.6" ry="2.6" fill="var(--b)"/><ellipse cx="33" cy="30" rx="3.6" ry="2.6" fill="var(--b)"/></symbol>
+    <symbol id="s148" viewBox="0 0 48 48"><path fill="var(--a)" d="M5 14c10 8 20 4 36-8 4 8 3 20-6 28S12 40 5 14z"/><path fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M31 12c4 5 5 13 1 20M23 15c3 5 3 11 1 18" opacity=".25"/></symbol>
+    <symbol id="s149" viewBox="0 0 48 48"><rect x="8" y="14" width="5" height="29" rx="0" fill="#8A6238"/><rect x="35" y="14" width="5" height="29" rx="0" fill="#8A6238"/><circle cx="24" cy="20" r="13" fill="var(--a)"/><circle cx="24" cy="20" r="4" fill="var(--b)"/><path fill="#000" opacity="0.15" d="M24 7a13 13 0 010 26z"/></symbol>
+    <symbol id="s150" viewBox="0 0 48 48"><path fill="var(--a)" d="M5 9h38v11l-9 8v5h-6v9h-8v-9h-6v-5l-9-8z"/><path fill="#000" opacity="0.5" d="M10 9h28v5H10z"/><path fill="#000" opacity="0.18" d="M24 28h10v5h-6v9h-4z"/></symbol>
+    <symbol id="s151" viewBox="0 0 48 48"><path fill="var(--a)" d="M12 6h24l-5 10-3 13-4 15-4-15-3-13z"/><path fill="#fff" opacity="0.2" d="M12 6h8l1 14 3 24-4-15-3-13z"/></symbol>
+    <symbol id="s152" viewBox="0 0 48 48"><rect x="9" y="4" width="5" height="40" rx="0" fill="var(--a)"/><rect x="34" y="4" width="5" height="40" rx="0" fill="var(--a)"/><rect x="9" y="9" width="30" height="4" rx="0" fill="var(--a)"/><rect x="9" y="19" width="30" height="4" rx="0" fill="var(--a)"/><rect x="9" y="29" width="30" height="4" rx="0" fill="var(--a)"/><rect x="9" y="38" width="30" height="4" rx="0" fill="var(--a)"/></symbol>
+    <symbol id="s153" viewBox="0 0 48 48"><circle cx="30" cy="16" r="10" fill="none" stroke="var(--a)" stroke-width="4"/><path fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M22 23Q12 26 8 42"/></symbol>
+    <symbol id="s154" viewBox="0 0 48 48"><circle cx="11" cy="18" r="3.4" fill="var(--a)"/><circle cx="17" cy="18" r="3.4" fill="var(--a)"/><circle cx="14" cy="15" r="3.4" fill="var(--a)"/><circle cx="14" cy="21" r="3.4" fill="var(--a)"/><circle cx="29" cy="15" r="3.4" fill="var(--a)"/><circle cx="35" cy="15" r="3.4" fill="var(--a)"/><circle cx="32" cy="12" r="3.4" fill="var(--a)"/><circle cx="32" cy="18" r="3.4" fill="var(--a)"/><circle cx="20" cy="32" r="3.4" fill="var(--a)"/><circle cx="26" cy="32" r="3.4" fill="var(--a)"/><circle cx="23" cy="29" r="3.4" fill="var(--a)"/><circle cx="23" cy="35" r="3.4" fill="var(--a)"/><circle cx="34" cy="32" r="3.4" fill="var(--a)"/><circle cx="40" cy="32" r="3.4" fill="var(--a)"/><circle cx="37" cy="29" r="3.4" fill="var(--a)"/><circle cx="37" cy="35" r="3.4" fill="var(--a)"/><circle cx="14" cy="18" r="2" fill="var(--b)"/><circle cx="32" cy="15" r="2" fill="var(--b)"/><circle cx="23" cy="32" r="2" fill="var(--b)"/><circle cx="37" cy="32" r="2" fill="var(--b)"/></symbol>
+    <symbol id="s155" viewBox="0 0 48 48"><path fill="var(--a)" d="M10 6l8 4h12l8-4 4 8-5 7 1 12 5 5-6 6-8-4H19l-8 4-6-6 5-5 1-12-5-7z"/><path fill="#000" opacity="0.12" d="M24 10h6l8-4 4 8-5 7 1 12 5 5-6 6-8-4h-5z"/></symbol>
+    <symbol id="s156" viewBox="0 0 48 48"><path fill="var(--a)" d="M6 8l30 4 4 11L10 19z"/><rect x="20" y="20" width="8" height="18" rx="0" fill="var(--a)"/><rect x="11" y="37" width="26" height="6" rx="0" fill="var(--a)"/><path fill="#000" opacity="0.3" d="M20 20h8v5h-8zM11 41h26v2H11z"/></symbol>
+    <symbol id="s157" viewBox="0 0 48 48"><path fill="#8A8A86" d="M12 32h24v10H12z"/><path fill="none" stroke="#6B4A29" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M24 34L35 9"/><circle cx="35.5" cy="8" r="3" fill="var(--b)"/></symbol>
+    <symbol id="s158" viewBox="0 0 48 48"><path fill="none" stroke="#4F8A45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M24 45V10"/><path fill="none" stroke="#4F8A45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M24 30l-8-5M24 34l8-5"/><circle cx="24" cy="9" r="6" fill="var(--a)"/><circle cx="15" cy="22" r="5" fill="var(--a)"/><circle cx="33" cy="25" r="5" fill="var(--a)"/><circle cx="24" cy="9" r="2.3" fill="var(--b)"/><circle cx="15" cy="22" r="2" fill="var(--b)"/><circle cx="33" cy="25" r="2" fill="var(--b)"/></symbol>
+    <symbol id="s159" viewBox="0 0 48 48"><path fill="none" stroke="var(--b)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M8 40l16-16"/><path fill="var(--a)" d="M20 16L30 5l13 13-11 10z"/><path fill="#000" opacity="0.25" d="M43 18L32 28l-6-6 11-10z"/></symbol>
+    <symbol id="s160" viewBox="0 0 48 48"><rect x="21" y="4" width="6" height="8" rx="1" fill="#5B7A3A"/><path fill="var(--a)" d="M24 10c10-3 20 4 20 16S35 43 24 43 4 38 4 26 14 7 24 10z"/><path fill="none" stroke="var(--b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M24 11v31M15 11q-6 15 0 30M33 11q6 15 0 30"/></symbol>
+    <symbol id="s161" viewBox="0 0 48 48"><path fill="var(--a)" d="M4 15h40l-5 20H9z"/><path fill="#000" opacity="0.45" d="M8 15h32l-1 5H9z"/><circle cx="15" cy="38" r="5" fill="#2B2B2E"/><circle cx="33" cy="38" r="5" fill="#2B2B2E"/><circle cx="15" cy="38" r="2" fill="#D8D8D5"/><circle cx="33" cy="38" r="2" fill="#D8D8D5"/></symbol>
+    <symbol id="s162" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#2B2B2E"/><g fill="none" stroke="#fff" opacity=".18"><circle cx="24" cy="24" r="15.500"/><circle cx="24" cy="24" r="12"/></g><circle cx="24" cy="24" r="8" fill="var(--a)"/><circle cx="24" cy="24" r="2" fill="#2B2B2E"/></symbol>
+    <symbol id="s163" viewBox="0 0 48 48"><path fill="var(--a)" d="M4 26L20 10h24v26H20z"/><circle cx="17" cy="23" r="3" fill="#2B2B2E"/><path fill="none" stroke="var(--b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M26 19h12M26 26h12"/></symbol>
+    <symbol id="s164" viewBox="0 0 48 48"><path fill="none" stroke="var(--a)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24 43Q24 24 23 8M22 43Q18 26 12 16M26 43Q30 26 37 14M20 43Q14 34 6 30M28 43Q34 34 42 28"/></symbol>
+    <symbol id="s165" viewBox="0 0 48 48"><circle cx="15" cy="16" r="8" fill="none" stroke="var(--a)" stroke-width="5"/><path fill="none" stroke="var(--a)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M21 22l18 18M32 33l5-5M37 38l4-4"/></symbol>
+    <symbol id="s166" viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="32" rx="1" fill="#8A6238"/><rect x="8" y="12" width="32" height="24" rx="0" fill="#A9CBD8"/><path fill="#6E9A5B" d="M8 36l11-14 8 9 5-6 8 11z"/><circle cx="32" cy="18" r="3" fill="#F2D06B"/></symbol>
+    <symbol id="s167" viewBox="0 0 48 48"><path fill="var(--a)" d="M6 10l36-4-6 14 6 6-14 6-6 12-4-14-10-2 6-8z"/><path fill="#000" opacity="0.15" d="M42 6l-6 14 6 6-14 6-6 12z"/></symbol>
+    <symbol id="s168" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 20L39 27.5 24.0 35.0 9 27.5z"/><path fill="#fff" opacity="0.16" d="M24.0 20L39 27.5 24.0 35.0 9 27.5z"/><path fill="var(--a)" d="M9 27.5L24.0 35.0v8L9 35.5z"/><path fill="#000" opacity="0.12" d="M9 27.5L24.0 35.0v8L9 35.5z"/><path fill="var(--a)" d="M39 27.5L24.0 35.0v8L39 35.5z"/><path fill="#000" opacity="0.36" d="M39 27.5L24.0 35.0v8L39 35.5z"/><rect x="21" y="12" width="6" height="16" rx="0" fill="#B9B9B5"/><path fill="var(--b)" d="M24.0 3L41 11.5 24.0 20.0 7 11.5z"/><path fill="#fff" opacity="0.16" d="M24.0 3L41 11.5 24.0 20.0 7 11.5z"/><path fill="var(--b)" d="M7 11.5L24.0 20.0v4L7 15.5z"/><path fill="#000" opacity="0.12" d="M7 11.5L24.0 20.0v4L7 15.5z"/><path fill="var(--b)" d="M41 11.5L24.0 20.0v4L41 15.5z"/><path fill="#000" opacity="0.36" d="M41 11.5L24.0 20.0v4L41 15.5z"/></symbol>
+    <symbol id="s169" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="#fff" opacity="0.16" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="var(--a)" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="#000" opacity="0.12" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="var(--a)" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="#000" opacity="0.36" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="none" stroke="#000" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" d="M10 18l11 5.500v13L10 31zM38 18l-11 5.500v13L38 31z" opacity=".3"/></symbol>
+    <symbol id="s170" viewBox="0 0 48 48"><path fill="none" stroke="var(--b)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M24 6v5M10 11l4 4M38 11l-4 4M5 25h5M43 25h-5M11 39l4-4M37 39l-4-4M24 44v-5"/><circle cx="24" cy="25" r="14" fill="var(--a)"/><path fill="#F5EBD0" d="M12 31c6 4 18 4 24 0-2 5-7 8-12 8s-10-3-12-8z"/><circle cx="18" cy="21" r="2.2" fill="#2B2B2E"/><circle cx="30" cy="21" r="2.2" fill="#2B2B2E"/></symbol>
+    <symbol id="s171" viewBox="0 0 48 48"><path fill="var(--b)" d="M8 24h32l-5 15H13z"/><path fill="var(--a)" d="M4 24C6 14 14 10 24 10s18 4 20 14z"/><path fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M17 16l3 5M24 14v6M31 16l-3 5" opacity=".3"/></symbol>
+    <symbol id="s172" viewBox="0 0 48 48"><path fill="var(--a)" d="M17 4h9v18l11 9c5 5 1 12-5 12H17c-5 0-6-6-4-11l4-7z"/><path fill="#000" opacity="0.2" d="M17 38h19q-2 5-6 5H17q-3 0-4-3z"/></symbol>
+    <symbol id="s173" viewBox="0 0 48 48"><path fill="var(--a)" d="M6 16c8 4 14-4 26-6 8 2 10 10 8 18l-8 2v8H14v-8c-6-2-9-8-8-14z"/><path fill="#000" opacity="0.3" d="M14 30h18v8H14z"/><path fill="none" stroke="var(--b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 26q9 4 20-2"/></symbol>
+    <symbol id="s174" viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="6" rx="0" fill="var(--b)"/><rect x="8" y="12" width="4" height="31" rx="0" fill="var(--a)"/><rect x="36" y="12" width="4" height="31" rx="0" fill="var(--a)"/><path fill="none" stroke="var(--a)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M10 14l28 26M38 14L10 40"/></symbol>
+    <symbol id="s175" viewBox="0 0 48 48"><path fill="none" stroke="var(--a)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M14 34L36 8M34 34L12 8"/><g fill="none" stroke="var(--b)" stroke-width="4"><circle cx="13" cy="38" r="5"/><circle cx="35" cy="38" r="5"/></g></symbol>
+    <symbol id="s176" viewBox="0 0 48 48"><path fill="var(--a)" d="M6 12h22c0 6-4 9-11.0 9s-11.0-3-11.0-9z"/><rect x="6" y="10" width="22" height="3" rx="1" fill="var(--b)"/><path fill="var(--a)" d="M18 24h24c0 6-4 9-12.0 9s-12.0-3-12.0-9z"/><rect x="18" y="22" width="24" height="3" rx="1" fill="var(--b)"/><path fill="var(--a)" d="M8 36h18c0 6-4 9-9.0 9s-9.0-3-9.0-9z"/><rect x="8" y="34" width="18" height="3" rx="1" fill="var(--b)"/></symbol>
+    <symbol id="s177" viewBox="0 0 48 48"><path fill="var(--a)" d="M7 7h34v18c0 9-8 15-17 19C15 40 7 34 7 25z"/><path fill="#000" opacity="0.18" d="M24 7h17v18c0 9-8 15-17 19z"/><path fill="none" stroke="var(--b)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M9 9h30v16c0 8-7 13-15 17C16 38 9 33 9 25z"/></symbol>
+    <symbol id="s178" viewBox="0 0 48 48"><path fill="none" stroke="var(--b)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M10 38l9-9"/><path fill="none" stroke="var(--a)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" d="M19 29L36 12"/><circle cx="37" cy="11" r="5" fill="#BFE3EC"/></symbol>
+    <symbol id="s179" viewBox="0 0 48 48"><path fill="none" stroke="var(--a)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M10 38L38 10"/></symbol>
+    <symbol id="s180" viewBox="0 0 48 48"><path fill="none" stroke="var(--a)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8 38c10-14-4-20 6-26s10 14 4 18 10 12 16 2-4-16 6-22"/></symbol>
+    <symbol id="s181" viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="34" rx="2" fill="var(--a)"/><rect x="8" y="18" width="32" height="12" rx="0" fill="#F1EDE2"/><path fill="none" stroke="#777" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M24 8q0-5 6-5"/><path fill="none" stroke="#333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M14 24h20" stroke-dasharray="4 4"/></symbol>
+    <symbol id="s182" viewBox="0 0 48 48"><path fill="var(--a)" d="M16 5h16v14h11l-3 8h-8v9l-4 8h-8l-4-8v-9H8l-3-8h11z"/><path fill="#000" opacity="0.15" d="M24 5h8v14h11l-3 8h-8v9l-4 8h-4z"/><rect x="19" y="10" width="4" height="4" rx="0" fill="var(--b)"/><rect x="26" y="10" width="4" height="4" rx="0" fill="var(--b)"/></symbol>
+    <symbol id="s183" viewBox="0 0 48 48"><path fill="none" stroke="var(--a)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M6 42l22-22"/><path fill="none" stroke="var(--a)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M22 26l-4-14 4-4M22 26l14 4 4-4M28 20L42 6"/><circle cx="27" cy="21" r="3" fill="var(--b)"/></symbol>
+    <symbol id="s184" viewBox="0 0 48 48"><rect x="6" y="8" width="10" height="30" rx="0" fill="#8A6238"/><path fill="none" stroke="#B9B9B5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M16 24h12"/><circle cx="34" cy="24" r="6" fill="none" stroke="#B9B9B5" stroke-width="4"/></symbol>
+    <symbol id="s185" viewBox="0 0 48 48"><path fill="none" stroke="var(--b)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M24 44V16M17 44Q18 30 13 20M31 44Q30 30 35 20"/><ellipse cx="24" cy="8" rx="2.8" ry="4" fill="var(--a)"/><ellipse cx="20.5" cy="14" rx="2.8" ry="4" fill="var(--a)"/><ellipse cx="27.5" cy="14" rx="2.8" ry="4" fill="var(--a)"/><ellipse cx="20.5" cy="21" rx="2.8" ry="4" fill="var(--a)"/><ellipse cx="27.5" cy="21" rx="2.8" ry="4" fill="var(--a)"/><ellipse cx="12" cy="15" rx="2.8" ry="4" fill="var(--a)"/><ellipse cx="9.5" cy="22" rx="2.8" ry="4" fill="var(--a)"/><ellipse cx="16" cy="23" rx="2.8" ry="4" fill="var(--a)"/><ellipse cx="36" cy="15" rx="2.8" ry="4" fill="var(--a)"/><ellipse cx="38.5" cy="22" rx="2.8" ry="4" fill="var(--a)"/><ellipse cx="32" cy="23" rx="2.8" ry="4" fill="var(--a)"/></symbol>
+    <symbol id="s186" viewBox="0 0 48 48"><path fill="var(--a)" d="M4 11q12-4 20 2 8-6 20-2v28q-12-4-20 2-8-6-20-2z"/><path fill="#F1E8D2" d="M7 11q10-2 17 3 7-5 17-3v24q-10-2-17 3-7-5-17-3z"/><path fill="none" stroke="#8A7A60" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M24 14v24M11 18q5 0 9 2M11 24q5 0 9 2M37 18q-5 0-9 2M37 24q-5 0-9 2"/></symbol>
+  </svg>
+  <div class="container">
+    <a class="back" href="index.html">← 매뉴얼로 돌아가기</a>
+
+    <header class="hero">
+      <h1>마인크래프트<br>다이아 시세표</h1>
+      <p>자바 에디션 26.4.1 전체 아이템 1,683종의 다이아 가격입니다. 시작용 예시라 서버 상황에 따라 바뀔 수 있습니다.</p>
+    </header>
+
+    <div class="tools">
+      <input class="search" id="q" type="search" placeholder="아이템 이름 검색" aria-label="아이템 이름 검색" autocomplete="off" />
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <main id="list"></main>
+    <p class="empty" id="empty" role="status" hidden>찾는 아이템이 없습니다. 다른 이름으로 검색해 보세요.</p>
+  </div>
+
+  <script>
+    // 가격 수정: 각 아이템의 세 번째 값
+    //   양수 = 다이아 1개로 살 수 있는 수량, 음수 = 1개를 사는 데 필요한 다이아, 0 = 비매품
+    const CATS = {"ore": "광물·재료", "gear": "무기·도구·갑옷", "food": "음식·농사", "wood": "나무", "stone": "돌·건축", "color": "색 블록·염료", "nature": "자연·식물", "red": "레드스톤·이동", "deco": "기능·장식", "magic": "포션·희귀", "crea": "비매품"};
+    const COLORS = ["#DCEBEB", "#666", "#B5673C", "#A62B3A", "#4A0E18", "#4FB04C", "#5F463C", "#8A6A5C", "#858583", "#C8714F", "#222", "#333", "#F2C340", "#EDEDED", "#A9A9A9", "#6E3634", "#36191F", "#EAE4DC", "#665B64", "#5A4640", "#F2F7F7", "#5FD8E0", "#C3200F", "#C9702A", "#8A6238", "#2B2B33", "#2FA79A", "#E8B84A", "#FFE9A0", "#B07058", "#4E2A20", "#E8961E", "#9C5A48", "#3B3A3C", "#6E7A2E", "#8E9BE0", "#F0A21E", "#FFE36B", "#E3D3A8", "#A08C5A", "#E9E4D2", "#38383C", "#2E2E32", "#E8761E", "#4A3F36", "#7FC462", "#E9E9E9", "#55555A", "#34C264", "#D5D5D2", "#2F55A8", "#B56C5F", "#BFE0FA", "#A9CDF5", "#1F6B5E", "#5FA87C", "#1E3A2C", "#DCEBF0", "#9A6BD0", "#A77BDE", "#A1A6B3", "#F1EDE0", "#C9C2AC", "#8E4A2E", "#E5D6B0", "#C49A6C", "#C9A77A", "#8A8A90", "#A9D8C8", "#74B0A2", "#77777A", "#A5A5A8", "#E6F2F7", "#A05A3A", "#9A5C36", "#4C9A4A", "#A07C5A", "#A07C4B", "#8E8E8C", "#C43B31", "#888", "#C4A37A", "#B9C7EE", "#2A4A55", "#3AC0C8", "#8A5A9A", "#3D6FE0", "#B9B9B5", "#EFC235", "#F0D040", "#8E9092", "#3E9C94", "#9FE0D4", "#3F5C9A", "#EFA3C4", "#D9B45A", "#6E6E6C", "#C2554C", "#F08A2A", "#6B4A33", "#EE7420", "#D6C445", "#D8C9A0", "#6E5A3A", "#5A5E68", "#A9B9DC", "#E5E0D4", "#4A3A2E", "#B8845C", "#94643E", "#C9A25A", "#8E6B36", "#E5E2CE", "#5C9A5A", "#C9A52C", "#E0C557", "#D9A548", "#8E5B26", "#5E4025", "#EFA022", "#A3202E", "#E5D9BC", "#D5C7A2", "#C62B2B", "#EF8421", "#A9B25A", "#5E7A2E", "#3E4A2A", "#2A331C", "#46522E", "#D9B84A", "#B0903A", "#7FA83A", "#5C8A2C", "#F0A83C", "#F2A73B", "#C99B78", "#7A9A6E", "#4E7A86", "#C98F1B", "#9C2B3C", "#C9A67A", "#9A7A52", "#C48A3C", "#8E5B22", "#FF6A50", "#D0342C", "#93BD62", "#6E9A45", "#4F8A3A", "#EDEFF0", "#C9CFD3", "#6E9E33", "#4C7226", "#D93A34", "#3E3A34", "#6B6256", "#7A9A55", "#7A4A30", "#A06B48", "#A05A36", "#6E8A46", "#F3F0E8", "#F7F7F3", "#EBC3AE", "#EE9A93", "#F8C4BC", "#C23B33", "#E3837A", "#C5453E", "#EBA69E", "#B8433E", "#6A7A6A", "#D99A85", "#F0C4B4", "#B8713A", "#D9C49A", "#B09A6E", "#B5804C", "#DDB27C", "#8E5638", "#B87C58", "#D9743E", "#A8522A", "#B07A4A", "#D3A272", "#F2A030", "#C96F12", "#E07F1E", "#B45E10", "#F5F2EC", "#B5713C", "#4C7A3A", "#5E9446", "#8E5230", "#6B3A1E", "#D09552", "#5A3420", "#C9752E", "#B58BB5", "#A8D0D0", "#86B4B4", "#D9843A", "#B5803F", "#E3D9A8", "#C6B97E", "#5E7A8A", "#3E5A6E", "#93689A", "#46301B", "#775530", "#E3E3DE", "#CBB152", "#3A8E8A", "#7B3A36", "#E2B1AA", "#B0603A", "#CDB87C", "#A97A56", "#7A3A55", "#4A3119", "#B08D55", "#E0D6D2", "#CDB27E", "#7F9440", "#3A5E5C", "#5A4030", "#3D2430", "#6B625A", "#DCD8CC", "#5B4722", "#5E1F26", "#3B2A18", "#7A5C35", "#6B625E", "#8E8570", "#34303A", "#BE6A28", "#DCCF9F", "#8DB3F0", "#6E9C74", "#8E6B50", "#8AA32A", "#55565C", "#55A488", "#A8806A", "#DDDED8", "#0003", "#531014", "#DDD8C0", "#C6BE9E", "#C6C6C4", "#0004", "#8A8C8A", "#DEDFA5", "#2A1548", "#8A3BE0", "#6E7068", "#A63A35", "#9C6B58", "#6F7F5A", "#8A6D5E", "#4C3B33", "#7E7E7B", "#8A6A52", "#35594B", "#A97DA9", "#64A094", "#1F1830", "#7A5030", "#F0F0EC", "#89583C", "#25252A", "#634439", "#BE8B3E", "#E8E2D0", "#8038A8", "#8C4D72", "#E693AF", "#BA7675", "#AE3029", "#A04938", "#97669A", "#80BD38", "#8C893F", "#BE4FB3", "#A85777", "#E8812B", "#BA6E39", "#2A9199", "#65756B", "#E3CFA3", "#F5E9CC", "#7C6B3B", "#9A5F45", "#3E4AA3", "#6E556F", "#57ADD6", "#798286", "#E8E9E6", "#BA9D8E", "#A2A29B", "#9B7D6C", "#55595C", "#785C4F", "#3F6B4A", "#4C7350", "#A07A5C", "#C4A07E", "#96704F", "#B08D6B", "#6E6870", "#7A5538", "#5E4028", "#A3219A", "#5E9A44", "#3458C9", "#8A6040", "#83707F", "#6E8A33", "#C95BC2", "#9A5E2E", "#7A4420", "#741F1F", "#96302C", "#1FA08E", "#7A3A38", "#E0B93A", "#CF5BA0", "#7A1420", "#B52A35", "#6E9A35", "#8EBB4A", "#6CA644", "#86C05A", "#3F7A2E", "#5A9A40", "#F3F3F0", "#F2C62E", "#D0703A", "#2A8478", "#1F9A88", "#187A76", "#22A093", "#F2D34A", "#FFF6C8", "#B5AAB0", "#F2812E", "#C98BC6", "#E3BCE0", "#6B2A18", "#F28A2A", "#8E6236", "#A3785C", "#4F8A35", "#EAB5DC", "#F5DCEE", "#DBCEA0", "#F2D034", "#D9A21E", "#4F6B3A", "#F2E26B", "#6E8A80", "#A9C9B8", "#C99A52", "#FFE5A0", "#D3CDBE", "#EE9440", "#FFD08A", "#6FB5C4", "#8A5AA8", "#EDB0CC", "#F8D0E2", "#B3262E", "#DCC944", "#F2A9CC", "#F7E08A", "#A8382E", "#D4604C", "#F3EDE3", "#C32D2B", "#F0E6DA", "#B83A2C", "#C4A384", "#C98B4A", "#EBD3A6", "#EDF0F2", "#E8629A", "#F7D66B", "#4A6BDC", "#2A3E9A", "#2F7A33", "#B878E0", "#E0C2F2", "#B5D2F0", "#D3302A", "#2B2B2E", "#94BAF5", "#51402F", "#3A2C20", "#4C3B2F", "#2B2826", "#55504A", "#F3F5F2", "#DCE8D8", "#5C7A33", "#847F7D", "#7FA455", "#5E8A35", "#C62B28", "#8E1A1A", "#D9832E", "#8A8480", "#8FB046", "#A3282C", "#C98A5A", "#93202A", "#A8283C", "#45404A", "#6E766A", "#8E968A", "#7A8474", "#C9A95E", "#35ABDC", "#F0F0E0", "#D769A6", "#D9A23A", "#72A6F7", "#6B3F1E", "#2F8A4C", "#FFF0B0", "#F2912E", "#6B4720", "#A98BAE", "#F0E8F2", "#15706A", "#22A897", "#C93A28", "#8E8E92", "#A9A9A6", "#4A4A4D", "#6A6A68", "#F2B45A", "#A3200F", "#B5B5B2", "#F0604A", "#6E3A22", "#D98A4A", "#D0200F", "#FF7A66", "#C9A06A", "#0000", "#B07B3C", "#7A4C33", "#A9764E", "#7A7672", "#B5936A", "#6B5636", "#D3C9B0", "#4F4F54", "#3C3C40", "#5C5C5A", "#8A5A4A", "#4A4A4F", "#E3E6E8", "#5BC26A", "#D5F5C0", "#9A2E3A", "#5A5A5E", "#4A3A3A", "#3A3D48", "#4A5262", "#F5B04A", "#B25AF0", "#8E8A8A", "#4A4646", "#B52E36", "#F2932E", "#A9C6BC", "#E3F2EC", "#6FD5C4", "#D9A03A", "#7A4C1E", "#B5935E", "#DDD2B8", "#E0CB7A", "#D8D8D5", "#8A8A86", "#68686C", "#96969A", "#6B4A29", "#C98B5A", "#7A7A76", "#C25A8A", "#24333A", "#5FC79A", "#8A6B8E", "#5FD5DA", "#3FB8C4", "#C5F5F5", "#5C5C60", "#C9E4EA", "#96989C", "#A85A40", "#E3B08A", "#9A6C3E", "#C49A62", "#8E6B3E", "#B07B2A", "#5A4026", "#D9CDA4", "#4A3F55", "#5A6070", "#6B5A52", "#8E6230", "#A3543C", "#E3D6A8", "#B9B4CC", "#6F698A", "#B9E052", "#B0664A", "#6B3524", "#F0F2DC", "#DCE8EE", "#7FA85C", "#4A4454", "#1E1426", "#5A2E78", "#D777C4", "#5FB5B0", "#7A3FA8", "#F0D77A", "#F2D66E", "#1F4A55", "#565B66", "#9AA3B8", "#4A7BE0", "#6A8BE0", "#5F9FB5", "#2F7FC0", "#BFE6F5", "#3F5C66", "#3F7A80", "#E8C252", "#3E8A4A", "#A8402E", "#4C8A5C", "#0E2A33", "#2AA3A8", "#0E3A44", "#D9D6B8", "#14414C", "#CFCBA8", "#CFCFCB", "#C9C24A", "#8E8A2C", "#6FE3E0", "#D9BFA8", "#B8A58A", "#E06D59", "#E0CC59", "#8259E0", "#E059C7", "#72E059", "#7F59E0", "#59E08D", "#E07959", "#7459E0", "#E0C559", "#62E059", "#74E059", "#E0A159", "#AC59E0", "#79E059", "#B1E059", "#9A59E0", "#59E09F", "#9159E0", "#59A1E0", "#59E059", "#E0BC59", "#C3E0C0", "#E8F5E4", "#8A6BE0", "#A8875F", "#E3C78A", "#A3A040", "#6E6C28", "#5C8A4C", "#E3CDDC", "#F7EEF4", "#7FB56E", "#C25AC2", "#E0A08A", "#77C5D8", "#77D8AC", "#77D8C1", "#CA77D8", "#8577D8", "#D89777", "#D8A377", "#D8C177", "#77D8CD", "#D877B1", "#778FD8", "#77D8CE", "#D87C77", "#77D882", "#7FD877", "#D8AC77", "#D877A1", "#A6D877", "#E8D592", "#FBF3C8", "#B79C71", "#333C66", "#71A7B7", "#335966", "#B78D71", "#664433", "#6E7A8A", "#B771A4", "#664A33", "#664F33", "#5B3A22", "#9871B7", "#336654", "#7183B7", "#333E66", "#6FA0B5", "#5A4A60", "#D3C3DA", "#44555C", "#F09A4A", "#565656", "#B771B2", "#334B66", "#B77171", "#336666", "#7178B7", "#663343", "#719CB7", "#663533", "#B78971", "#336638", "#9971B7", "#333466", "#B79E71", "#335D66", "#A871B7", "#335066", "#B77192", "#336644", "#A4B771", "#336636", "#B77194", "#513366", "#7187B7", "#33664B", "#A171B7", "#663340", "#B771AE", "#333366", "#B7A371", "#B79271", "#8A71B7", "#333D66", "#B77178", "#665033", "#B7B271", "#B5815E", "#E8E0C8", "#34505E", "#B7A971", "#336660", "#336649", "#7A68B5", "#B771A8", "#596633", "#7197B7", "#664133", "#B471B7", "#33664F", "#717CB7", "#66334F", "#B77177", "#4F6633", "#333766", "#B77198", "#663364", "#B77197", "#493366", "#F5D76E", "#FFF9DC", "#A2B771", "#33663E", "#B79A71", "#336643", "#B78B71", "#436633", "#B77185", "#536633", "#6E5A44", "#A8B771", "#3F6633", "#363366", "#B7AA71", "#336646", "#B79F71", "#335566", "#663433", "#71B78E", "#4C6633", "#B771B7", "#333566", "#606633", "#71A8B7", "#665533", "#71ADB7", "#71B782", "#71B77B", "#663360", "#71B7A7", "#3B6633", "#90B771", "#663344", "#AF71B7", "#664633", "#71B778", "#4C3366", "#3E7A66", "#9071B7", "#9CB771", "#333B66", "#6FA08A", "#7571B7", "#336657", "#78B771", "#336662", "#B5B771", "#336645", "#4E6633", "#A071B7", "#664833", "#665A33", "#AA71B7", "#553366", "#B78371", "#366633", "#8571B7", "#3E3366", "#9A71B7", "#336651", "#7B71B7", "#663C33", "#ABB771", "#66334E", "#336665", "#71B772", "#7194B7", "#71B776", "#383366", "#75B771", "#663350", "#5E4A66", "#C9B5D3", "#B7B771", "#403366", "#B771AF", "#336466", "#82B771", "#F0F0F0", "#6A6A78", "#84B771", "#B771AA", "#665B33", "#663357", "#33664E", "#A3B771", "#4A3366", "#B7B071", "#665833", "#719BB7", "#663365", "#B571B7", "#664B33", "#71B777", "#334F66", "#6E4A72", "#A98E4E"];
+    const ITEMS = {
+      ore: [
+        ["ghast_tear", "가스트 눈물", 2, 142, 0, 1],
+        ["leather", "가죽", 16, 155, 2, 1],
+        ["spider_eye", "거미 눈", 64, 103, 3, 4],
+        ["turtle_scute", "거북 인갑", 4, 28, 5, 1],
+        ["ancient_debris", "고대 잔해", -6, 9, 6, 7],
+        ["copper_ore", "구리 광석", 6, 77, 8, 9],
+        ["copper_block", "구리 블록", 2, 21, 9, 10],
+        ["raw_copper", "구리 원석", 24, 91, 9, 10],
+        ["raw_copper_block", "구리 원석 블록", 2, 21, 9, 10],
+        ["copper_nugget", "구리 조각", 192, 113, 9, 1],
+        ["copper_ingot", "구리 주괴", 24, 74, 9, 11],
+        ["gold_ore", "금 광석", 5, 77, 8, 12],
+        ["gold_block", "금 블록", -2, 21, 12, 10],
+        ["raw_gold", "금 원석", 6, 91, 12, 10],
+        ["raw_gold_block", "금 원석 블록", -2, 21, 12, 10],
+        ["gold_nugget", "금 조각", 48, 113, 12, 11],
+        ["gold_ingot", "금 주괴", 6, 74, 12, 11],
+        ["feather", "깃털", 64, 135, 13, 14],
+        ["nether_gold_ore", "네더 금 광석", 5, 77, 15, 12],
+        ["nether_brick", "네더 벽돌", 128, 74, 16, 11],
+        ["quartz", "네더 석영", 32, 23, 17, 1],
+        ["nether_quartz_ore", "네더 석영 광석", 24, 77, 15, 17],
+        ["netherite_block", "네더라이트 블록", -216, 21, 18, 10],
+        ["netherite_ingot", "네더라이트 주괴", -24, 74, 18, 11],
+        ["netherite_scrap", "네더라이트 파편", -6, 91, 19, 1],
+        ["snowball", "눈덩이", 256, 98, 20, 1],
+        ["diamond", "다이아몬드", -1, 125, 21, 1],
+        ["diamond_block", "다이아몬드 블록", -9, 21, 21, 10],
+        ["redstone_ore", "레드스톤 광석", 6, 77, 8, 22],
+        ["magma_cream", "마그마 크림", 8, 98, 23, 1],
+        ["stick", "막대기", 256, 179, 24, 1],
+        ["ink_sac", "먹물 주머니", 16, 145, 25, 1],
+        ["waxed_copper_block", "밀랍칠한 구리 블록", 2, 21, 9, 10],
+        ["glow_ink_sac", "발광 먹물 주머니", 16, 145, 26, 1],
+        ["glowstone_dust", "발광석 가루", 32, 62, 27, 28],
+        ["fermented_spider_eye", "발효된 거미 눈", 16, 103, 29, 30],
+        ["honeycomb", "벌집 조각", 16, 28, 31, 1],
+        ["brick", "벽돌", 64, 74, 32, 11],
+        ["flint", "부싯돌", 64, 91, 33, 1],
+        ["sea_pickle", "불우렁쉥이", 32, 22, 34, 1],
+        ["breeze_rod", "브리즈 막대기", 4, 63, 35, 1],
+        ["blaze_powder", "블레이즈 가루", 12, 62, 36, 37],
+        ["blaze_rod", "블레이즈 막대기", 6, 63, 36, 1],
+        ["map", "빈 지도", 1, 129, 38, 39],
+        ["bone", "뼈다귀", 64, 65, 40, 1],
+        ["quartz_block", "석영 블록", 8, 21, 17, 10],
+        ["coal", "석탄", 32, 91, 41, 1],
+        ["coal_ore", "석탄 광석", 24, 77, 8, 42],
+        ["coal_block", "석탄 블록", 3, 21, 42, 10],
+        ["resin_clump", "수지 덩어리", 64, 113, 43, 1],
+        ["resin_brick", "수지 벽돌", 48, 74, 32, 11],
+        ["charcoal", "숯", 32, 91, 44, 1],
+        ["slime_ball", "슬라임볼", 16, 98, 45, 1],
+        ["string", "실", 64, 180, 46, 1],
+        ["deepslate_copper_ore", "심층암 구리 광석", 6, 77, 47, 9],
+        ["deepslate_gold_ore", "심층암 금 광석", 5, 77, 47, 12],
+        ["deepslate_redstone_ore", "심층암 레드스톤 광석", 6, 77, 47, 22],
+        ["deepslate_coal_ore", "심층암 석탄 광석", 24, 77, 47, 42],
+        ["deepslate_emerald_ore", "심층암 에메랄드 광석", 3, 77, 47, 48],
+        ["deepslate_iron_ore", "심층암 철 광석", 6, 77, 47, 49],
+        ["deepslate_lapis_ore", "심층암 청금석 광석", 6, 77, 47, 50],
+        ["armadillo_scute", "아르마딜로 인갑", 4, 28, 51, 1],
+        ["ice_crystal", "얼음 수정", 16, 22, 52, 1],
+        ["ice_ball", "얼음덩이", 64, 98, 53, 1],
+        ["emerald", "에메랄드", 4, 131, 48, 1],
+        ["emerald_ore", "에메랄드 광석", 3, 77, 8, 48],
+        ["emerald_block", "에메랄드 블록", -2, 21, 48, 10],
+        ["ender_pearl", "엔더 진주", 8, 98, 54, 1],
+        ["ender_eye", "엔더의 눈", 4, 103, 55, 56],
+        ["glass_bottle", "유리병", 128, 143, 57, 1],
+        ["amethyst_cluster", "자수정 군집", 8, 22, 58, 10],
+        ["amethyst_block", "자수정 블록", 4, 21, 58, 10],
+        ["amethyst_shard", "자수정 조각", 16, 23, 59, 1],
+        ["small_amethyst_bud", "작은 자수정 봉오리", 8, 22, 58, 10],
+        ["clay_ball", "점토 덩이", 128, 98, 60, 1],
+        ["paper", "종이", 64, 129, 61, 62],
+        ["medium_amethyst_bud", "중간 자수정 봉오리", 8, 22, 58, 10],
+        ["book", "책", 8, 66, 63, 64],
+        ["iron_ore", "철 광석", 6, 77, 8, 49],
+        ["iron_block", "철 블록", -1, 21, 49, 10],
+        ["raw_iron", "철 원석", 8, 91, 49, 10],
+        ["raw_iron_block", "철 원석 블록", -1, 21, 49, 10],
+        ["iron_nugget", "철 조각", 64, 113, 49, 11],
+        ["iron_ingot", "철 주괴", 8, 74, 49, 11],
+        ["lapis_lazuli", "청금석", 32, 91, 50, 1],
+        ["lapis_ore", "청금석 광석", 6, 77, 8, 50],
+        ["lapis_block", "청금석 블록", 3, 21, 50, 10],
+        ["large_amethyst_bud", "큰 자수정 봉오리", 8, 22, 58, 10],
+        ["rabbit_hide", "토끼 가죽", 16, 155, 65, 1],
+        ["rabbit_foot", "토끼발", 4, 172, 66, 1],
+        ["phantom_membrane", "팬텀 막", 4, 167, 62, 1],
+        ["firework_star", "폭죽 탄약", 16, 138, 67, 1],
+        ["prismarine_crystals", "프리즈머린 수정", 32, 22, 68, 1],
+        ["prismarine_shard", "프리즈머린 조각", 32, 23, 69, 1],
+        ["gunpowder", "화약", 16, 62, 70, 71]
+      ],
+      gear: [
+        ["powder_snow_bucket", "가루눈 양동이", 2, 31, 72, 1],
+        ["shears", "가위", 4, 175, 49, 73],
+        ["leather_horse_armor", "가죽 말 갑옷", 2, 110, 74, 11],
+        ["leather_helmet", "가죽 모자", 3, 89, 74, 11],
+        ["leather_leggings", "가죽 바지", 2, 90, 74, 11],
+        ["leather_boots", "가죽 장화", 4, 87, 74, 11],
+        ["leather_chestplate", "가죽 조끼", 2, 88, 74, 11],
+        ["turtle_helmet", "거북 등딱지", -1, 89, 75, 11],
+        ["copper_sword", "구리 검", 10, 117, 9, 11],
+        ["copper_pickaxe", "구리 곡괭이", 6, 114, 9, 11],
+        ["copper_hoe", "구리 괭이", 10, 109, 9, 11],
+        ["copper_axe", "구리 도끼", 6, 105, 9, 11],
+        ["copper_leggings", "구리 레깅스", 3, 90, 9, 11],
+        ["copper_horse_armor", "구리 말 갑옷", -2, 110, 9, 11],
+        ["copper_boots", "구리 부츠", 6, 87, 9, 11],
+        ["copper_shovel", "구리 삽", 20, 115, 9, 11],
+        ["copper_nautilus_armor", "구리 앵무조개 갑옷", -3, 112, 9, 11],
+        ["copper_spear", "구리 창", 20, 116, 9, 11],
+        ["copper_helmet", "구리 투구", 4, 89, 9, 11],
+        ["copper_chestplate", "구리 흉갑", 3, 88, 9, 11],
+        ["golden_sword", "금 검", 2, 117, 12, 11],
+        ["golden_pickaxe", "금 곡괭이", 1, 114, 12, 11],
+        ["golden_hoe", "금 괭이", 2, 109, 12, 11],
+        ["golden_axe", "금 도끼", 1, 105, 12, 11],
+        ["golden_leggings", "금 레깅스", -1, 90, 12, 11],
+        ["golden_horse_armor", "금 말 갑옷", -3, 110, 12, 11],
+        ["golden_boots", "금 부츠", 1, 87, 12, 11],
+        ["golden_shovel", "금 삽", 5, 115, 12, 11],
+        ["golden_nautilus_armor", "금 앵무조개 갑옷", -3, 112, 12, 11],
+        ["golden_spear", "금 창", 5, 116, 12, 11],
+        ["golden_helmet", "금 투구", -1, 89, 12, 11],
+        ["golden_chestplate", "금 흉갑", -1, 88, 12, 11],
+        ["lead", "끈", 24, 153, 76, 1],
+        ["wooden_sword", "나무 검", 96, 117, 77, 11],
+        ["wooden_pickaxe", "나무 곡괭이", 64, 114, 77, 11],
+        ["wooden_hoe", "나무 괭이", 64, 109, 77, 11],
+        ["wooden_axe", "나무 도끼", 64, 105, 77, 11],
+        ["wooden_shovel", "나무 삽", 128, 115, 77, 11],
+        ["wooden_spear", "나무 창", 128, 116, 77, 11],
+        ["compass", "나침반", 1, 99, 78, 79],
+        ["fishing_rod", "낚싯대", 24, 83, 80, 1],
+        ["netherite_sword", "네더라이트 검", -38, 117, 18, 11],
+        ["netherite_pickaxe", "네더라이트 곡괭이", -39, 114, 18, 11],
+        ["netherite_hoe", "네더라이트 괭이", -38, 109, 18, 11],
+        ["netherite_axe", "네더라이트 도끼", -39, 105, 18, 11],
+        ["netherite_leggings", "네더라이트 레깅스", -43, 90, 18, 11],
+        ["netherite_horse_armor", "네더라이트 말 갑옷", -42, 110, 18, 11],
+        ["netherite_boots", "네더라이트 부츠", -40, 87, 18, 11],
+        ["netherite_shovel", "네더라이트 삽", -37, 115, 18, 11],
+        ["netherite_nautilus_armor", "네더라이트 앵무조개 갑옷", -44, 112, 18, 11],
+        ["netherite_spear", "네더라이트 창", -37, 116, 18, 11],
+        ["netherite_helmet", "네더라이트 투구", -41, 89, 18, 11],
+        ["netherite_chestplate", "네더라이트 흉갑", -44, 88, 18, 11],
+        ["wolf_armor", "늑대 갑옷", -2, 110, 51, 1],
+        ["diamond_sword", "다이아몬드 검", -2, 117, 21, 11],
+        ["diamond_pickaxe", "다이아몬드 곡괭이", -3, 114, 21, 11],
+        ["diamond_hoe", "다이아몬드 괭이", -2, 109, 21, 11],
+        ["diamond_axe", "다이아몬드 도끼", -3, 105, 21, 11],
+        ["diamond_leggings", "다이아몬드 레깅스", -7, 90, 21, 11],
+        ["diamond_horse_armor", "다이아몬드 말 갑옷", -6, 110, 21, 11],
+        ["diamond_boots", "다이아몬드 부츠", -4, 87, 21, 11],
+        ["diamond_shovel", "다이아몬드 삽", -1, 115, 21, 11],
+        ["diamond_nautilus_armor", "다이아몬드 앵무조개 갑옷", -8, 112, 21, 11],
+        ["diamond_spear", "다이아몬드 창", -1, 116, 21, 11],
+        ["diamond_helmet", "다이아몬드 투구", -5, 89, 21, 11],
+        ["diamond_chestplate", "다이아몬드 흉갑", -8, 88, 21, 11],
+        ["carrot_on_a_stick", "당근 낚싯대", 16, 83, 80, 1],
+        ["cod_bucket", "대구가 담긴 양동이", 1, 31, 81, 1],
+        ["stone_sword", "돌 검", 96, 117, 8, 11],
+        ["stone_pickaxe", "돌 곡괭이", 64, 114, 8, 11],
+        ["stone_hoe", "돌 괭이", 64, 109, 8, 11],
+        ["stone_axe", "돌 도끼", 64, 105, 8, 11],
+        ["stone_shovel", "돌 삽", 128, 115, 8, 11],
+        ["stone_spear", "돌 창", 128, 116, 8, 11],
+        ["wind_charge", "돌풍구", 16, 98, 82, 1],
+        ["warped_fungus_on_a_stick", "뒤틀린 균 낚싯대", 12, 83, 80, 1],
+        ["recovery_compass", "만회 나침반", -17, 99, 83, 84],
+        ["spyglass", "망원경", 6, 178, 9, 85],
+        ["water_bucket", "물 양동이", 1, 31, 86, 1],
+        ["shield", "방패", 6, 177, 24, 87],
+        ["pufferfish_bucket", "복어가 담긴 양동이", 1, 31, 88, 1],
+        ["flint_and_steel", "부싯돌과 부시", 6, 139, 80, 1],
+        ["spectral_arrow", "분광 화살", 12, 30, 89, 1],
+        ["chainmail_leggings", "사슬 레깅스", -2, 90, 90, 11],
+        ["chainmail_boots", "사슬 부츠", -1, 87, 90, 11],
+        ["chainmail_helmet", "사슬 투구", -1, 89, 90, 11],
+        ["chainmail_chestplate", "사슬 흉갑", -2, 88, 90, 11],
+        ["trident", "삼지창", -24, 183, 91, 92],
+        ["brush", "솔", 16, 78, 9, 64],
+        ["crossbow", "쇠뇌", 4, 123, 80, 1],
+        ["clock", "시계", 1, 99, 27, 93],
+        ["axolotl_bucket", "아홀로틀이 담긴 양동이", -2, 31, 94, 1],
+        ["saddle", "안장", -1, 173, 2, 95],
+        ["bucket", "양동이", 2, 31, 96, 1],
+        ["salmon_bucket", "연어가 담긴 양동이", 1, 31, 97, 1],
+        ["tropical_fish_bucket", "열대어가 담긴 양동이", 1, 31, 98, 1],
+        ["tadpole_bucket", "올챙이가 담긴 양동이", 1, 31, 99, 1],
+        ["lava_bucket", "용암 양동이", 1, 31, 100, 1],
+        ["sulfur_cube_bucket", "유황 큐브가 담긴 양동이", -1, 31, 101, 1],
+        ["name_tag", "이름표", 48, 163, 102, 103],
+        ["iron_sword", "철 검", 3, 117, 49, 11],
+        ["iron_pickaxe", "철 곡괭이", 2, 114, 49, 11],
+        ["iron_hoe", "철 괭이", 3, 109, 49, 11],
+        ["iron_axe", "철 도끼", 2, 105, 49, 11],
+        ["iron_leggings", "철 레깅스", -1, 90, 49, 11],
+        ["iron_horse_armor", "철 말 갑옷", -2, 110, 49, 11],
+        ["iron_boots", "철 부츠", 2, 87, 49, 11],
+        ["iron_shovel", "철 삽", 6, 115, 49, 11],
+        ["iron_nautilus_armor", "철 앵무조개 갑옷", -3, 112, 49, 11],
+        ["iron_spear", "철 창", 6, 116, 49, 11],
+        ["iron_helmet", "철 투구", 1, 89, 49, 11],
+        ["iron_chestplate", "철 흉갑", -1, 88, 49, 11],
+        ["mace", "철퇴", -48, 159, 104, 105],
+        ["firework_rocket", "폭죽 로켓", 32, 137, 106, 79],
+        ["arrow", "화살", 64, 30, 78, 1],
+        ["fire_charge", "화염구", 16, 98, 107, 1],
+        ["bow", "활", 16, 69, 80, 1]
+      ],
+      food: [
+        ["brown_egg", "갈색 달걀", 64, 19, 108, 109],
+        ["potato", "감자", 64, 33, 110, 111],
+        ["turtle_egg", "거북알", 2, 19, 112, 113],
+        ["hay_block", "건초 더미", 6, 38, 114, 115],
+        ["baked_potato", "구운 감자", 64, 33, 116, 117],
+        ["bowl", "그릇", 256, 45, 24, 118],
+        ["honey_bottle", "꿀이 든 병", 16, 127, 119, 1],
+        ["nether_wart", "네더 사마귀", 64, 141, 120, 1],
+        ["egg", "달걀", 64, 19, 121, 122],
+        ["sweet_berries", "달콤한 열매", 64, 141, 123, 1],
+        ["carrot", "당근", 64, 43, 124, 1],
+        ["poisonous_potato", "독이 있는 감자", 64, 33, 125, 126],
+        ["dried_kelp", "말린 켈프", 256, 129, 127, 128],
+        ["dried_kelp_block", "말린 켈프 블록", 24, 75, 129, 1],
+        ["wheat", "밀", 64, 185, 130, 131],
+        ["wheat_seeds", "밀 씨앗", 256, 44, 132, 133],
+        ["glistering_melon_slice", "반짝이는 수박 조각", 6, 144, 134, 1],
+        ["glow_berries", "발광 열매", 32, 141, 135, 1],
+        ["mushroom_stew", "버섯 스튜", 12, 45, 24, 136],
+        ["pitcher_pod", "벌레잡이풀 꼬투리", 8, 44, 137, 138],
+        ["pufferfish", "복어", 16, 170, 88, 139],
+        ["beetroot", "비트", 64, 43, 140, 1],
+        ["beetroot_soup", "비트 수프", 10, 45, 24, 120],
+        ["beetroot_seeds", "비트 씨앗", 64, 44, 141, 142],
+        ["bread", "빵", 20, 72, 143, 144],
+        ["bone_meal", "뼛가루", 192, 62, 22, 145],
+        ["apple", "사과", 32, 27, 146, 1],
+        ["sugar_cane", "사탕수수", 64, 34, 147, 148],
+        ["cactus", "선인장", 64, 79, 149, 1],
+        ["sugar", "설탕", 64, 62, 150, 151],
+        ["melon", "수박", 6, 160, 152, 153],
+        ["melon_slice", "수박 조각", 64, 144, 154, 1],
+        ["melon_seeds", "수박씨", 64, 44, 155, 156],
+        ["suspicious_stew", "수상한 스튜", 12, 45, 24, 157],
+        ["cooked_beef", "스테이크", 32, 42, 158, 159],
+        ["rotten_flesh", "썩은 살점", 256, 42, 160, 161],
+        ["tropical_fish", "열대어", 16, 101, 98, 162],
+        ["milk_bucket", "우유 양동이", 2, 31, 163, 1],
+        ["chicken", "익히지 않은 닭고기", 32, 94, 164, 1],
+        ["cod", "익히지 않은 대구", 32, 101, 81, 142],
+        ["porkchop", "익히지 않은 돼지고기", 32, 42, 165, 166],
+        ["beef", "익히지 않은 소고기", 32, 42, 167, 168],
+        ["mutton", "익히지 않은 양고기", 32, 42, 169, 170],
+        ["salmon", "익히지 않은 연어", 32, 101, 171, 172],
+        ["rabbit", "익히지 않은 토끼고기", 32, 42, 173, 174],
+        ["cooked_chicken", "익힌 닭고기", 32, 94, 175, 1],
+        ["cooked_cod", "익힌 대구", 32, 101, 176, 177],
+        ["cooked_porkchop", "익힌 돼지고기", 32, 42, 178, 179],
+        ["cooked_mutton", "익힌 양고기", 32, 42, 180, 181],
+        ["cooked_salmon", "익힌 연어", 32, 101, 182, 183],
+        ["cooked_rabbit", "익힌 토끼고기", 32, 42, 184, 185],
+        ["jack_o_lantern", "잭오랜턴", 32, 85, 186, 187],
+        ["carved_pumpkin", "조각된 호박", 64, 85, 188, 189],
+        ["cake", "케이크", 2, 80, 190, 191],
+        ["kelp", "켈프", 256, 147, 192, 193],
+        ["cocoa_beans", "코코아 콩", 64, 44, 194, 195],
+        ["cookie", "쿠키", 128, 104, 196, 197],
+        ["rabbit_stew", "토끼 스튜", 10, 45, 24, 198],
+        ["popped_chorus_fruit", "튀긴 후렴과", 24, 27, 199, 1],
+        ["blue_egg", "파란색 달걀", 64, 19, 200, 201],
+        ["pumpkin", "호박", 64, 160, 188, 189],
+        ["pumpkin_pie", "호박 파이", 20, 171, 202, 203],
+        ["pumpkin_seeds", "호박씨", 256, 44, 204, 205],
+        ["golden_carrot", "황금 당근", 6, 43, 12, 1],
+        ["golden_apple", "황금 사과", -1, 27, 12, 1],
+        ["torchflower_seeds", "횃불꽃 씨앗", 8, 44, 206, 207],
+        ["chorus_fruit", "후렴과", 32, 27, 208, 1]
+      ],
+      wood: [
+        ["spruce_wood", "가문비나무", 48, 9, 209, 209],
+        ["spruce_stairs", "가문비나무 계단", 128, 16, 210, 211],
+        ["spruce_trapdoor", "가문비나무 다락문", 64, 17, 210, 211],
+        ["spruce_hanging_sign", "가문비나무 매다는 표지판", 12, 7, 210, 211],
+        ["spruce_door", "가문비나무 문", 128, 4, 210, 211],
+        ["spruce_slab", "가문비나무 반 블록", 256, 15, 210, 211],
+        ["spruce_shelf", "가문비나무 선반", 64, 13, 210, 211],
+        ["spruce_fence", "가문비나무 울타리", 128, 5, 210, 211],
+        ["spruce_fence_gate", "가문비나무 울타리 문", 64, 6, 210, 211],
+        ["spruce_log", "가문비나무 원목", 64, 9, 209, 210],
+        ["spruce_planks", "가문비나무 판자", 256, 10, 210, 211],
+        ["spruce_sign", "가문비나무 표지판", 96, 14, 210, 211],
+        ["stripped_spruce_wood", "껍질 벗긴 가문비나무", 48, 9, 210, 210],
+        ["stripped_spruce_log", "껍질 벗긴 가문비나무 원목", 64, 9, 210, 210],
+        ["stripped_bamboo_block", "껍질 벗긴 대나무 블록", 64, 9, 212, 212],
+        ["stripped_warped_hyphae", "껍질 벗긴 뒤틀린 균사", 48, 9, 213, 213],
+        ["stripped_warped_stem", "껍질 벗긴 뒤틀린 자루", 64, 9, 213, 213],
+        ["stripped_mangrove_wood", "껍질 벗긴 맹그로브나무", 48, 9, 214, 214],
+        ["stripped_mangrove_log", "껍질 벗긴 맹그로브나무 원목", 64, 9, 214, 214],
+        ["stripped_cherry_wood", "껍질 벗긴 벚나무", 48, 9, 215, 215],
+        ["stripped_cherry_log", "껍질 벗긴 벚나무 원목", 64, 9, 215, 215],
+        ["stripped_acacia_wood", "껍질 벗긴 아카시아나무", 48, 9, 216, 216],
+        ["stripped_acacia_log", "껍질 벗긴 아카시아나무 원목", 64, 9, 216, 216],
+        ["stripped_birch_wood", "껍질 벗긴 자작나무", 48, 9, 217, 217],
+        ["stripped_birch_log", "껍질 벗긴 자작나무 원목", 64, 9, 217, 217],
+        ["stripped_jungle_wood", "껍질 벗긴 정글나무", 48, 9, 218, 218],
+        ["stripped_jungle_log", "껍질 벗긴 정글나무 원목", 64, 9, 218, 218],
+        ["stripped_crimson_hyphae", "껍질 벗긴 진홍빛 균사", 48, 9, 219, 219],
+        ["stripped_crimson_stem", "껍질 벗긴 진홍빛 자루", 64, 9, 219, 219],
+        ["stripped_dark_oak_wood", "껍질 벗긴 짙은 참나무", 48, 9, 220, 220],
+        ["stripped_dark_oak_log", "껍질 벗긴 짙은 참나무 원목", 64, 9, 220, 220],
+        ["stripped_oak_wood", "껍질 벗긴 참나무", 48, 9, 221, 221],
+        ["stripped_oak_log", "껍질 벗긴 참나무 원목", 64, 9, 221, 221],
+        ["stripped_pale_oak_wood", "껍질 벗긴 창백한 참나무", 48, 9, 222, 222],
+        ["stripped_pale_oak_log", "껍질 벗긴 창백한 참나무 원목", 64, 9, 222, 222],
+        ["stripped_poplar_wood", "껍질 벗긴 포플러나무", 48, 9, 223, 223],
+        ["stripped_poplar_log", "껍질 벗긴 포플러나무 원목", 64, 9, 223, 223],
+        ["bamboo_stairs", "대나무 계단", 64, 16, 212, 211],
+        ["bamboo_trapdoor", "대나무 다락문", 32, 17, 212, 211],
+        ["bamboo_hanging_sign", "대나무 매다는 표지판", 12, 7, 212, 211],
+        ["bamboo_mosaic", "대나무 모자이크", 128, 35, 212, 211],
+        ["bamboo_mosaic_stairs", "대나무 모자이크 계단", 64, 16, 212, 211],
+        ["bamboo_mosaic_slab", "대나무 모자이크 반 블록", 256, 15, 212, 211],
+        ["bamboo_door", "대나무 문", 64, 4, 212, 211],
+        ["bamboo_slab", "대나무 반 블록", 256, 15, 212, 211],
+        ["bamboo_block", "대나무 블록", 64, 9, 224, 212],
+        ["bamboo_shelf", "대나무 선반", 64, 13, 212, 211],
+        ["bamboo_fence", "대나무 울타리", 64, 5, 212, 211],
+        ["bamboo_fence_gate", "대나무 울타리 문", 32, 6, 212, 211],
+        ["bamboo_planks", "대나무 판자", 128, 10, 212, 211],
+        ["bamboo_sign", "대나무 표지판", 48, 14, 212, 211],
+        ["warped_stairs", "뒤틀린 계단", 128, 16, 213, 211],
+        ["warped_hyphae", "뒤틀린 균사", 48, 9, 225, 225],
+        ["warped_trapdoor", "뒤틀린 다락문", 64, 17, 213, 211],
+        ["warped_hanging_sign", "뒤틀린 매다는 표지판", 12, 7, 213, 211],
+        ["warped_door", "뒤틀린 문", 128, 4, 213, 211],
+        ["warped_slab", "뒤틀린 반 블록", 256, 15, 213, 211],
+        ["warped_shelf", "뒤틀린 선반", 64, 13, 213, 211],
+        ["warped_fence", "뒤틀린 울타리", 128, 5, 213, 211],
+        ["warped_fence_gate", "뒤틀린 울타리 문", 64, 6, 213, 211],
+        ["warped_stem", "뒤틀린 자루", 64, 9, 225, 213],
+        ["warped_planks", "뒤틀린 판자", 256, 10, 213, 211],
+        ["warped_sign", "뒤틀린 표지판", 96, 14, 213, 211],
+        ["mangrove_wood", "맹그로브나무", 48, 9, 226, 226],
+        ["mangrove_stairs", "맹그로브나무 계단", 128, 16, 214, 211],
+        ["mangrove_trapdoor", "맹그로브나무 다락문", 64, 17, 214, 211],
+        ["mangrove_hanging_sign", "맹그로브나무 매다는 표지판", 12, 7, 214, 211],
+        ["mangrove_door", "맹그로브나무 문", 128, 4, 214, 211],
+        ["mangrove_slab", "맹그로브나무 반 블록", 256, 15, 214, 211],
+        ["mangrove_shelf", "맹그로브나무 선반", 64, 13, 214, 211],
+        ["mangrove_fence", "맹그로브나무 울타리", 128, 5, 214, 211],
+        ["mangrove_fence_gate", "맹그로브나무 울타리 문", 64, 6, 214, 211],
+        ["mangrove_log", "맹그로브나무 원목", 64, 9, 226, 214],
+        ["mangrove_planks", "맹그로브나무 판자", 256, 10, 214, 211],
+        ["mangrove_sign", "맹그로브나무 표지판", 96, 14, 214, 211],
+        ["cherry_wood", "벚나무", 48, 9, 227, 227],
+        ["cherry_stairs", "벚나무 계단", 128, 16, 215, 211],
+        ["cherry_trapdoor", "벚나무 다락문", 64, 17, 215, 211],
+        ["cherry_hanging_sign", "벚나무 매다는 표지판", 12, 7, 215, 211],
+        ["cherry_door", "벚나무 문", 128, 4, 215, 211],
+        ["cherry_slab", "벚나무 반 블록", 256, 15, 215, 211],
+        ["cherry_shelf", "벚나무 선반", 64, 13, 215, 211],
+        ["cherry_fence", "벚나무 울타리", 128, 5, 215, 211],
+        ["cherry_fence_gate", "벚나무 울타리 문", 64, 6, 215, 211],
+        ["cherry_log", "벚나무 원목", 64, 9, 227, 215],
+        ["cherry_planks", "벚나무 판자", 256, 10, 215, 211],
+        ["cherry_sign", "벚나무 표지판", 96, 14, 215, 211],
+        ["acacia_wood", "아카시아나무", 48, 9, 228, 228],
+        ["acacia_stairs", "아카시아나무 계단", 128, 16, 216, 211],
+        ["acacia_trapdoor", "아카시아나무 다락문", 64, 17, 216, 211],
+        ["acacia_hanging_sign", "아카시아나무 매다는 표지판", 12, 7, 216, 211],
+        ["acacia_door", "아카시아나무 문", 128, 4, 216, 211],
+        ["acacia_slab", "아카시아나무 반 블록", 256, 15, 216, 211],
+        ["acacia_shelf", "아카시아나무 선반", 64, 13, 216, 211],
+        ["acacia_fence", "아카시아나무 울타리", 128, 5, 216, 211],
+        ["acacia_fence_gate", "아카시아나무 울타리 문", 64, 6, 216, 211],
+        ["acacia_log", "아카시아나무 원목", 64, 9, 228, 216],
+        ["acacia_planks", "아카시아나무 판자", 256, 10, 216, 211],
+        ["acacia_sign", "아카시아나무 표지판", 96, 14, 216, 211],
+        ["birch_wood", "자작나무", 48, 9, 229, 229],
+        ["birch_stairs", "자작나무 계단", 128, 16, 217, 211],
+        ["birch_trapdoor", "자작나무 다락문", 64, 17, 217, 211],
+        ["birch_hanging_sign", "자작나무 매다는 표지판", 12, 7, 217, 211],
+        ["birch_door", "자작나무 문", 128, 4, 217, 211],
+        ["birch_slab", "자작나무 반 블록", 256, 15, 217, 211],
+        ["birch_shelf", "자작나무 선반", 64, 13, 217, 211],
+        ["birch_fence", "자작나무 울타리", 128, 5, 217, 211],
+        ["birch_fence_gate", "자작나무 울타리 문", 64, 6, 217, 211],
+        ["birch_log", "자작나무 원목", 64, 9, 229, 217],
+        ["birch_planks", "자작나무 판자", 256, 10, 217, 211],
+        ["birch_sign", "자작나무 표지판", 96, 14, 217, 211],
+        ["jungle_wood", "정글나무", 48, 9, 230, 230],
+        ["jungle_stairs", "정글나무 계단", 128, 16, 218, 211],
+        ["jungle_trapdoor", "정글나무 다락문", 64, 17, 218, 211],
+        ["jungle_hanging_sign", "정글나무 매다는 표지판", 12, 7, 218, 211],
+        ["jungle_door", "정글나무 문", 128, 4, 218, 211],
+        ["jungle_slab", "정글나무 반 블록", 256, 15, 218, 211],
+        ["jungle_shelf", "정글나무 선반", 64, 13, 218, 211],
+        ["jungle_fence", "정글나무 울타리", 128, 5, 218, 211],
+        ["jungle_fence_gate", "정글나무 울타리 문", 64, 6, 218, 211],
+        ["jungle_log", "정글나무 원목", 64, 9, 230, 218],
+        ["jungle_planks", "정글나무 판자", 256, 10, 218, 211],
+        ["jungle_sign", "정글나무 표지판", 96, 14, 218, 211],
+        ["crimson_stairs", "진홍빛 계단", 128, 16, 219, 211],
+        ["crimson_hyphae", "진홍빛 균사", 48, 9, 231, 231],
+        ["crimson_trapdoor", "진홍빛 다락문", 64, 17, 219, 211],
+        ["crimson_hanging_sign", "진홍빛 매다는 표지판", 12, 7, 219, 211],
+        ["crimson_door", "진홍빛 문", 128, 4, 219, 211],
+        ["crimson_slab", "진홍빛 반 블록", 256, 15, 219, 211],
+        ["crimson_shelf", "진홍빛 선반", 64, 13, 219, 211],
+        ["crimson_fence", "진홍빛 울타리", 128, 5, 219, 211],
+        ["crimson_fence_gate", "진홍빛 울타리 문", 64, 6, 219, 211],
+        ["crimson_stem", "진홍빛 자루", 64, 9, 231, 219],
+        ["crimson_planks", "진홍빛 판자", 256, 10, 219, 211],
+        ["crimson_sign", "진홍빛 표지판", 96, 14, 219, 211],
+        ["dark_oak_wood", "짙은 참나무", 48, 9, 232, 232],
+        ["dark_oak_stairs", "짙은 참나무 계단", 128, 16, 220, 211],
+        ["dark_oak_trapdoor", "짙은 참나무 다락문", 64, 17, 220, 211],
+        ["dark_oak_hanging_sign", "짙은 참나무 매다는 표지판", 12, 7, 220, 211],
+        ["dark_oak_door", "짙은 참나무 문", 128, 4, 220, 211],
+        ["dark_oak_slab", "짙은 참나무 반 블록", 256, 15, 220, 211],
+        ["dark_oak_shelf", "짙은 참나무 선반", 64, 13, 220, 211],
+        ["dark_oak_fence", "짙은 참나무 울타리", 128, 5, 220, 211],
+        ["dark_oak_fence_gate", "짙은 참나무 울타리 문", 64, 6, 220, 211],
+        ["dark_oak_log", "짙은 참나무 원목", 64, 9, 232, 220],
+        ["dark_oak_planks", "짙은 참나무 판자", 256, 10, 220, 211],
+        ["dark_oak_sign", "짙은 참나무 표지판", 96, 14, 220, 211],
+        ["oak_wood", "참나무", 48, 9, 233, 233],
+        ["oak_stairs", "참나무 계단", 128, 16, 221, 211],
+        ["oak_trapdoor", "참나무 다락문", 64, 17, 221, 211],
+        ["oak_hanging_sign", "참나무 매다는 표지판", 12, 7, 221, 211],
+        ["oak_door", "참나무 문", 128, 4, 221, 211],
+        ["oak_slab", "참나무 반 블록", 256, 15, 221, 211],
+        ["oak_shelf", "참나무 선반", 64, 13, 221, 211],
+        ["oak_fence", "참나무 울타리", 128, 5, 221, 211],
+        ["oak_fence_gate", "참나무 울타리 문", 64, 6, 221, 211],
+        ["oak_log", "참나무 원목", 64, 9, 233, 221],
+        ["oak_planks", "참나무 판자", 256, 10, 221, 211],
+        ["oak_sign", "참나무 표지판", 96, 14, 221, 211],
+        ["pale_oak_wood", "창백한 참나무", 48, 9, 234, 234],
+        ["pale_oak_stairs", "창백한 참나무 계단", 128, 16, 222, 211],
+        ["pale_oak_trapdoor", "창백한 참나무 다락문", 64, 17, 222, 211],
+        ["pale_oak_hanging_sign", "창백한 참나무 매다는 표지판", 12, 7, 222, 211],
+        ["pale_oak_door", "창백한 참나무 문", 128, 4, 222, 211],
+        ["pale_oak_slab", "창백한 참나무 반 블록", 256, 15, 222, 211],
+        ["pale_oak_shelf", "창백한 참나무 선반", 64, 13, 222, 211],
+        ["pale_oak_fence", "창백한 참나무 울타리", 128, 5, 222, 211],
+        ["pale_oak_fence_gate", "창백한 참나무 울타리 문", 64, 6, 222, 211],
+        ["pale_oak_log", "창백한 참나무 원목", 64, 9, 234, 222],
+        ["pale_oak_planks", "창백한 참나무 판자", 256, 10, 222, 211],
+        ["pale_oak_sign", "창백한 참나무 표지판", 96, 14, 222, 211],
+        ["poplar_wood", "포플러나무", 48, 9, 235, 235],
+        ["poplar_stairs", "포플러나무 계단", 128, 16, 223, 211],
+        ["poplar_trapdoor", "포플러나무 다락문", 64, 17, 223, 211],
+        ["poplar_hanging_sign", "포플러나무 매다는 표지판", 12, 7, 223, 211],
+        ["poplar_door", "포플러나무 문", 128, 4, 223, 211],
+        ["poplar_slab", "포플러나무 반 블록", 256, 15, 223, 211],
+        ["poplar_shelf", "포플러나무 선반", 64, 13, 223, 211],
+        ["poplar_fence", "포플러나무 울타리", 128, 5, 223, 211],
+        ["poplar_fence_gate", "포플러나무 울타리 문", 64, 6, 223, 211],
+        ["poplar_log", "포플러나무 원목", 64, 9, 235, 223],
+        ["poplar_planks", "포플러나무 판자", 256, 10, 223, 211],
+        ["poplar_sign", "포플러나무 표지판", 96, 14, 223, 211]
+      ],
+      stone: [
+        ["copper_grate", "구리 격자", 10, 17, 9, 211],
+        ["copper_trapdoor", "구리 다락문", 6, 17, 9, 211],
+        ["copper_door", "구리 문", 12, 4, 9, 211],
+        ["cracked_nether_bricks", "금 간 네더 벽돌", 24, 40, 16, 10],
+        ["cracked_stone_bricks", "금 간 석재 벽돌", 128, 40, 8, 10],
+        ["cracked_deepslate_bricks", "금 간 심층암 벽돌", 128, 40, 47, 10],
+        ["cracked_deepslate_tiles", "금 간 심층암 타일", 128, 40, 47, 10],
+        ["cracked_polished_blackstone_bricks", "금 간 윤나는 흑암 벽돌", 128, 40, 236, 10],
+        ["cut_copper", "깎인 구리", 10, 35, 9, 10],
+        ["cut_copper_stairs", "깎인 구리 계단", 10, 16, 9, 211],
+        ["cut_copper_slab", "깎인 구리 반 블록", 20, 15, 9, 211],
+        ["cut_red_sandstone", "깎인 붉은 사암", 64, 35, 237, 10],
+        ["cut_red_sandstone_slab", "깎인 붉은 사암 반 블록", 128, 15, 237, 211],
+        ["cut_sandstone", "깎인 사암", 64, 35, 238, 10],
+        ["cut_sandstone_slab", "깎인 사암 반 블록", 128, 15, 238, 211],
+        ["packed_ice_bricks", "꽁꽁 언 얼음 벽돌", 12, 75, 239, 10],
+        ["packed_ice_brick_stairs", "꽁꽁 언 얼음 벽돌 계단", 12, 16, 239, 211],
+        ["packed_ice_brick_wall", "꽁꽁 언 얼음 벽돌 담장", 12, 24, 239, 211],
+        ["packed_ice_brick_slab", "꽁꽁 언 얼음 벽돌 반 블록", 24, 15, 239, 211],
+        ["nether_bricks", "네더 벽돌 (블록)", 32, 75, 16, 10],
+        ["nether_brick_stairs", "네더 벽돌 계단", 32, 16, 16, 211],
+        ["nether_brick_wall", "네더 벽돌 담장", 32, 24, 16, 211],
+        ["nether_brick_slab", "네더 벽돌 반 블록", 64, 15, 16, 211],
+        ["nether_brick_fence", "네더 벽돌 울타리", 32, 5, 16, 211],
+        ["weathered_copper", "녹슨 구리", 2, 21, 240, 10],
+        ["weathered_copper_grate", "녹슨 구리 격자", 8, 17, 240, 211],
+        ["weathered_copper_trapdoor", "녹슨 구리 다락문", 5, 17, 240, 211],
+        ["weathered_copper_door", "녹슨 구리 문", 10, 4, 240, 211],
+        ["weathered_cut_copper", "녹슨 깎인 구리", 8, 35, 240, 10],
+        ["weathered_cut_copper_stairs", "녹슨 깎인 구리 계단", 8, 16, 240, 211],
+        ["weathered_cut_copper_slab", "녹슨 깎인 구리 반 블록", 16, 15, 240, 211],
+        ["weathered_chiseled_copper", "녹슨 조각된 구리", 8, 21, 240, 10],
+        ["snow_bricks", "눈 벽돌", 64, 75, 32, 10],
+        ["snow_brick_stairs", "눈 벽돌 계단", 32, 16, 32, 211],
+        ["snow_brick_wall", "눈 벽돌 담장", 64, 24, 32, 211],
+        ["snow_brick_slab", "눈 벽돌 반 블록", 128, 15, 32, 211],
+        ["packed_mud", "단단한 진흙", 48, 21, 241, 10],
+        ["potent_sulfur", "독한 유황", 16, 77, 101, 242],
+        ["stone", "돌", 256, 21, 8, 10],
+        ["stone_stairs", "돌 계단", 256, 16, 8, 211],
+        ["stone_slab", "돌 반 블록", 256, 15, 8, 211],
+        ["smooth_stone", "매끄러운 돌", 128, 169, 8, 10],
+        ["smooth_stone_slab", "매끄러운 돌 반 블록", 256, 15, 8, 211],
+        ["smooth_red_sandstone", "매끄러운 붉은 사암", 48, 169, 237, 10],
+        ["smooth_red_sandstone_stairs", "매끄러운 붉은 사암 계단", 48, 16, 237, 211],
+        ["smooth_red_sandstone_slab", "매끄러운 붉은 사암 반 블록", 96, 15, 237, 211],
+        ["smooth_sandstone", "매끄러운 사암", 48, 169, 238, 10],
+        ["smooth_sandstone_stairs", "매끄러운 사암 계단", 48, 16, 238, 211],
+        ["smooth_sandstone_slab", "매끄러운 사암 반 블록", 96, 15, 238, 211],
+        ["smooth_quartz_stairs", "매끄러운 석영 계단", 6, 16, 17, 211],
+        ["smooth_quartz_slab", "매끄러운 석영 반 블록", 12, 15, 17, 211],
+        ["smooth_quartz", "매끄러운 석영 블록", 6, 169, 17, 10],
+        ["smooth_basalt", "매끄러운 현무암", 128, 169, 243, 10],
+        ["waxed_copper_grate", "밀랍칠한 구리 격자", 8, 17, 9, 211],
+        ["waxed_copper_trapdoor", "밀랍칠한 구리 다락문", 4, 17, 9, 211],
+        ["waxed_copper_door", "밀랍칠한 구리 문", 6, 4, 9, 211],
+        ["waxed_cut_copper", "밀랍칠한 깎인 구리", 8, 35, 9, 10],
+        ["waxed_cut_copper_stairs", "밀랍칠한 깎인 구리 계단", 8, 16, 9, 211],
+        ["waxed_cut_copper_slab", "밀랍칠한 깎인 구리 반 블록", 16, 15, 9, 211],
+        ["waxed_weathered_copper", "밀랍칠한 녹슨 구리", 1, 21, 240, 10],
+        ["waxed_weathered_copper_grate", "밀랍칠한 녹슨 구리 격자", 6, 17, 240, 211],
+        ["waxed_weathered_copper_trapdoor", "밀랍칠한 녹슨 구리 다락문", 3, 17, 240, 211],
+        ["waxed_weathered_copper_door", "밀랍칠한 녹슨 구리 문", 6, 4, 240, 211],
+        ["waxed_weathered_cut_copper", "밀랍칠한 녹슨 깎인 구리", 6, 35, 240, 10],
+        ["waxed_weathered_cut_copper_stairs", "밀랍칠한 녹슨 깎인 구리 계단", 6, 16, 240, 211],
+        ["waxed_weathered_cut_copper_slab", "밀랍칠한 녹슨 깎인 구리 반 블록", 12, 15, 240, 211],
+        ["waxed_weathered_chiseled_copper", "밀랍칠한 녹슨 조각된 구리", 6, 21, 240, 10],
+        ["waxed_oxidized_copper", "밀랍칠한 산화된 구리", 1, 21, 244, 10],
+        ["waxed_oxidized_copper_grate", "밀랍칠한 산화된 구리 격자", 6, 17, 244, 211],
+        ["waxed_oxidized_copper_trapdoor", "밀랍칠한 산화된 구리 다락문", 3, 17, 244, 211],
+        ["waxed_oxidized_copper_door", "밀랍칠한 산화된 구리 문", 5, 4, 244, 211],
+        ["waxed_oxidized_cut_copper", "밀랍칠한 산화된 깎인 구리", 6, 35, 244, 10],
+        ["waxed_oxidized_cut_copper_stairs", "밀랍칠한 산화된 깎인 구리 계단", 6, 16, 244, 211],
+        ["waxed_oxidized_cut_copper_slab", "밀랍칠한 산화된 깎인 구리 반 블록", 12, 15, 244, 211],
+        ["waxed_oxidized_chiseled_copper", "밀랍칠한 산화된 조각된 구리", 6, 21, 244, 10],
+        ["waxed_exposed_copper", "밀랍칠한 약간 녹슨 구리", 2, 21, 245, 10],
+        ["waxed_exposed_copper_grate", "밀랍칠한 약간 녹슨 구리 격자", 8, 17, 245, 211],
+        ["waxed_exposed_copper_trapdoor", "밀랍칠한 약간 녹슨 구리 다락문", 4, 17, 245, 211],
+        ["waxed_exposed_copper_door", "밀랍칠한 약간 녹슨 구리 문", 6, 4, 245, 211],
+        ["waxed_exposed_cut_copper", "밀랍칠한 약간 녹슨 깎인 구리", 8, 35, 245, 10],
+        ["waxed_exposed_cut_copper_stairs", "밀랍칠한 약간 녹슨 깎인 구리 계단", 8, 16, 245, 211],
+        ["waxed_exposed_cut_copper_slab", "밀랍칠한 약간 녹슨 깎인 구리 반 블록", 16, 15, 245, 211],
+        ["waxed_exposed_chiseled_copper", "밀랍칠한 약간 녹슨 조각된 구리", 8, 21, 245, 10],
+        ["waxed_chiseled_copper", "밀랍칠한 조각된 구리", 8, 95, 9, 10],
+        ["calcite", "방해석", 256, 21, 246, 10],
+        ["calcite_stairs", "방해석 계단", 256, 16, 246, 211],
+        ["calcite_pillar", "방해석 기둥", 256, 38, 246, 247],
+        ["calcite_wall", "방해석 담장", 256, 24, 246, 211],
+        ["calcite_slab", "방해석 반 블록", 256, 15, 246, 211],
+        ["honeycomb_block", "벌집 조각 블록", 4, 35, 31, 1],
+        ["bricks", "벽돌 (블록)", 20, 75, 32, 10],
+        ["brick_stairs", "벽돌 계단", 20, 16, 32, 211],
+        ["brick_wall", "벽돌 담장", 20, 24, 32, 211],
+        ["brick_slab", "벽돌 반 블록", 32, 15, 32, 211],
+        ["red_nether_bricks", "붉은 네더 벽돌", 20, 75, 248, 10],
+        ["red_nether_brick_stairs", "붉은 네더 벽돌 계단", 20, 16, 248, 211],
+        ["red_nether_brick_wall", "붉은 네더 벽돌 담장", 20, 24, 248, 211],
+        ["red_nether_brick_slab", "붉은 네더 벽돌 반 블록", 32, 15, 248, 211],
+        ["red_sandstone", "붉은 사암", 64, 21, 237, 10],
+        ["red_sandstone_stairs", "붉은 사암 계단", 64, 16, 237, 211],
+        ["red_sandstone_wall", "붉은 사암 담장", 64, 24, 237, 211],
+        ["red_sandstone_slab", "붉은 사암 반 블록", 128, 15, 237, 211],
+        ["bone_block", "뼈 블록", 20, 38, 249, 250],
+        ["sandstone", "사암", 64, 21, 238, 10],
+        ["sandstone_stairs", "사암 계단", 64, 16, 238, 211],
+        ["sandstone_wall", "사암 담장", 64, 24, 238, 211],
+        ["sandstone_slab", "사암 반 블록", 128, 15, 238, 211],
+        ["oxidized_copper", "산화된 구리", 2, 21, 244, 10],
+        ["oxidized_copper_grate", "산화된 구리 격자", 8, 17, 244, 211],
+        ["oxidized_copper_trapdoor", "산화된 구리 다락문", 4, 17, 244, 211],
+        ["oxidized_copper_door", "산화된 구리 문", 8, 4, 244, 211],
+        ["oxidized_cut_copper", "산화된 깎인 구리", 8, 35, 244, 10],
+        ["oxidized_cut_copper_stairs", "산화된 깎인 구리 계단", 8, 16, 244, 211],
+        ["oxidized_cut_copper_slab", "산화된 깎인 구리 반 블록", 16, 15, 244, 211],
+        ["oxidized_chiseled_copper", "산화된 조각된 구리", 8, 21, 244, 10],
+        ["quartz_stairs", "석영 계단", 8, 16, 17, 211],
+        ["quartz_pillar", "석영 기둥", 8, 38, 17, 247],
+        ["quartz_slab", "석영 반 블록", 16, 15, 17, 211],
+        ["quartz_bricks", "석영 벽돌", 8, 75, 17, 10],
+        ["stone_bricks", "석재 벽돌", 256, 75, 8, 10],
+        ["stone_brick_stairs", "석재 벽돌 계단", 256, 16, 8, 211],
+        ["stone_brick_wall", "석재 벽돌 담장", 256, 24, 8, 211],
+        ["stone_brick_slab", "석재 벽돌 반 블록", 256, 15, 8, 211],
+        ["diorite", "섬록암", 256, 21, 251, 10],
+        ["diorite_stairs", "섬록암 계단", 256, 16, 251, 211],
+        ["diorite_wall", "섬록암 담장", 256, 24, 251, 211],
+        ["diorite_slab", "섬록암 반 블록", 256, 15, 251, 211],
+        ["resin_bricks", "수지 벽돌 (블록)", 12, 75, 32, 10],
+        ["resin_brick_stairs", "수지 벽돌 계단", 12, 16, 32, 211],
+        ["resin_brick_wall", "수지 벽돌 담장", 12, 24, 32, 211],
+        ["resin_brick_slab", "수지 벽돌 반 블록", 24, 15, 32, 211],
+        ["resin_block", "수지 블록", 6, 21, 43, 10],
+        ["deepslate", "심층암", 256, 21, 47, 10],
+        ["deepslate_bricks", "심층암 벽돌", 256, 75, 47, 10],
+        ["deepslate_brick_stairs", "심층암 벽돌 계단", 256, 16, 47, 211],
+        ["deepslate_brick_wall", "심층암 벽돌 담장", 256, 24, 47, 211],
+        ["deepslate_brick_slab", "심층암 벽돌 반 블록", 256, 15, 47, 211],
+        ["cobbled_deepslate", "심층암 조약돌", 256, 77, 47, 252],
+        ["cobbled_deepslate_stairs", "심층암 조약돌 계단", 256, 16, 47, 211],
+        ["cobbled_deepslate_wall", "심층암 조약돌 담장", 256, 24, 47, 211],
+        ["cobbled_deepslate_slab", "심층암 조약돌 반 블록", 256, 15, 47, 211],
+        ["deepslate_tiles", "심층암 타일", 256, 35, 47, 10],
+        ["deepslate_tile_stairs", "심층암 타일 계단", 256, 16, 47, 211],
+        ["deepslate_tile_wall", "심층암 타일 담장", 256, 24, 47, 211],
+        ["deepslate_tile_slab", "심층암 타일 반 블록", 256, 15, 47, 211],
+        ["andesite", "안산암", 256, 21, 253, 10],
+        ["andesite_stairs", "안산암 계단", 256, 16, 253, 211],
+        ["andesite_wall", "안산암 담장", 256, 24, 253, 211],
+        ["andesite_slab", "안산암 반 블록", 256, 15, 253, 211],
+        ["exposed_copper", "약간 녹슨 구리", 2, 21, 245, 10],
+        ["exposed_copper_grate", "약간 녹슨 구리 격자", 8, 17, 245, 211],
+        ["exposed_copper_trapdoor", "약간 녹슨 구리 다락문", 5, 17, 245, 211],
+        ["exposed_copper_door", "약간 녹슨 구리 문", 10, 4, 245, 211],
+        ["exposed_cut_copper", "약간 녹슨 깎인 구리", 8, 35, 245, 10],
+        ["exposed_cut_copper_stairs", "약간 녹슨 깎인 구리 계단", 8, 16, 245, 211],
+        ["exposed_cut_copper_slab", "약간 녹슨 깎인 구리 반 블록", 16, 15, 245, 211],
+        ["exposed_chiseled_copper", "약간 녹슨 조각된 구리", 8, 21, 245, 10],
+        ["end_stone", "엔드 돌", 256, 77, 254, 252],
+        ["end_stone_bricks", "엔드 석재 벽돌", 256, 75, 254, 10],
+        ["end_stone_brick_stairs", "엔드 석재 벽돌 계단", 256, 16, 254, 211],
+        ["end_stone_brick_wall", "엔드 석재 벽돌 담장", 256, 24, 254, 211],
+        ["end_stone_brick_slab", "엔드 석재 벽돌 반 블록", 256, 15, 254, 211],
+        ["crying_obsidian", "우는 흑요석", 6, 77, 255, 256],
+        ["sulfur", "유황", 256, 21, 101, 10],
+        ["sulfur_stairs", "유황 계단", 256, 16, 101, 211],
+        ["sulfur_wall", "유황 담장", 256, 24, 101, 211],
+        ["sulfur_slab", "유황 반 블록", 256, 15, 101, 211],
+        ["sulfur_bricks", "유황 벽돌", 256, 75, 101, 10],
+        ["sulfur_brick_stairs", "유황 벽돌 계단", 256, 16, 101, 211],
+        ["sulfur_brick_wall", "유황 벽돌 담장", 256, 24, 101, 211],
+        ["sulfur_brick_slab", "유황 벽돌 반 블록", 256, 15, 101, 211],
+        ["polished_calcite", "윤나는 방해석", 256, 169, 246, 10],
+        ["polished_calcite_stairs", "윤나는 방해석 계단", 256, 16, 246, 211],
+        ["polished_calcite_wall", "윤나는 방해석 담장", 256, 24, 246, 211],
+        ["polished_calcite_slab", "윤나는 방해석 반 블록", 256, 15, 246, 211],
+        ["polished_calcite_bricks", "윤나는 방해석 벽돌", 256, 75, 246, 10],
+        ["polished_calcite_brick_stairs", "윤나는 방해석 벽돌 계단", 256, 16, 246, 211],
+        ["polished_calcite_brick_wall", "윤나는 방해석 벽돌 담장", 256, 24, 246, 211],
+        ["polished_calcite_brick_slab", "윤나는 방해석 벽돌 반 블록", 256, 15, 246, 211],
+        ["polished_diorite", "윤나는 섬록암", 256, 169, 251, 10],
+        ["polished_diorite_stairs", "윤나는 섬록암 계단", 256, 16, 251, 211],
+        ["polished_diorite_slab", "윤나는 섬록암 반 블록", 256, 15, 251, 211],
+        ["polished_deepslate", "윤나는 심층암", 256, 169, 47, 10],
+        ["polished_deepslate_stairs", "윤나는 심층암 계단", 256, 16, 47, 211],
+        ["polished_deepslate_wall", "윤나는 심층암 담장", 256, 24, 47, 211],
+        ["polished_deepslate_slab", "윤나는 심층암 반 블록", 256, 15, 47, 211],
+        ["polished_andesite", "윤나는 안산암", 256, 169, 253, 10],
+        ["polished_andesite_stairs", "윤나는 안산암 계단", 256, 16, 253, 211],
+        ["polished_andesite_slab", "윤나는 안산암 반 블록", 256, 15, 253, 211],
+        ["polished_sulfur", "윤나는 유황", 256, 169, 101, 10],
+        ["polished_sulfur_stairs", "윤나는 유황 계단", 256, 16, 101, 211],
+        ["polished_sulfur_wall", "윤나는 유황 담장", 256, 24, 101, 211],
+        ["polished_sulfur_slab", "윤나는 유황 반 블록", 256, 15, 101, 211],
+        ["polished_tuff", "윤나는 응회암", 256, 169, 257, 10],
+        ["polished_tuff_stairs", "윤나는 응회암 계단", 256, 16, 257, 211],
+        ["polished_tuff_wall", "윤나는 응회암 담장", 256, 24, 257, 211],
+        ["polished_tuff_slab", "윤나는 응회암 반 블록", 256, 15, 257, 211],
+        ["polished_cinnabar", "윤나는 진사", 256, 169, 258, 10],
+        ["polished_cinnabar_stairs", "윤나는 진사 계단", 256, 16, 258, 211],
+        ["polished_cinnabar_wall", "윤나는 진사 담장", 256, 24, 258, 211],
+        ["polished_cinnabar_slab", "윤나는 진사 반 블록", 256, 15, 258, 211],
+        ["polished_basalt", "윤나는 현무암", 256, 169, 243, 10],
+        ["polished_granite", "윤나는 화강암", 256, 169, 259, 10],
+        ["polished_granite_stairs", "윤나는 화강암 계단", 256, 16, 259, 211],
+        ["polished_granite_slab", "윤나는 화강암 반 블록", 256, 15, 259, 211],
+        ["polished_blackstone", "윤나는 흑암", 256, 169, 236, 10],
+        ["polished_blackstone_stairs", "윤나는 흑암 계단", 256, 16, 236, 211],
+        ["polished_blackstone_wall", "윤나는 흑암 담장", 256, 24, 236, 211],
+        ["polished_blackstone_slab", "윤나는 흑암 반 블록", 256, 15, 236, 211],
+        ["polished_blackstone_bricks", "윤나는 흑암 벽돌", 256, 75, 236, 10],
+        ["polished_blackstone_brick_stairs", "윤나는 흑암 벽돌 계단", 256, 16, 236, 211],
+        ["polished_blackstone_brick_wall", "윤나는 흑암 벽돌 담장", 256, 24, 236, 211],
+        ["polished_blackstone_brick_slab", "윤나는 흑암 벽돌 반 블록", 256, 15, 236, 211],
+        ["tuff", "응회암", 256, 21, 257, 10],
+        ["tuff_stairs", "응회암 계단", 256, 16, 257, 211],
+        ["tuff_wall", "응회암 담장", 256, 24, 257, 211],
+        ["tuff_slab", "응회암 반 블록", 256, 15, 257, 211],
+        ["tuff_bricks", "응회암 벽돌", 256, 75, 32, 10],
+        ["tuff_brick_stairs", "응회암 벽돌 계단", 256, 16, 32, 211],
+        ["tuff_brick_wall", "응회암 벽돌 담장", 256, 24, 32, 211],
+        ["tuff_brick_slab", "응회암 벽돌 반 블록", 256, 15, 32, 211],
+        ["mossy_stone_bricks", "이끼 낀 석재 벽돌", 64, 75, 260, 10],
+        ["mossy_stone_brick_stairs", "이끼 낀 석재 벽돌 계단", 64, 16, 260, 211],
+        ["mossy_stone_brick_wall", "이끼 낀 석재 벽돌 담장", 64, 24, 260, 211],
+        ["mossy_stone_brick_slab", "이끼 낀 석재 벽돌 반 블록", 128, 15, 260, 211],
+        ["mossy_cobblestone", "이끼 낀 조약돌", 64, 77, 260, 252],
+        ["mossy_cobblestone_stairs", "이끼 낀 조약돌 계단", 64, 16, 260, 211],
+        ["mossy_cobblestone_wall", "이끼 낀 조약돌 담장", 64, 24, 260, 211],
+        ["mossy_cobblestone_slab", "이끼 낀 조약돌 반 블록", 128, 15, 260, 211],
+        ["dripstone_block", "점적석 블록", 64, 21, 261, 10],
+        ["chiseled_copper", "조각된 구리", 10, 95, 9, 10],
+        ["chiseled_packed_ice", "조각된 꽁꽁 언 얼음", 12, 95, 239, 10],
+        ["chiseled_nether_bricks", "조각된 네더 벽돌", 32, 95, 16, 10],
+        ["chiseled_red_sandstone", "조각된 붉은 사암", 64, 95, 237, 10],
+        ["chiseled_sandstone", "조각된 사암", 64, 95, 238, 10],
+        ["chiseled_quartz_block", "조각된 석영 블록", 8, 95, 17, 10],
+        ["chiseled_stone_bricks", "조각된 석재 벽돌", 256, 95, 8, 10],
+        ["chiseled_resin_bricks", "조각된 수지 벽돌", 12, 95, 32, 10],
+        ["chiseled_deepslate", "조각된 심층암", 256, 95, 47, 10],
+        ["chiseled_soulshale", "조각된 영혼셰일", 32, 95, 262, 10],
+        ["chiseled_sulfur", "조각된 유황", 256, 95, 101, 10],
+        ["chiseled_polished_blackstone", "조각된 윤나는 흑암", 256, 95, 236, 10],
+        ["chiseled_tuff", "조각된 응회암", 256, 95, 257, 10],
+        ["chiseled_tuff_bricks", "조각된 응회암 벽돌", 256, 95, 32, 10],
+        ["chiseled_cinnabar", "조각된 진사", 256, 95, 258, 10],
+        ["cobblestone", "조약돌", 256, 77, 263, 252],
+        ["cobblestone_stairs", "조약돌 계단", 256, 16, 263, 211],
+        ["cobblestone_wall", "조약돌 담장", 256, 24, 263, 211],
+        ["cobblestone_slab", "조약돌 반 블록", 256, 15, 263, 211],
+        ["cinnabar", "진사", 256, 21, 258, 10],
+        ["cinnabar_stairs", "진사 계단", 256, 16, 258, 211],
+        ["cinnabar_wall", "진사 담장", 256, 24, 258, 211],
+        ["cinnabar_slab", "진사 반 블록", 256, 15, 258, 211],
+        ["cinnabar_bricks", "진사 벽돌", 256, 75, 258, 10],
+        ["cinnabar_brick_stairs", "진사 벽돌 계단", 256, 16, 258, 211],
+        ["cinnabar_brick_wall", "진사 벽돌 담장", 256, 24, 258, 211],
+        ["cinnabar_brick_slab", "진사 벽돌 반 블록", 256, 15, 258, 211],
+        ["mud_bricks", "진흙 벽돌", 48, 75, 264, 10],
+        ["mud_brick_stairs", "진흙 벽돌 계단", 48, 16, 264, 211],
+        ["mud_brick_wall", "진흙 벽돌 담장", 48, 24, 264, 211],
+        ["mud_brick_slab", "진흙 벽돌 반 블록", 96, 15, 264, 211],
+        ["dark_prismarine", "짙은 프리즈머린", 3, 21, 265, 10],
+        ["dark_prismarine_stairs", "짙은 프리즈머린 계단", 3, 16, 265, 211],
+        ["dark_prismarine_slab", "짙은 프리즈머린 반 블록", 6, 15, 265, 211],
+        ["iron_trapdoor", "철 다락문", 2, 17, 49, 211],
+        ["iron_door", "철 문", 4, 4, 49, 211],
+        ["purpur_stairs", "퍼퍼 계단", 24, 16, 266, 211],
+        ["purpur_pillar", "퍼퍼 기둥", 24, 38, 266, 247],
+        ["purpur_slab", "퍼퍼 반 블록", 48, 15, 266, 211],
+        ["purpur_block", "퍼퍼 블록", 24, 21, 266, 10],
+        ["prismarine", "프리즈머린", 8, 21, 267, 10],
+        ["prismarine_stairs", "프리즈머린 계단", 8, 16, 267, 211],
+        ["prismarine_wall", "프리즈머린 담장", 8, 24, 267, 211],
+        ["prismarine_slab", "프리즈머린 반 블록", 16, 15, 267, 211],
+        ["prismarine_bricks", "프리즈머린 벽돌", 3, 75, 267, 10],
+        ["prismarine_brick_stairs", "프리즈머린 벽돌 계단", 3, 16, 267, 211],
+        ["prismarine_brick_slab", "프리즈머린 벽돌 반 블록", 6, 15, 267, 211],
+        ["basalt", "현무암", 256, 38, 243, 247],
+        ["granite", "화강암", 256, 21, 259, 10],
+        ["granite_stairs", "화강암 계단", 256, 16, 259, 211],
+        ["granite_wall", "화강암 담장", 256, 24, 259, 211],
+        ["granite_slab", "화강암 반 블록", 256, 15, 259, 211],
+        ["gilded_blackstone", "황금이 박힌 흑암", 8, 77, 236, 12],
+        ["blackstone", "흑암", 256, 21, 236, 10],
+        ["blackstone_stairs", "흑암 계단", 256, 16, 236, 211],
+        ["blackstone_wall", "흑암 담장", 256, 24, 236, 211],
+        ["blackstone_slab", "흑암 반 블록", 256, 15, 236, 211],
+        ["obsidian", "흑요석", 8, 21, 268, 10]
+      ],
+      color: [
+        ["brown_bundle", "갈색 꾸러미", 10, 50, 269, 270],
+        ["brown_cushion", "갈색 방석", 8, 54, 269, 270],
+        ["brown_stained_glass", "갈색 색유리", 96, 37, 269, 270],
+        ["brown_stained_glass_pane", "갈색 색유리 판", 256, 59, 269, 270],
+        ["brown_shulker_box", "갈색 셜커 상자", -8, 58, 269, 270],
+        ["brown_carpet", "갈색 양탄자", 16, 52, 269, 270],
+        ["brown_wool", "갈색 양털", 12, 60, 269, 270],
+        ["brown_wool_stairs", "갈색 양털 계단", 8, 16, 269, 10],
+        ["brown_wool_slab", "갈색 양털 반 블록", 24, 15, 269, 10],
+        ["brown_dye", "갈색 염료", 64, 55, 269, 270],
+        ["brown_glazed_terracotta", "갈색 유광 테라코타", 24, 56, 269, 270],
+        ["brown_candle", "갈색 초", 10, 51, 269, 270],
+        ["brown_bed", "갈색 침대", 4, 49, 269, 270],
+        ["brown_concrete", "갈색 콘크리트", 128, 21, 269, 10],
+        ["brown_concrete_powder", "갈색 콘크리트 가루", 128, 53, 269, 270],
+        ["brown_concrete_stairs", "갈색 콘크리트 계단", 128, 16, 269, 10],
+        ["brown_concrete_slab", "갈색 콘크리트 반 블록", 256, 15, 269, 10],
+        ["brown_terracotta", "갈색 테라코타", 24, 21, 271, 10],
+        ["brown_harness", "갈색 하네스", 3, 57, 269, 270],
+        ["brown_banner", "갈색 현수막", 2, 48, 269, 270],
+        ["black_bundle", "검은색 꾸러미", 6, 50, 272, 270],
+        ["black_cushion", "검은색 방석", 6, 54, 272, 270],
+        ["black_stained_glass", "검은색 색유리", 64, 37, 272, 270],
+        ["black_stained_glass_pane", "검은색 색유리 판", 128, 59, 272, 270],
+        ["black_shulker_box", "검은색 셜커 상자", -8, 58, 272, 270],
+        ["black_carpet", "검은색 양탄자", 12, 52, 272, 270],
+        ["black_wool", "검은색 양털", 8, 60, 272, 270],
+        ["black_wool_stairs", "검은색 양털 계단", 6, 16, 272, 10],
+        ["black_wool_slab", "검은색 양털 반 블록", 16, 15, 272, 10],
+        ["black_dye", "검은색 염료", 16, 55, 272, 270],
+        ["black_glazed_terracotta", "검은색 유광 테라코타", 20, 56, 272, 270],
+        ["black_candle", "검은색 초", 6, 51, 272, 270],
+        ["black_bed", "검은색 침대", 3, 49, 272, 270],
+        ["black_concrete", "검은색 콘크리트", 64, 21, 272, 10],
+        ["black_concrete_powder", "검은색 콘크리트 가루", 64, 53, 272, 270],
+        ["black_concrete_stairs", "검은색 콘크리트 계단", 64, 16, 272, 10],
+        ["black_concrete_slab", "검은색 콘크리트 반 블록", 128, 15, 272, 10],
+        ["black_terracotta", "검은색 테라코타", 20, 21, 273, 10],
+        ["black_harness", "검은색 하네스", 3, 57, 272, 270],
+        ["black_banner", "검은색 현수막", -1, 48, 272, 270],
+        ["bundle", "꾸러미", 12, 50, 2, 95],
+        ["yellow_bundle", "노란색 꾸러미", 10, 50, 88, 270],
+        ["yellow_cushion", "노란색 방석", 8, 54, 88, 270],
+        ["yellow_stained_glass", "노란색 색유리", 96, 37, 88, 270],
+        ["yellow_stained_glass_pane", "노란색 색유리 판", 256, 59, 88, 270],
+        ["yellow_shulker_box", "노란색 셜커 상자", -8, 58, 88, 270],
+        ["yellow_carpet", "노란색 양탄자", 20, 52, 88, 270],
+        ["yellow_wool", "노란색 양털", 12, 60, 88, 270],
+        ["yellow_wool_stairs", "노란색 양털 계단", 8, 16, 88, 10],
+        ["yellow_wool_slab", "노란색 양털 반 블록", 24, 15, 88, 10],
+        ["yellow_dye", "노란색 염료", 128, 55, 88, 270],
+        ["yellow_glazed_terracotta", "노란색 유광 테라코타", 24, 56, 88, 270],
+        ["yellow_candle", "노란색 초", 10, 51, 88, 270],
+        ["yellow_bed", "노란색 침대", 4, 49, 88, 270],
+        ["yellow_concrete", "노란색 콘크리트", 192, 21, 88, 10],
+        ["yellow_concrete_powder", "노란색 콘크리트 가루", 192, 53, 88, 270],
+        ["yellow_concrete_stairs", "노란색 콘크리트 계단", 192, 16, 88, 10],
+        ["yellow_concrete_slab", "노란색 콘크리트 반 블록", 256, 15, 88, 10],
+        ["yellow_terracotta", "노란색 테라코타", 24, 21, 274, 10],
+        ["yellow_harness", "노란색 하네스", 3, 57, 88, 270],
+        ["yellow_banner", "노란색 현수막", 2, 48, 88, 270],
+        ["straw_bed", "밀짚 침대", 8, 49, 130, 275],
+        ["purple_bundle", "보라색 꾸러미", 10, 50, 276, 270],
+        ["purple_cushion", "보라색 방석", 8, 54, 276, 270],
+        ["purple_stained_glass", "보라색 색유리", 96, 37, 276, 270],
+        ["purple_stained_glass_pane", "보라색 색유리 판", 256, 59, 276, 270],
+        ["purple_shulker_box", "보라색 셜커 상자", -8, 58, 276, 270],
+        ["purple_carpet", "보라색 양탄자", 20, 52, 276, 270],
+        ["purple_wool", "보라색 양털", 12, 60, 276, 270],
+        ["purple_wool_stairs", "보라색 양털 계단", 8, 16, 276, 10],
+        ["purple_wool_slab", "보라색 양털 반 블록", 24, 15, 276, 10],
+        ["purple_dye", "보라색 염료", 64, 55, 276, 270],
+        ["purple_glazed_terracotta", "보라색 유광 테라코타", 24, 56, 276, 270],
+        ["purple_candle", "보라색 초", 10, 51, 276, 270],
+        ["purple_bed", "보라색 침대", 4, 49, 276, 270],
+        ["purple_concrete", "보라색 콘크리트", 128, 21, 276, 10],
+        ["purple_concrete_powder", "보라색 콘크리트 가루", 128, 53, 276, 270],
+        ["purple_concrete_stairs", "보라색 콘크리트 계단", 128, 16, 276, 10],
+        ["purple_concrete_slab", "보라색 콘크리트 반 블록", 256, 15, 276, 10],
+        ["purple_terracotta", "보라색 테라코타", 24, 21, 277, 10],
+        ["purple_harness", "보라색 하네스", 3, 57, 276, 270],
+        ["purple_banner", "보라색 현수막", 2, 48, 276, 270],
+        ["pink_bundle", "분홍색 꾸러미", 10, 50, 278, 270],
+        ["pink_cushion", "분홍색 방석", 8, 54, 278, 270],
+        ["pink_stained_glass", "분홍색 색유리", 96, 37, 278, 270],
+        ["pink_stained_glass_pane", "분홍색 색유리 판", 256, 59, 278, 270],
+        ["pink_shulker_box", "분홍색 셜커 상자", -8, 58, 278, 270],
+        ["pink_carpet", "분홍색 양탄자", 20, 52, 278, 270],
+        ["pink_wool", "분홍색 양털", 12, 60, 278, 270],
+        ["pink_wool_stairs", "분홍색 양털 계단", 8, 16, 278, 10],
+        ["pink_wool_slab", "분홍색 양털 반 블록", 24, 15, 278, 10],
+        ["pink_dye", "분홍색 염료", 128, 55, 278, 270],
+        ["pink_glazed_terracotta", "분홍색 유광 테라코타", 24, 56, 278, 270],
+        ["pink_candle", "분홍색 초", 10, 51, 278, 270],
+        ["pink_bed", "분홍색 침대", 4, 49, 278, 270],
+        ["pink_concrete", "분홍색 콘크리트", 192, 21, 278, 10],
+        ["pink_concrete_powder", "분홍색 콘크리트 가루", 192, 53, 278, 270],
+        ["pink_concrete_stairs", "분홍색 콘크리트 계단", 192, 16, 278, 10],
+        ["pink_concrete_slab", "분홍색 콘크리트 반 블록", 256, 15, 278, 10],
+        ["pink_terracotta", "분홍색 테라코타", 24, 21, 279, 10],
+        ["pink_harness", "분홍색 하네스", 3, 57, 278, 270],
+        ["pink_banner", "분홍색 현수막", 2, 48, 278, 270],
+        ["red_bundle", "빨간색 꾸러미", 10, 50, 280, 270],
+        ["red_cushion", "빨간색 방석", 8, 54, 280, 270],
+        ["red_stained_glass", "빨간색 색유리", 96, 37, 280, 270],
+        ["red_stained_glass_pane", "빨간색 색유리 판", 256, 59, 280, 270],
+        ["red_shulker_box", "빨간색 셜커 상자", -8, 58, 280, 270],
+        ["red_carpet", "빨간색 양탄자", 20, 52, 280, 270],
+        ["red_wool", "빨간색 양털", 12, 60, 280, 270],
+        ["red_wool_stairs", "빨간색 양털 계단", 8, 16, 280, 10],
+        ["red_wool_slab", "빨간색 양털 반 블록", 24, 15, 280, 10],
+        ["red_dye", "빨간색 염료", 128, 55, 280, 270],
+        ["red_glazed_terracotta", "빨간색 유광 테라코타", 24, 56, 280, 270],
+        ["red_candle", "빨간색 초", 10, 51, 280, 270],
+        ["red_bed", "빨간색 침대", 4, 49, 280, 270],
+        ["red_concrete", "빨간색 콘크리트", 192, 21, 280, 10],
+        ["red_concrete_powder", "빨간색 콘크리트 가루", 192, 53, 280, 270],
+        ["red_concrete_stairs", "빨간색 콘크리트 계단", 192, 16, 280, 10],
+        ["red_concrete_slab", "빨간색 콘크리트 반 블록", 256, 15, 280, 10],
+        ["red_terracotta", "빨간색 테라코타", 24, 21, 281, 10],
+        ["red_harness", "빨간색 하네스", 3, 57, 280, 270],
+        ["red_banner", "빨간색 현수막", 2, 48, 280, 270],
+        ["shulker_box", "셜커 상자", -8, 58, 282, 1],
+        ["lime_bundle", "연두색 꾸러미", 10, 50, 283, 270],
+        ["lime_cushion", "연두색 방석", 8, 54, 283, 270],
+        ["lime_stained_glass", "연두색 색유리", 96, 37, 283, 270],
+        ["lime_stained_glass_pane", "연두색 색유리 판", 256, 59, 283, 270],
+        ["lime_shulker_box", "연두색 셜커 상자", -8, 58, 283, 270],
+        ["lime_carpet", "연두색 양탄자", 20, 52, 283, 270],
+        ["lime_wool", "연두색 양털", 12, 60, 283, 270],
+        ["lime_wool_stairs", "연두색 양털 계단", 8, 16, 283, 10],
+        ["lime_wool_slab", "연두색 양털 반 블록", 24, 15, 283, 10],
+        ["lime_dye", "연두색 염료", 64, 55, 283, 270],
+        ["lime_glazed_terracotta", "연두색 유광 테라코타", 24, 56, 283, 270],
+        ["lime_candle", "연두색 초", 10, 51, 283, 270],
+        ["lime_bed", "연두색 침대", 4, 49, 283, 270],
+        ["lime_concrete", "연두색 콘크리트", 128, 21, 283, 10],
+        ["lime_concrete_powder", "연두색 콘크리트 가루", 128, 53, 283, 270],
+        ["lime_concrete_stairs", "연두색 콘크리트 계단", 128, 16, 283, 10],
+        ["lime_concrete_slab", "연두색 콘크리트 반 블록", 256, 15, 283, 10],
+        ["lime_terracotta", "연두색 테라코타", 24, 21, 284, 10],
+        ["lime_harness", "연두색 하네스", 3, 57, 283, 270],
+        ["lime_banner", "연두색 현수막", 2, 48, 283, 270],
+        ["magenta_bundle", "자홍색 꾸러미", 10, 50, 285, 270],
+        ["magenta_cushion", "자홍색 방석", 8, 54, 285, 270],
+        ["magenta_stained_glass", "자홍색 색유리", 96, 37, 285, 270],
+        ["magenta_stained_glass_pane", "자홍색 색유리 판", 256, 59, 285, 270],
+        ["magenta_shulker_box", "자홍색 셜커 상자", -8, 58, 285, 270],
+        ["magenta_carpet", "자홍색 양탄자", 20, 52, 285, 270],
+        ["magenta_wool", "자홍색 양털", 12, 60, 285, 270],
+        ["magenta_wool_stairs", "자홍색 양털 계단", 8, 16, 285, 10],
+        ["magenta_wool_slab", "자홍색 양털 반 블록", 24, 15, 285, 10],
+        ["magenta_dye", "자홍색 염료", 128, 55, 285, 270],
+        ["magenta_glazed_terracotta", "자홍색 유광 테라코타", 24, 56, 285, 270],
+        ["magenta_candle", "자홍색 초", 10, 51, 285, 270],
+        ["magenta_bed", "자홍색 침대", 4, 49, 285, 270],
+        ["magenta_concrete", "자홍색 콘크리트", 192, 21, 285, 10],
+        ["magenta_concrete_powder", "자홍색 콘크리트 가루", 192, 53, 285, 270],
+        ["magenta_concrete_stairs", "자홍색 콘크리트 계단", 192, 16, 285, 10],
+        ["magenta_concrete_slab", "자홍색 콘크리트 반 블록", 256, 15, 285, 10],
+        ["magenta_terracotta", "자홍색 테라코타", 24, 21, 286, 10],
+        ["magenta_harness", "자홍색 하네스", 3, 57, 285, 270],
+        ["magenta_banner", "자홍색 현수막", 2, 48, 285, 270],
+        ["orange_bundle", "주황색 꾸러미", 10, 50, 287, 270],
+        ["orange_cushion", "주황색 방석", 8, 54, 287, 270],
+        ["orange_stained_glass", "주황색 색유리", 96, 37, 287, 270],
+        ["orange_stained_glass_pane", "주황색 색유리 판", 256, 59, 287, 270],
+        ["orange_shulker_box", "주황색 셜커 상자", -8, 58, 287, 270],
+        ["orange_carpet", "주황색 양탄자", 20, 52, 287, 270],
+        ["orange_wool", "주황색 양털", 12, 60, 287, 270],
+        ["orange_wool_stairs", "주황색 양털 계단", 8, 16, 287, 10],
+        ["orange_wool_slab", "주황색 양털 반 블록", 24, 15, 287, 10],
+        ["orange_dye", "주황색 염료", 128, 55, 287, 270],
+        ["orange_glazed_terracotta", "주황색 유광 테라코타", 24, 56, 287, 270],
+        ["orange_candle", "주황색 초", 10, 51, 287, 270],
+        ["orange_bed", "주황색 침대", 4, 49, 287, 270],
+        ["orange_concrete", "주황색 콘크리트", 192, 21, 287, 10],
+        ["orange_concrete_powder", "주황색 콘크리트 가루", 192, 53, 287, 270],
+        ["orange_concrete_stairs", "주황색 콘크리트 계단", 192, 16, 287, 10],
+        ["orange_concrete_slab", "주황색 콘크리트 반 블록", 256, 15, 287, 10],
+        ["orange_terracotta", "주황색 테라코타", 24, 21, 288, 10],
+        ["orange_harness", "주황색 하네스", 3, 57, 287, 270],
+        ["orange_banner", "주황색 현수막", 2, 48, 287, 270],
+        ["cyan_bundle", "청록색 꾸러미", 10, 50, 289, 270],
+        ["cyan_cushion", "청록색 방석", 8, 54, 289, 270],
+        ["cyan_stained_glass", "청록색 색유리", 96, 37, 289, 270],
+        ["cyan_stained_glass_pane", "청록색 색유리 판", 256, 59, 289, 270],
+        ["cyan_shulker_box", "청록색 셜커 상자", -8, 58, 289, 270],
+        ["cyan_carpet", "청록색 양탄자", 16, 52, 289, 270],
+        ["cyan_wool", "청록색 양털", 12, 60, 289, 270],
+        ["cyan_wool_stairs", "청록색 양털 계단", 8, 16, 289, 10],
+        ["cyan_wool_slab", "청록색 양털 반 블록", 24, 15, 289, 10],
+        ["cyan_dye", "청록색 염료", 48, 55, 289, 270],
+        ["cyan_glazed_terracotta", "청록색 유광 테라코타", 24, 56, 289, 270],
+        ["cyan_candle", "청록색 초", 10, 51, 289, 270],
+        ["cyan_bed", "청록색 침대", 4, 49, 289, 270],
+        ["cyan_concrete", "청록색 콘크리트", 128, 21, 289, 10],
+        ["cyan_concrete_powder", "청록색 콘크리트 가루", 128, 53, 289, 270],
+        ["cyan_concrete_stairs", "청록색 콘크리트 계단", 128, 16, 289, 10],
+        ["cyan_concrete_slab", "청록색 콘크리트 반 블록", 256, 15, 289, 10],
+        ["cyan_terracotta", "청록색 테라코타", 24, 21, 290, 10],
+        ["cyan_harness", "청록색 하네스", 3, 57, 289, 270],
+        ["cyan_banner", "청록색 현수막", 2, 48, 289, 270],
+        ["candle", "초", 12, 51, 291, 292],
+        ["green_bundle", "초록색 꾸러미", 10, 50, 126, 270],
+        ["green_cushion", "초록색 방석", 8, 54, 126, 270],
+        ["green_stained_glass", "초록색 색유리", 96, 37, 126, 270],
+        ["green_stained_glass_pane", "초록색 색유리 판", 256, 59, 126, 270],
+        ["green_shulker_box", "초록색 셜커 상자", -8, 58, 126, 270],
+        ["green_carpet", "초록색 양탄자", 16, 52, 126, 270],
+        ["green_wool", "초록색 양털", 12, 60, 126, 270],
+        ["green_wool_stairs", "초록색 양털 계단", 8, 16, 126, 10],
+        ["green_wool_slab", "초록색 양털 반 블록", 24, 15, 126, 10],
+        ["green_dye", "초록색 염료", 48, 55, 126, 270],
+        ["green_glazed_terracotta", "초록색 유광 테라코타", 24, 56, 126, 270],
+        ["green_candle", "초록색 초", 10, 51, 126, 270],
+        ["green_bed", "초록색 침대", 4, 49, 126, 270],
+        ["green_concrete", "초록색 콘크리트", 128, 21, 126, 10],
+        ["green_concrete_powder", "초록색 콘크리트 가루", 128, 53, 126, 270],
+        ["green_concrete_stairs", "초록색 콘크리트 계단", 128, 16, 126, 10],
+        ["green_concrete_slab", "초록색 콘크리트 반 블록", 256, 15, 126, 10],
+        ["green_terracotta", "초록색 테라코타", 24, 21, 293, 10],
+        ["green_harness", "초록색 하네스", 3, 57, 126, 270],
+        ["green_banner", "초록색 현수막", 2, 48, 126, 270],
+        ["terracotta", "테라코타", 24, 21, 294, 1],
+        ["blue_bundle", "파란색 꾸러미", 10, 50, 295, 270],
+        ["blue_cushion", "파란색 방석", 8, 54, 295, 270],
+        ["blue_stained_glass", "파란색 색유리", 96, 37, 295, 270],
+        ["blue_stained_glass_pane", "파란색 색유리 판", 256, 59, 295, 270],
+        ["blue_shulker_box", "파란색 셜커 상자", -8, 58, 295, 270],
+        ["blue_carpet", "파란색 양탄자", 16, 52, 295, 270],
+        ["blue_wool", "파란색 양털", 12, 60, 295, 270],
+        ["blue_wool_stairs", "파란색 양털 계단", 8, 16, 295, 10],
+        ["blue_wool_slab", "파란색 양털 반 블록", 24, 15, 295, 10],
+        ["blue_dye", "파란색 염료", 64, 55, 295, 270],
+        ["blue_glazed_terracotta", "파란색 유광 테라코타", 24, 56, 295, 270],
+        ["blue_candle", "파란색 초", 10, 51, 295, 270],
+        ["blue_bed", "파란색 침대", 4, 49, 295, 270],
+        ["blue_concrete", "파란색 콘크리트", 128, 21, 295, 10],
+        ["blue_concrete_powder", "파란색 콘크리트 가루", 128, 53, 295, 270],
+        ["blue_concrete_stairs", "파란색 콘크리트 계단", 128, 16, 295, 10],
+        ["blue_concrete_slab", "파란색 콘크리트 반 블록", 256, 15, 295, 10],
+        ["blue_terracotta", "파란색 테라코타", 24, 21, 296, 10],
+        ["blue_harness", "파란색 하네스", 3, 57, 295, 270],
+        ["blue_banner", "파란색 현수막", 2, 48, 295, 270],
+        ["light_blue_bundle", "하늘색 꾸러미", 10, 50, 297, 270],
+        ["light_blue_cushion", "하늘색 방석", 8, 54, 297, 270],
+        ["light_blue_stained_glass", "하늘색 색유리", 96, 37, 297, 270],
+        ["light_blue_stained_glass_pane", "하늘색 색유리 판", 256, 59, 297, 270],
+        ["light_blue_shulker_box", "하늘색 셜커 상자", -8, 58, 297, 270],
+        ["light_blue_carpet", "하늘색 양탄자", 20, 52, 297, 270],
+        ["light_blue_wool", "하늘색 양털", 12, 60, 297, 270],
+        ["light_blue_wool_stairs", "하늘색 양털 계단", 8, 16, 297, 10],
+        ["light_blue_wool_slab", "하늘색 양털 반 블록", 24, 15, 297, 10],
+        ["light_blue_dye", "하늘색 염료", 96, 55, 297, 270],
+        ["light_blue_glazed_terracotta", "하늘색 유광 테라코타", 24, 56, 297, 270],
+        ["light_blue_candle", "하늘색 초", 10, 51, 297, 270],
+        ["light_blue_bed", "하늘색 침대", 4, 49, 297, 270],
+        ["light_blue_concrete", "하늘색 콘크리트", 192, 21, 297, 10],
+        ["light_blue_concrete_powder", "하늘색 콘크리트 가루", 192, 53, 297, 270],
+        ["light_blue_concrete_stairs", "하늘색 콘크리트 계단", 192, 16, 297, 10],
+        ["light_blue_concrete_slab", "하늘색 콘크리트 반 블록", 256, 15, 297, 10],
+        ["light_blue_terracotta", "하늘색 테라코타", 24, 21, 298, 10],
+        ["light_blue_harness", "하늘색 하네스", 3, 57, 297, 270],
+        ["light_blue_banner", "하늘색 현수막", 2, 48, 297, 270],
+        ["white_bundle", "하얀색 꾸러미", 12, 50, 299, 270],
+        ["white_cushion", "하얀색 방석", 10, 54, 299, 270],
+        ["white_stained_glass", "하얀색 색유리", 96, 37, 299, 270],
+        ["white_stained_glass_pane", "하얀색 색유리 판", 256, 59, 299, 270],
+        ["white_shulker_box", "하얀색 셜커 상자", -8, 58, 299, 270],
+        ["white_carpet", "하얀색 양탄자", 24, 52, 299, 270],
+        ["white_wool", "하얀색 양털", 16, 60, 299, 270],
+        ["white_wool_stairs", "하얀색 양털 계단", 10, 16, 299, 10],
+        ["white_wool_slab", "하얀색 양털 반 블록", 32, 15, 299, 10],
+        ["white_dye", "하얀색 염료", 192, 55, 299, 270],
+        ["white_glazed_terracotta", "하얀색 유광 테라코타", 24, 56, 299, 270],
+        ["white_candle", "하얀색 초", 12, 51, 299, 270],
+        ["white_bed", "하얀색 침대", 5, 49, 299, 270],
+        ["white_concrete", "하얀색 콘크리트", 192, 21, 299, 10],
+        ["white_concrete_powder", "하얀색 콘크리트 가루", 192, 53, 299, 270],
+        ["white_concrete_stairs", "하얀색 콘크리트 계단", 192, 16, 299, 10],
+        ["white_concrete_slab", "하얀색 콘크리트 반 블록", 256, 15, 299, 10],
+        ["white_terracotta", "하얀색 테라코타", 24, 21, 300, 10],
+        ["white_harness", "하얀색 하네스", 3, 57, 299, 270],
+        ["white_banner", "하얀색 현수막", 2, 48, 299, 270],
+        ["light_gray_bundle", "회백색 꾸러미", 10, 50, 301, 270],
+        ["light_gray_cushion", "회백색 방석", 8, 54, 301, 270],
+        ["light_gray_stained_glass", "회백색 색유리", 96, 37, 301, 270],
+        ["light_gray_stained_glass_pane", "회백색 색유리 판", 256, 59, 301, 270],
+        ["light_gray_shulker_box", "회백색 셜커 상자", -8, 58, 301, 270],
+        ["light_gray_carpet", "회백색 양탄자", 20, 52, 301, 270],
+        ["light_gray_wool", "회백색 양털", 12, 60, 301, 270],
+        ["light_gray_wool_stairs", "회백색 양털 계단", 8, 16, 301, 10],
+        ["light_gray_wool_slab", "회백색 양털 반 블록", 24, 15, 301, 10],
+        ["light_gray_dye", "회백색 염료", 96, 55, 301, 270],
+        ["light_gray_glazed_terracotta", "회백색 유광 테라코타", 24, 56, 301, 270],
+        ["light_gray_candle", "회백색 초", 10, 51, 301, 270],
+        ["light_gray_bed", "회백색 침대", 4, 49, 301, 270],
+        ["light_gray_concrete", "회백색 콘크리트", 192, 21, 301, 10],
+        ["light_gray_concrete_powder", "회백색 콘크리트 가루", 192, 53, 301, 270],
+        ["light_gray_concrete_stairs", "회백색 콘크리트 계단", 192, 16, 301, 10],
+        ["light_gray_concrete_slab", "회백색 콘크리트 반 블록", 256, 15, 301, 10],
+        ["light_gray_terracotta", "회백색 테라코타", 24, 21, 302, 10],
+        ["light_gray_harness", "회백색 하네스", 3, 57, 301, 270],
+        ["light_gray_banner", "회백색 현수막", 2, 48, 301, 270],
+        ["gray_bundle", "회색 꾸러미", 10, 50, 303, 270],
+        ["gray_cushion", "회색 방석", 8, 54, 303, 270],
+        ["gray_stained_glass", "회색 색유리", 96, 37, 303, 270],
+        ["gray_stained_glass_pane", "회색 색유리 판", 256, 59, 303, 270],
+        ["gray_shulker_box", "회색 셜커 상자", -8, 58, 303, 270],
+        ["gray_carpet", "회색 양탄자", 16, 52, 303, 270],
+        ["gray_wool", "회색 양털", 12, 60, 303, 270],
+        ["gray_wool_stairs", "회색 양털 계단", 8, 16, 303, 10],
+        ["gray_wool_slab", "회색 양털 반 블록", 24, 15, 303, 10],
+        ["gray_dye", "회색 염료", 64, 55, 303, 270],
+        ["gray_glazed_terracotta", "회색 유광 테라코타", 24, 56, 303, 270],
+        ["gray_candle", "회색 초", 10, 51, 303, 270],
+        ["gray_bed", "회색 침대", 4, 49, 303, 270],
+        ["gray_concrete", "회색 콘크리트", 128, 21, 303, 10],
+        ["gray_concrete_powder", "회색 콘크리트 가루", 128, 53, 303, 270],
+        ["gray_concrete_stairs", "회색 콘크리트 계단", 128, 16, 303, 10],
+        ["gray_concrete_slab", "회색 콘크리트 반 블록", 256, 15, 303, 10],
+        ["gray_terracotta", "회색 테라코타", 24, 21, 304, 10],
+        ["gray_harness", "회색 하네스", 3, 57, 303, 270],
+        ["gray_banner", "회색 현수막", 2, 48, 303, 270]
+      ],
+      nature: [
+        ["spruce_sapling", "가문비나무 묘목", 32, 12, 305, 10],
+        ["spruce_leaves", "가문비나무 잎", 128, 8, 306, 247],
+        ["brown_mushroom", "갈색 버섯", 32, 76, 307, 308],
+        ["brown_mushroom_block", "갈색 버섯 블록", 32, 77, 309, 310],
+        ["closed_eyeblossom", "감은 눈망울꽃", 64, 96, 311, 1],
+        ["coarse_dirt", "거친 흙", 256, 77, 312, 313],
+        ["bubble_coral", "거품 산호", 32, 70, 314, 10],
+        ["bubble_coral_block", "거품 산호 블록", 16, 60, 314, 10],
+        ["icicle", "고드름", 64, 151, 53, 10],
+        ["fern", "고사리", 128, 136, 315, 1],
+        ["tube_coral", "관 산호", 32, 70, 316, 10],
+        ["tube_coral_block", "관 산호 블록", 16, 60, 316, 10],
+        ["mycelium", "균사체", 32, 122, 317, 318],
+        ["packed_ice", "꽁꽁 언 얼음", 12, 21, 239, 10],
+        ["flowering_azalea", "꽃 핀 진달래", 32, 32, 319, 320],
+        ["flowering_azalea_leaves", "꽃 핀 진달래 잎", 128, 8, 319, 320],
+        ["leaf_litter", "낙엽", 128, 154, 321, 322],
+        ["nether_wart_block", "네더 사마귀 블록", 32, 77, 323, 324],
+        ["nether_sprouts", "네더 싹", 128, 164, 325, 1],
+        ["netherrack", "네더랙", 256, 40, 326, 1],
+        ["yellow_poplar_leaves", "노란색 포플러나무 잎", 128, 8, 327, 247],
+        ["brain_coral", "뇌 산호", 32, 70, 328, 10],
+        ["brain_coral_block", "뇌 산호 블록", 16, 60, 328, 10],
+        ["snow", "눈", 256, 52, 20, 1],
+        ["snow_block", "눈 블록", 64, 21, 20, 1],
+        ["weeping_vines", "늘어진 덩굴", 128, 147, 329, 330],
+        ["bamboo", "대나무", 256, 34, 331, 332],
+        ["bush", "덤불", 128, 32, 333, 334],
+        ["vine", "덩굴", 128, 147, 335, 336],
+        ["oxeye_daisy", "데이지", 64, 20, 337, 338],
+        ["warped_fungus", "뒤틀린 균", 32, 121, 325, 339],
+        ["warped_nylium", "뒤틀린 네사체", 32, 122, 15, 340],
+        ["warped_roots", "뒤틀린 뿌리", 128, 97, 341, 1],
+        ["warped_wart_block", "뒤틀린 사마귀 블록", 32, 77, 342, 343],
+        ["wildflowers", "들꽃", 64, 154, 344, 345],
+        ["open_eyeblossom", "뜬 눈망울꽃", 64, 20, 346, 347],
+        ["lilac", "라일락", 64, 158, 348, 349],
+        ["magma_block", "마그마 블록", 2, 77, 350, 351],
+        ["dead_bush", "마른 덤불", 128, 97, 352, 1],
+        ["hanging_roots", "매달린 뿌리", 128, 97, 353, 1],
+        ["mangrove_roots", "맹그로브나무 뿌리", 128, 97, 99, 1],
+        ["mangrove_leaves", "맹그로브나무 잎", 128, 8, 354, 247],
+        ["mangrove_propagule", "맹그로브나무 주아", 32, 12, 354, 10],
+        ["peony", "모란", 64, 158, 355, 356],
+        ["sand", "모래", 256, 21, 357, 10],
+        ["dandelion", "민들레", 64, 20, 358, 359],
+        ["firefly_bush", "반딧불이 덤불", 32, 32, 360, 361],
+        ["glow_lichen", "발광 이끼", 128, 147, 362, 363],
+        ["glowstone", "발광석", 8, 77, 364, 365],
+        ["mushroom_stem", "버섯 자루", 64, 21, 366, 1],
+        ["shroomlight", "버섯불", 32, 77, 367, 368],
+        ["pitcher_plant", "벌레잡이풀", 8, 158, 369, 370],
+        ["cherry_sapling", "벚나무 묘목", 32, 12, 371, 10],
+        ["cherry_leaves", "벚나무 잎", 128, 8, 371, 372],
+        ["bubble_coral_fan", "부채형 거품 산호", 32, 71, 314, 10],
+        ["tube_coral_fan", "부채형 관 산호", 32, 71, 316, 10],
+        ["brain_coral_fan", "부채형 뇌 산호", 32, 71, 328, 10],
+        ["fire_coral_fan", "부채형 불 산호", 32, 71, 373, 10],
+        ["horn_coral_fan", "부채형 사방산호", 32, 71, 374, 10],
+        ["pink_petals", "분홍 꽃잎", 64, 154, 375, 376],
+        ["pink_tulip", "분홍색 튤립", 64, 96, 278, 10],
+        ["fire_coral", "불 산호", 32, 70, 373, 10],
+        ["fire_coral_block", "불 산호 블록", 16, 60, 373, 10],
+        ["red_shrub", "붉은 관목", 32, 32, 377, 378],
+        ["red_sand", "붉은 모래", 256, 21, 237, 10],
+        ["red_mushroom", "빨간색 버섯", 32, 76, 123, 379],
+        ["red_mushroom_block", "빨간색 버섯 블록", 32, 77, 380, 381],
+        ["red_tulip", "빨간색 튤립", 64, 96, 280, 10],
+        ["red_poplar_leaves", "빨간색 포플러나무 잎", 128, 8, 382, 247],
+        ["pointed_dripstone", "뾰족한 점적석", 64, 151, 261, 10],
+        ["rooted_dirt", "뿌리내린 흙", 256, 77, 317, 383],
+        ["horn_coral", "사방산호", 32, 70, 374, 10],
+        ["horn_coral_block", "사방산호 블록", 16, 60, 374, 10],
+        ["shelf_mushroom", "선반 버섯", 32, 176, 384, 385],
+        ["azure_bluet", "선애기별꽃", 64, 20, 386, 344],
+        ["cactus_flower", "선인장 꽃", 32, 20, 387, 388],
+        ["cornflower", "수레국화", 64, 20, 389, 390],
+        ["lily_pad", "수련잎", 32, 47, 391, 1],
+        ["acacia_sapling", "아카시아나무 묘목", 32, 12, 354, 10],
+        ["acacia_leaves", "아카시아나무 잎", 128, 8, 354, 247],
+        ["allium", "알리움", 64, 20, 392, 393],
+        ["brittle_ice", "약한 얼음", 64, 37, 394, 10],
+        ["poppy", "양귀비", 64, 20, 395, 396],
+        ["ice", "얼음", 128, 37, 397, 10],
+        ["soul_sand", "영혼 모래", 256, 77, 398, 399],
+        ["soul_soil", "영혼 흙", 256, 40, 400, 1],
+        ["wither_rose", "위더 장미", 4, 20, 401, 402],
+        ["sulfur_spike", "유황 가시", 64, 151, 101, 10],
+        ["lily_of_the_valley", "은방울꽃", 64, 158, 403, 404],
+        ["moss_carpet", "이끼 바닥", 192, 52, 405, 1],
+        ["moss_block", "이끼 블록", 128, 60, 405, 1],
+        ["gravel", "자갈", 256, 77, 406, 252],
+        ["birch_sapling", "자작나무 묘목", 32, 12, 407, 10],
+        ["birch_leaves", "자작나무 잎", 128, 8, 407, 247],
+        ["small_dripleaf", "작은 흘림잎", 32, 47, 408, 1],
+        ["grass_block", "잔디 블록", 128, 122, 317, 333],
+        ["rose_bush", "장미 덤불", 64, 158, 409, 410],
+        ["clay", "점토", 32, 21, 60, 10],
+        ["jungle_sapling", "정글나무 묘목", 32, 12, 354, 10],
+        ["jungle_leaves", "정글나무 잎", 128, 8, 354, 247],
+        ["orange_tulip", "주황색 튤립", 64, 96, 287, 10],
+        ["orange_poplar_leaves", "주황색 포플러나무 잎", 128, 8, 411, 247],
+        ["dead_bubble_coral", "죽은 거품 산호", 32, 70, 412, 10],
+        ["dead_bubble_coral_block", "죽은 거품 산호 블록", 16, 60, 412, 10],
+        ["dead_tube_coral", "죽은 관 산호", 32, 70, 412, 10],
+        ["dead_tube_coral_block", "죽은 관 산호 블록", 16, 60, 412, 10],
+        ["dead_brain_coral", "죽은 뇌 산호", 32, 70, 412, 10],
+        ["dead_brain_coral_block", "죽은 뇌 산호 블록", 16, 60, 412, 10],
+        ["dead_bubble_coral_fan", "죽은 부채형 거품 산호", 32, 71, 412, 10],
+        ["dead_tube_coral_fan", "죽은 부채형 관 산호", 32, 71, 412, 10],
+        ["dead_brain_coral_fan", "죽은 부채형 뇌 산호", 32, 71, 412, 10],
+        ["dead_fire_coral_fan", "죽은 부채형 불 산호", 32, 71, 412, 10],
+        ["dead_horn_coral_fan", "죽은 부채형 사방산호", 32, 71, 412, 10],
+        ["dead_fire_coral", "죽은 불 산호", 32, 70, 412, 10],
+        ["dead_fire_coral_block", "죽은 불 산호 블록", 16, 60, 412, 10],
+        ["dead_horn_coral", "죽은 사방산호", 32, 70, 412, 10],
+        ["dead_horn_coral_block", "죽은 사방산호 블록", 16, 60, 412, 10],
+        ["azalea", "진달래", 32, 32, 319, 413],
+        ["azalea_leaves", "진달래 잎", 128, 8, 319, 247],
+        ["crimson_fungus", "진홍빛 균", 32, 121, 414, 415],
+        ["crimson_nylium", "진홍빛 네사체", 32, 122, 15, 416],
+        ["crimson_roots", "진홍빛 뿌리", 128, 97, 417, 1],
+        ["mud", "진흙", 256, 21, 418, 10],
+        ["muddy_mangrove_roots", "진흙에 묻힌 맹그로브나무 뿌리", 128, 77, 418, 99],
+        ["dark_oak_sapling", "짙은 참나무 묘목", 32, 12, 354, 10],
+        ["dark_oak_leaves", "짙은 참나무 잎", 128, 8, 354, 247],
+        ["oak_sapling", "참나무 묘목", 32, 12, 354, 10],
+        ["oak_leaves", "참나무 잎", 128, 8, 354, 247],
+        ["pale_hanging_moss", "창백한 매달린 이끼", 128, 147, 419, 420],
+        ["pale_moss_carpet", "창백한 이끼 바닥", 192, 52, 419, 1],
+        ["pale_moss_block", "창백한 이끼 블록", 128, 60, 419, 1],
+        ["pale_oak_sapling", "창백한 참나무 묘목", 32, 12, 420, 10],
+        ["pale_oak_leaves", "창백한 참나무 잎", 128, 8, 421, 247],
+        ["large_fern", "큰 고사리", 128, 136, 315, 1],
+        ["big_dripleaf", "큰 흘림잎", 32, 47, 331, 1],
+        ["short_dry_grass", "키 작은 마른 잔디", 128, 164, 422, 1],
+        ["short_grass", "키 작은 잔디", 128, 164, 333, 1],
+        ["tall_dry_grass", "키 큰 마른 잔디", 128, 164, 422, 1],
+        ["tall_grass", "키 큰 잔디", 128, 164, 333, 1],
+        ["blue_orchid", "파란색 난초", 64, 20, 423, 424],
+        ["spore_blossom", "포자 꽃", 4, 154, 425, 45],
+        ["poplar_sapling", "포플러나무 묘목", 32, 12, 426, 10],
+        ["blue_ice", "푸른얼음", 1, 21, 427, 10],
+        ["white_tulip", "하얀색 튤립", 64, 96, 299, 10],
+        ["sunflower", "해바라기", 64, 20, 338, 428],
+        ["seagrass", "해초", 128, 164, 429, 1],
+        ["golden_dandelion", "황금 민들레", 6, 20, 12, 430],
+        ["torchflower", "횃불꽃", 8, 96, 431, 1],
+        ["podzol", "회백토", 128, 122, 317, 432],
+        ["chorus_flower", "후렴화", 8, 96, 433, 434],
+        ["twisting_vines", "휘어진 덩굴", 128, 147, 435, 436],
+        ["dirt", "흙", 256, 21, 317, 1]
+      ],
+      red: [
+        ["tnt", "TNT", 3, 181, 437, 1],
+        ["tnt_minecart", "TNT가 실린 광산 수레", -1, 93, 438, 437],
+        ["spruce_button", "가문비나무 버튼", 256, 2, 210, 211],
+        ["spruce_boat", "가문비나무 보트", 48, 1, 210, 211],
+        ["spruce_pressure_plate", "가문비나무 압력판", 128, 11, 210, 211],
+        ["detector_rail", "감지 레일", 6, 18, 439, 263],
+        ["light_weighted_pressure_plate", "경형 무게 압력판", 3, 11, 12, 1],
+        ["dropper", "공급기", 16, 119, 263, 440],
+        ["target", "과녁", 3, 56, 17, 79],
+        ["observer", "관측기", 8, 119, 441, 22],
+        ["minecart", "광산 수레", 1, 161, 438, 1],
+        ["copper_bulb", "구리 전구", 3, 81, 9, 442],
+        ["honey_block", "꿀 블록", 5, 37, 119, 1],
+        ["sticky_piston", "끈끈이 피스톤", 4, 168, 263, 45],
+        ["weathered_copper_bulb", "녹슨 구리 전구", 2, 81, 240, 442],
+        ["weathered_lightning_rod", "녹슨 피뢰침", 6, 134, 240, 211],
+        ["bamboo_raft", "대나무 뗏목", 24, 1, 212, 211],
+        ["bamboo_button", "대나무 버튼", 128, 2, 212, 211],
+        ["bamboo_pressure_plate", "대나무 압력판", 64, 11, 212, 211],
+        ["stone_button", "돌 버튼", 256, 2, 8, 211],
+        ["stone_pressure_plate", "돌 압력판", 128, 11, 8, 211],
+        ["powered_rail", "동력 레일", 5, 18, 27, 443],
+        ["warped_button", "뒤틀린 버튼", 256, 2, 213, 211],
+        ["warped_pressure_plate", "뒤틀린 압력판", 128, 11, 213, 211],
+        ["redstone", "레드스톤 가루", 32, 62, 22, 145],
+        ["redstone_block", "레드스톤 블록", 3, 21, 22, 10],
+        ["comparator", "레드스톤 비교기", 6, 102, 444, 445],
+        ["redstone_lamp", "레드스톤 조명", 4, 81, 446, 447],
+        ["repeater", "레드스톤 중계기", 8, 102, 439, 448],
+        ["redstone_torch", "레드스톤 횃불", 24, 118, 448, 449],
+        ["lever", "레버", 128, 157, 80, 450],
+        ["rail", "레일", 20, 18, 439, 451],
+        ["mangrove_button", "맹그로브나무 버튼", 256, 2, 214, 211],
+        ["mangrove_boat", "맹그로브나무 보트", 48, 1, 214, 211],
+        ["mangrove_pressure_plate", "맹그로브나무 압력판", 128, 11, 214, 211],
+        ["waxed_copper_bulb", "밀랍칠한 구리 전구", 2, 81, 9, 442],
+        ["waxed_weathered_copper_bulb", "밀랍칠한 녹슨 구리 전구", 2, 81, 240, 442],
+        ["waxed_weathered_lightning_rod", "밀랍칠한 녹슨 피뢰침", 4, 134, 240, 211],
+        ["waxed_oxidized_copper_bulb", "밀랍칠한 산화된 구리 전구", 2, 81, 244, 442],
+        ["waxed_oxidized_lightning_rod", "밀랍칠한 산화된 피뢰침", 4, 134, 244, 211],
+        ["waxed_exposed_copper_bulb", "밀랍칠한 약간 녹슨 구리 전구", 2, 81, 245, 442],
+        ["waxed_exposed_lightning_rod", "밀랍칠한 약간 녹슨 피뢰침", 5, 134, 245, 211],
+        ["waxed_lightning_rod", "밀랍칠한 피뢰침", 5, 134, 9, 1],
+        ["dispenser", "발사기", 8, 119, 263, 396],
+        ["cherry_button", "벚나무 버튼", 256, 2, 215, 211],
+        ["cherry_boat", "벚나무 보트", 48, 1, 215, 211],
+        ["cherry_pressure_plate", "벚나무 압력판", 128, 11, 215, 211],
+        ["oxidized_copper_bulb", "산화된 구리 전구", 2, 81, 244, 442],
+        ["oxidized_lightning_rod", "산화된 피뢰침", 6, 134, 244, 211],
+        ["spruce_chest_boat", "상자가 실린 가문비나무 보트", 16, 3, 210, 211],
+        ["chest_minecart", "상자가 실린 광산 수레", 1, 93, 438, 452],
+        ["bamboo_chest_raft", "상자가 실린 대나무 뗏목", 12, 3, 212, 211],
+        ["mangrove_chest_boat", "상자가 실린 맹그로브나무 보트", 16, 3, 214, 211],
+        ["cherry_chest_boat", "상자가 실린 벚나무 보트", 16, 3, 215, 211],
+        ["acacia_chest_boat", "상자가 실린 아카시아나무 보트", 16, 3, 216, 211],
+        ["birch_chest_boat", "상자가 실린 자작나무 보트", 16, 3, 217, 211],
+        ["jungle_chest_boat", "상자가 실린 정글나무 보트", 16, 3, 218, 211],
+        ["dark_oak_chest_boat", "상자가 실린 짙은 참나무 보트", 16, 3, 220, 211],
+        ["oak_chest_boat", "상자가 실린 참나무 보트", 16, 3, 221, 211],
+        ["pale_oak_chest_boat", "상자가 실린 창백한 참나무 보트", 16, 3, 222, 211],
+        ["poplar_chest_boat", "상자가 실린 포플러나무 보트", 16, 3, 223, 211],
+        ["note_block", "소리 블록", 16, 119, 453, 454],
+        ["slime_block", "슬라임 블록", 1, 37, 45, 1],
+        ["acacia_button", "아카시아나무 버튼", 256, 2, 216, 211],
+        ["acacia_boat", "아카시아나무 보트", 48, 1, 216, 211],
+        ["acacia_pressure_plate", "아카시아나무 압력판", 128, 11, 216, 211],
+        ["exposed_copper_bulb", "약간 녹슨 구리 전구", 2, 81, 245, 442],
+        ["exposed_lightning_rod", "약간 녹슨 피뢰침", 6, 134, 245, 211],
+        ["polished_blackstone_button", "윤나는 흑암 버튼", 256, 2, 236, 211],
+        ["polished_blackstone_pressure_plate", "윤나는 흑암 압력판", 128, 11, 236, 211],
+        ["birch_button", "자작나무 버튼", 256, 2, 217, 211],
+        ["birch_boat", "자작나무 보트", 48, 1, 217, 211],
+        ["birch_pressure_plate", "자작나무 압력판", 128, 11, 217, 211],
+        ["jungle_button", "정글나무 버튼", 256, 2, 218, 211],
+        ["jungle_boat", "정글나무 보트", 48, 1, 218, 211],
+        ["jungle_pressure_plate", "정글나무 압력판", 128, 11, 218, 211],
+        ["crafter", "제작기", -1, 119, 455, 456],
+        ["heavy_weighted_pressure_plate", "중형 무게 압력판", 4, 11, 87, 211],
+        ["crimson_button", "진홍빛 버튼", 256, 2, 219, 211],
+        ["crimson_pressure_plate", "진홍빛 압력판", 128, 11, 219, 211],
+        ["dark_oak_button", "짙은 참나무 버튼", 256, 2, 220, 211],
+        ["dark_oak_boat", "짙은 참나무 보트", 48, 1, 220, 211],
+        ["dark_oak_pressure_plate", "짙은 참나무 압력판", 128, 11, 220, 211],
+        ["oak_button", "참나무 버튼", 256, 2, 221, 211],
+        ["oak_boat", "참나무 보트", 48, 1, 221, 211],
+        ["oak_pressure_plate", "참나무 압력판", 128, 11, 221, 211],
+        ["pale_oak_button", "창백한 참나무 버튼", 256, 2, 222, 211],
+        ["pale_oak_boat", "창백한 참나무 보트", 48, 1, 222, 211],
+        ["pale_oak_pressure_plate", "창백한 참나무 압력판", 128, 11, 222, 211],
+        ["tripwire_hook", "철사 덫 갈고리", 12, 184, 80, 1],
+        ["poplar_button", "포플러나무 버튼", 256, 2, 223, 211],
+        ["poplar_boat", "포플러나무 보트", 48, 1, 223, 211],
+        ["poplar_pressure_plate", "포플러나무 압력판", 128, 11, 223, 211],
+        ["lightning_rod", "피뢰침", 8, 134, 9, 1],
+        ["piston", "피스톤", 5, 168, 263, 221],
+        ["daylight_detector", "햇빛 감지기", 8, 84, 457, 458],
+        ["hopper", "호퍼", 1, 150, 459, 1],
+        ["hopper_minecart", "호퍼가 실린 광산 수레", -1, 93, 438, 460],
+        ["furnace_minecart", "화로가 실린 광산 수레", 1, 93, 438, 461],
+        ["activator_rail", "활성화 레일", 6, 18, 462, 448]
+      ],
+      deco: [
+        ["cauldron", "가마솥", -1, 86, 463, 1],
+        ["armor_stand", "갑옷 거치대", 64, 29, 80, 1],
+        ["cobweb", "거미줄", 8, 100, 464, 1],
+        ["copper_golem_statue", "구리 골렘 동상", -1, 108, 9, 10],
+        ["copper_lantern", "구리 랜턴", 20, 111, 9, 465],
+        ["copper_chain", "구리 사슬", 16, 107, 9, 211],
+        ["copper_chest", "구리 상자", 2, 92, 9, 211],
+        ["copper_bars", "구리 창살", 64, 106, 9, 211],
+        ["copper_torch", "구리 횃불", 96, 118, 465, 466],
+        ["painting", "그림", 12, 166, 80, 1],
+        ["written_book", "글이 쓰인 책", 2, 186, 467, 1],
+        ["chipped_anvil", "금 간 모루", -3, 26, 468, 1],
+        ["weathered_copper_golem_statue", "녹슨 구리 골렘 동상", -2, 108, 240, 10],
+        ["weathered_copper_lantern", "녹슨 구리 랜턴", 16, 111, 240, 465],
+        ["weathered_copper_chain", "녹슨 구리 사슬", 16, 107, 240, 211],
+        ["weathered_copper_chest", "녹슨 구리 상자", 2, 92, 240, 211],
+        ["weathered_copper_bars", "녹슨 구리 창살", 48, 106, 240, 211],
+        ["smithing_table", "대장장이 작업대", 3, 84, 469, 470],
+        ["trapped_chest", "덫 상자", 10, 92, 452, 79],
+        ["lectern", "독서대", 2, 156, 77, 1],
+        ["lantern", "랜턴", 8, 111, 471, 472],
+        ["respawn_anchor", "리스폰 정박기", -1, 81, 255, 473],
+        ["dried_ghast", "마른 가스트", -4, 128, 474, 475],
+        ["enchanting_table", "마법 부여대", -3, 84, 268, 476],
+        ["campfire", "모닥불", 10, 82, 477, 37],
+        ["anvil", "모루", -4, 26, 459, 1],
+        ["waxed_copper_golem_statue", "밀랍칠한 구리 골렘 동상", -1, 108, 9, 10],
+        ["waxed_copper_lantern", "밀랍칠한 구리 랜턴", 8, 111, 9, 465],
+        ["waxed_copper_chain", "밀랍칠한 구리 사슬", 8, 107, 9, 211],
+        ["waxed_copper_chest", "밀랍칠한 구리 상자", 2, 92, 9, 211],
+        ["waxed_copper_bars", "밀랍칠한 구리 창살", 12, 106, 9, 211],
+        ["waxed_weathered_copper_golem_statue", "밀랍칠한 녹슨 구리 골렘 동상", -2, 108, 240, 10],
+        ["waxed_weathered_copper_lantern", "밀랍칠한 녹슨 구리 랜턴", 8, 111, 240, 465],
+        ["waxed_weathered_copper_chain", "밀랍칠한 녹슨 구리 사슬", 8, 107, 240, 211],
+        ["waxed_weathered_copper_chest", "밀랍칠한 녹슨 구리 상자", 2, 92, 240, 211],
+        ["waxed_weathered_copper_bars", "밀랍칠한 녹슨 구리 창살", 12, 106, 240, 211],
+        ["waxed_oxidized_copper_golem_statue", "밀랍칠한 산화된 구리 골렘 동상", -2, 108, 244, 10],
+        ["waxed_oxidized_copper_lantern", "밀랍칠한 산화된 구리 랜턴", 8, 111, 244, 465],
+        ["waxed_oxidized_copper_chain", "밀랍칠한 산화된 구리 사슬", 6, 107, 244, 211],
+        ["waxed_oxidized_copper_chest", "밀랍칠한 산화된 구리 상자", 1, 92, 244, 211],
+        ["waxed_oxidized_copper_bars", "밀랍칠한 산화된 구리 창살", 12, 106, 244, 211],
+        ["waxed_exposed_copper_golem_statue", "밀랍칠한 약간 녹슨 구리 골렘 동상", -2, 108, 245, 10],
+        ["waxed_exposed_copper_lantern", "밀랍칠한 약간 녹슨 구리 랜턴", 8, 111, 245, 465],
+        ["waxed_exposed_copper_chain", "밀랍칠한 약간 녹슨 구리 사슬", 8, 107, 245, 211],
+        ["waxed_exposed_copper_chest", "밀랍칠한 약간 녹슨 구리 상자", 2, 92, 245, 211],
+        ["waxed_exposed_copper_bars", "밀랍칠한 약간 녹슨 구리 창살", 12, 106, 245, 211],
+        ["sea_lantern", "바다 랜턴", 3, 81, 478, 479],
+        ["glow_item_frame", "발광 아이템 액자", 6, 146, 77, 480],
+        ["bee_nest", "벌집", -1, 41, 481, 482],
+        ["beehive", "벌통", 4, 41, 483, 31],
+        ["loom", "베틀", 24, 84, 483, 484],
+        ["scaffolding", "비계", 128, 174, 212, 485],
+        ["ladder", "사다리", 192, 152, 77, 1],
+        ["oxidized_copper_golem_statue", "산화된 구리 골렘 동상", -2, 108, 244, 10],
+        ["oxidized_copper_lantern", "산화된 구리 랜턴", 16, 111, 244, 465],
+        ["oxidized_copper_chain", "산화된 구리 사슬", 12, 107, 244, 211],
+        ["oxidized_copper_chest", "산화된 구리 상자", 2, 92, 244, 211],
+        ["oxidized_copper_bars", "산화된 구리 창살", 48, 106, 244, 211],
+        ["chest", "상자", 32, 92, 452, 486],
+        ["stonecutter", "석재 절단기", 6, 119, 487, 49],
+        ["damaged_anvil", "손상된 모루", -2, 26, 488, 1],
+        ["grindstone", "숫돌", 64, 149, 489, 490],
+        ["item_frame", "아이템 액자", 12, 146, 77, 491],
+        ["exposed_copper_golem_statue", "약간 녹슨 구리 골렘 동상", -2, 108, 245, 10],
+        ["exposed_copper_lantern", "약간 녹슨 구리 랜턴", 16, 111, 245, 465],
+        ["exposed_copper_chain", "약간 녹슨 구리 사슬", 16, 107, 245, 211],
+        ["exposed_copper_chest", "약간 녹슨 구리 상자", 2, 92, 245, 211],
+        ["exposed_copper_bars", "약간 녹슨 구리 창살", 48, 106, 245, 211],
+        ["brewing_stand", "양조기", 5, 73, 492, 493],
+        ["ender_chest", "엔더 상자", -1, 92, 494, 495],
+        ["end_rod", "엔드 막대기", 16, 133, 379, 496],
+        ["soul_lantern", "영혼 랜턴", 8, 111, 471, 497],
+        ["soul_campfire", "영혼 모닥불", 16, 82, 498, 499],
+        ["soul_torch", "영혼 횃불", 96, 118, 498, 499],
+        ["blast_furnace", "용광로", 1, 61, 500, 1],
+        ["glass", "유리", 128, 37, 501, 1],
+        ["glass_pane", "유리판", 256, 59, 501, 1],
+        ["lodestone", "자석석", 6, 95, 502, 1],
+        ["decorated_pot", "장식된 도자기", 20, 124, 503, 504],
+        ["crafting_table", "제작대", 64, 84, 505, 506],
+        ["chiseled_bookshelf", "조각된 책장", 32, 67, 507, 1],
+        ["bell", "종", -4, 46, 27, 508],
+        ["jukebox", "주크박스", -1, 119, 453, 396],
+        ["cartography_table", "지도 제작대", 20, 84, 509, 510],
+        ["tinted_glass", "차광 유리", 6, 37, 511, 1],
+        ["writable_book", "책과 깃펜", 5, 186, 63, 1],
+        ["bookshelf", "책장", 2, 67, 77, 1],
+        ["iron_chain", "철 사슬", 6, 107, 512, 1],
+        ["iron_bars", "철 창살", 20, 106, 439, 1],
+        ["creaking_heart", "크리킹 심장", 5, 9, 513, 43],
+        ["barrel", "통", 32, 36, 24, 1],
+        ["composter", "퇴비통", 64, 36, 514, 1],
+        ["furnace", "화로", 32, 61, 263, 1],
+        ["flower_pot", "화분", 24, 140, 515, 1],
+        ["fletching_table", "화살 작업대", 20, 84, 217, 516],
+        ["torch", "횃불", 96, 118, 477, 37],
+        ["smoker", "훈연기", 10, 61, 457, 1]
+      ],
+      magic: [
+        ["elytra", "겉날개", -64, 130, 517, 518],
+        ["experience_bottle", "경험치 병", 8, 127, 519, 1],
+        ["miner_pottery_sherd", "광부 도자기 조각", -2, 25, 520, 521],
+        ["archer_pottery_sherd", "궁수 도자기 조각", -2, 25, 520, 521],
+        ["scrape_pottery_sherd", "긁개 도자기 조각", -2, 25, 520, 521],
+        ["angler_pottery_sherd", "낚시꾼 도자기 조각", -2, 25, 520, 521],
+        ["nether_star", "네더의 별", -48, 138, 522, 1],
+        ["snowy_village_map", "눈 덮인 마을 지도", -3, 0, 523, 10],
+        ["swamp_hut_map", "늪 오두막 지도", -3, 0, 524, 10],
+        ["sheaf_pottery_sherd", "다발 도자기 조각", -2, 25, 520, 521],
+        ["dragon_head", "드래곤 머리", -24, 120, 525, 320],
+        ["dragon_egg", "드래곤 알", -256, 19, 526, 527],
+        ["dragon_breath", "드래곤의 숨결", 2, 127, 528, 1],
+        ["warm_ocean_ruins_map", "따뜻한 바다 폐허 지도", -6, 0, 529, 10],
+        ["buried_ancient_city_map", "땅에 묻힌 고대 도시 지도", -6, 0, 83, 10],
+        ["buried_treasure_map", "땅에 묻힌 보물 지도", -6, 0, 524, 10],
+        ["buried_trial_chambers_map", "땅에 묻힌 시련의 회당 지도", -6, 0, 524, 10],
+        ["buried_mineshaft_map", "땅에 묻힌 폐광 지도", -6, 0, 524, 10],
+        ["enchanted_book", "마법이 부여된 책", -8, 66, 530, 531],
+        ["enchanted_golden_apple", "마법이 부여된 황금 사과", -48, 27, 532, 1],
+        ["arms_up_pottery_sherd", "만세 도자기 조각", -2, 25, 520, 521],
+        ["echo_shard", "메아리 조각", -2, 23, 533, 1],
+        ["heavy_core", "무거운 코어", -48, 128, 534, 535],
+        ["potion", "물약", 2, 127, 536, 1],
+        ["tipped_arrow", "물약이 묻은 화살", 6, 30, 537, 1],
+        ["ocean_monument_map", "바다 유적 지도", -6, 0, 538, 10],
+        ["heart_of_the_sea", "바다의 심장", -8, 103, 539, 540],
+        ["abandoned_camp_map", "버려진 야영지 지도", -3, 0, 524, 10],
+        ["field_masoned_banner_pattern", "벽돌 현수막 무늬", 16, 68, 457, 10],
+        ["prize_pottery_sherd", "보물 도자기 조각", -2, 25, 520, 521],
+        ["ominous_bottle", "불길한 병", 2, 127, 541, 1],
+        ["ominous_trial_key", "불길한 시련 열쇠", -3, 165, 542, 1],
+        ["totem_of_undying", "불사의 토템", -12, 182, 543, 544],
+        ["burn_pottery_sherd", "불탐 도자기 조각", -2, 25, 520, 521],
+        ["desert_village_map", "사막 마을 지도", -3, 0, 95, 10],
+        ["desert_pyramid_map", "사막 피라미드 지도", -3, 0, 95, 10],
+        ["savanna_village_map", "사바나 마을 지도", -3, 0, 524, 10],
+        ["woodland_mansion_map", "삼림 대저택 지도", -6, 0, 524, 10],
+        ["shulker_shell", "셜커 껍데기", -4, 112, 282, 1],
+        ["guster_pottery_sherd", "소용돌이 도자기 조각", -2, 25, 520, 521],
+        ["sniffer_egg", "스니퍼 알", -16, 19, 545, 546],
+        ["sculk", "스컬크", 32, 77, 547, 548],
+        ["sculk_sensor", "스컬크 감지체", -2, 81, 549, 548],
+        ["sculk_shrieker", "스컬크 비명체", -2, 122, 547, 550],
+        ["sculk_vein", "스컬크 정맥", 128, 147, 551, 548],
+        ["sculk_catalyst", "스컬크 촉매", -4, 122, 552, 549],
+        ["skeleton_skull", "스켈레톤 해골", -8, 120, 553, 396],
+        ["sponge", "스펀지", -2, 77, 554, 555],
+        ["trial_key", "시련 열쇠", -1, 165, 491, 1],
+        ["beacon", "신호기", -48, 39, 556, 1],
+        ["heart_pottery_sherd", "심장 도자기 조각", -2, 25, 520, 521],
+        ["mourner_pottery_sherd", "애도자 도자기 조각", -2, 25, 520, 521],
+        ["nautilus_shell", "앵무조개 껍데기", 2, 112, 557, 1],
+        ["brewer_pottery_sherd", "양조가 도자기 조각", -2, 25, 520, 521],
+        ["end_crystal", "엔드 수정", -1, 132, 528, 1],
+        ["goat_horn", "염소 뿔", -2, 148, 558, 1],
+        ["wither_skeleton_skull", "위더 스켈레톤 해골", -12, 120, 468, 396],
+        ["danger_pottery_sherd", "위험 도자기 조각", -2, 25, 520, 521],
+        ["disc_fragment_5", "음반 파편", -2, 126, 26, 1],
+        ["music_disc_11", "음반: 11", -8, 162, 559, 10],
+        ["music_disc_13", "음반: 13", -4, 162, 560, 10],
+        ["music_disc_5", "음반: 5", -12, 162, 561, 10],
+        ["music_disc_bounce", "음반: Bounce", -8, 162, 562, 10],
+        ["music_disc_creator", "음반: Creator", -12, 162, 563, 10],
+        ["music_disc_creator_music_box", "음반: Creator (오르골)", -12, 162, 564, 10],
+        ["music_disc_flurry", "음반: Flurry", -8, 162, 565, 10],
+        ["music_disc_lava_chicken", "음반: Lava Chicken", -8, 162, 566, 10],
+        ["music_disc_pigstep", "음반: Pigstep", -12, 162, 567, 10],
+        ["music_disc_precipice", "음반: Precipice", -12, 162, 568, 10],
+        ["music_disc_relic", "음반: Relic", -12, 162, 569, 10],
+        ["music_disc_tears", "음반: Tears", -8, 162, 570, 10],
+        ["music_disc_blocks", "음반: blocks", -8, 162, 571, 10],
+        ["music_disc_cat", "음반: cat", -4, 162, 572, 10],
+        ["music_disc_chirp", "음반: chirp", -8, 162, 573, 10],
+        ["music_disc_far", "음반: far", -8, 162, 574, 10],
+        ["music_disc_mall", "음반: mall", -8, 162, 575, 10],
+        ["music_disc_mellohi", "음반: mellohi", -8, 162, 576, 10],
+        ["music_disc_otherside", "음반: otherside", -12, 162, 577, 10],
+        ["music_disc_stal", "음반: stal", -8, 162, 578, 10],
+        ["music_disc_strad", "음반: strad", -8, 162, 579, 10],
+        ["music_disc_wait", "음반: wait", -8, 162, 569, 10],
+        ["music_disc_ward", "음반: ward", -8, 162, 580, 10],
+        ["verdant_froglight", "잔딧빛 개구리불", 8, 81, 581, 582],
+        ["lingering_potion", "잔류형 물약", -1, 127, 583, 1],
+        ["conduit", "전달체", -24, 103, 584, 585],
+        ["jungle_pyramid_map", "정글 피라미드 지도", -3, 0, 524, 10],
+        ["wet_sponge", "젖은 스펀지", -2, 77, 586, 587],
+        ["calibrated_sculk_sensor", "조율한 스컬크 감지체", -2, 81, 549, 59],
+        ["zombie_head", "좀비 머리", -8, 120, 588, 396],
+        ["filled_map", "지도", 2, 0, 524, 1],
+        ["pearlescent_froglight", "진줏빛 개구리불", 8, 81, 589, 590],
+        ["howl_pottery_sherd", "짖음 도자기 조각", -2, 25, 520, 521],
+        ["heartbreak_pottery_sherd", "찢어진 심장 도자기 조각", -2, 25, 520, 521],
+        ["friend_pottery_sherd", "친구 도자기 조각", -2, 25, 520, 521],
+        ["blade_pottery_sherd", "칼날 도자기 조각", -2, 25, 520, 521],
+        ["snort_pottery_sherd", "콧바람 도자기 조각", -2, 25, 520, 521],
+        ["creeper_head", "크리퍼 머리", -8, 120, 591, 396],
+        ["taiga_village_map", "타이가 마을 지도", -3, 0, 524, 10],
+        ["explorer_pottery_sherd", "탐험가 도자기 조각", -2, 25, 520, 521],
+        ["bordure_indented_banner_pattern", "톱니 테두리 현수막 무늬", 32, 68, 457, 10],
+        ["splash_potion", "투척용 물약", 2, 127, 592, 1],
+        ["plains_village_map", "평원 마을 지도", -3, 0, 524, 10],
+        ["plenty_pottery_sherd", "풍부 도자기 조각", -2, 25, 520, 521],
+        ["piglin_head", "피글린 머리", -8, 120, 593, 396],
+        ["shelter_pottery_sherd", "피신처 도자기 조각", -2, 25, 520, 521],
+        ["skull_pottery_sherd", "해골 도자기 조각", -2, 25, 520, 521],
+        ["flower_banner_pattern", "현수막 무늬: 꽃 모양", 32, 68, 457, 10],
+        ["piglin_banner_pattern", "현수막 무늬: 돼지 코", -4, 68, 457, 10],
+        ["mojang_banner_pattern", "현수막 무늬: 무언가", -48, 68, 457, 10],
+        ["guster_banner_pattern", "현수막 무늬: 소용돌이", -4, 68, 457, 10],
+        ["globe_banner_pattern", "현수막 무늬: 지구 모양", -4, 68, 457, 10],
+        ["creeper_banner_pattern", "현수막 무늬: 크리퍼 모양", -8, 68, 457, 10],
+        ["skull_banner_pattern", "현수막 무늬: 해골 모양", -12, 68, 457, 10],
+        ["flow_banner_pattern", "현수막 무늬: 흐름", -4, 68, 457, 10],
+        ["rib_armor_trim_smithing_template", "형판: 갈비뼈 갑옷 장식", -10, 64, 594, 10],
+        ["silence_armor_trim_smithing_template", "형판: 고요 갑옷 장식", -32, 64, 595, 10],
+        ["wayfinder_armor_trim_smithing_template", "형판: 길잡이 갑옷 장식", -10, 64, 596, 10],
+        ["bolt_armor_trim_smithing_template", "형판: 나사 갑옷 장식", -10, 64, 597, 10],
+        ["netherite_upgrade_smithing_template", "형판: 네더라이트 강화", -12, 64, 598, 10],
+        ["eye_armor_trim_smithing_template", "형판: 눈 갑옷 장식", -10, 64, 599, 10],
+        ["snout_armor_trim_smithing_template", "형판: 돼지 코 갑옷 장식", -10, 64, 600, 10],
+        ["tide_armor_trim_smithing_template", "형판: 물결 갑옷 장식", -10, 64, 601, 10],
+        ["vex_armor_trim_smithing_template", "형판: 벡스 갑옷 장식", -10, 64, 602, 10],
+        ["sentry_armor_trim_smithing_template", "형판: 보초 갑옷 장식", -10, 64, 603, 10],
+        ["dune_armor_trim_smithing_template", "형판: 사구 갑옷 장식", -10, 64, 604, 10],
+        ["raiser_armor_trim_smithing_template", "형판: 사육사 갑옷 장식", -10, 64, 605, 10],
+        ["wild_armor_trim_smithing_template", "형판: 야생 갑옷 장식", -10, 64, 606, 10],
+        ["shaper_armor_trim_smithing_template", "형판: 조형가 갑옷 장식", -10, 64, 607, 10],
+        ["host_armor_trim_smithing_template", "형판: 주인 갑옷 장식", -10, 64, 608, 10],
+        ["spire_armor_trim_smithing_template", "형판: 첨탑 갑옷 장식", -10, 64, 594, 10],
+        ["ward_armor_trim_smithing_template", "형판: 파수 갑옷 장식", -10, 64, 609, 10],
+        ["coast_armor_trim_smithing_template", "형판: 해안 갑옷 장식", -10, 64, 610, 10],
+        ["flow_armor_trim_smithing_template", "형판: 흐름 갑옷 장식", -10, 64, 611, 10],
+        ["ochre_froglight", "황톳빛 개구리불", 8, 81, 612, 613],
+        ["flow_pottery_sherd", "흐름 도자기 조각", -2, 25, 520, 521]
+      ],
+      crea: [
+        ["guardian_spawn_egg", "가디언 생성 알", 0, 19, 614, 615],
+        ["ghast_spawn_egg", "가스트 생성 알", 0, 19, 616, 617],
+        ["frog_spawn_egg", "개구리 생성 알", 0, 19, 618, 619],
+        ["frogspawn", "개구리알", 0, 141, 620, 1],
+        ["spider_spawn_egg", "거미 생성 알", 0, 19, 621, 622],
+        ["turtle_spawn_egg", "거북 생성 알", 0, 19, 618, 623],
+        ["farmland", "경작지", 0, 122, 317, 624],
+        ["cat_spawn_egg", "고양이 생성 알", 0, 19, 625, 626],
+        ["copper_golem_spawn_egg", "구리 골렘 생성 알", 0, 19, 627, 628],
+        ["structure_void", "구조물 공허 공간", 0, 37, 629, 1],
+        ["structure_block", "구조물 블록", 0, 56, 630, 631],
+        ["petrified_oak_slab", "규화한 참나무 반 블록", 0, 15, 221, 211],
+        ["vault", "금고", 0, 41, 632, 633],
+        ["bedrock", "기반암", 0, 40, 634, 1],
+        ["bee_spawn_egg", "꿀벌 생성 알", 0, 19, 635, 636],
+        ["camel_spawn_egg", "낙타 생성 알", 0, 19, 637, 638],
+        ["camel_husk_spawn_egg", "낙타 허스크 생성 알", 0, 19, 639, 640],
+        ["piglin_brute_spawn_egg", "난폭한 피글린 생성 알", 0, 19, 641, 642],
+        ["mule_spawn_egg", "노새 생성 알", 0, 19, 643, 644],
+        ["snow_golem_spawn_egg", "눈 골렘 생성 알", 0, 19, 645, 646],
+        ["wolf_spawn_egg", "늑대 생성 알", 0, 19, 647, 648],
+        ["chicken_spawn_egg", "닭 생성 알", 0, 19, 649, 650],
+        ["donkey_spawn_egg", "당나귀 생성 알", 0, 19, 651, 652],
+        ["cod_spawn_egg", "대구 생성 알", 0, 19, 653, 654],
+        ["dolphin_spawn_egg", "돌고래 생성 알", 0, 19, 655, 656],
+        ["cave_spider_spawn_egg", "동굴 거미 생성 알", 0, 19, 657, 658],
+        ["pig_spawn_egg", "돼지 생성 알", 0, 19, 659, 660],
+        ["drowned_spawn_egg", "드라운드 생성 알", 0, 19, 661, 662],
+        ["debug_stick", "디버그 막대기", 0, 63, 473, 1],
+        ["wandering_trader_spawn_egg", "떠돌이 상인 생성 알", 0, 19, 663, 628],
+        ["llama_spawn_egg", "라마 생성 알", 0, 19, 664, 622],
+        ["magma_cube_spawn_egg", "마그마 큐브 생성 알", 0, 19, 665, 666],
+        ["witch_spawn_egg", "마녀 생성 알", 0, 19, 667, 668],
+        ["horse_spawn_egg", "말 생성 알", 0, 19, 669, 626],
+        ["command_block", "명령 블록", 0, 56, 670, 671],
+        ["command_block_minecart", "명령 블록이 실린 광산 수레", 0, 93, 438, 670],
+        ["spawner", "몬스터 생성기", 0, 37, 672, 1],
+        ["mooshroom_spawn_egg", "무시룸 생성 알", 0, 19, 673, 674],
+        ["bat_spawn_egg", "박쥐 생성 알", 0, 19, 643, 675],
+        ["repeating_command_block", "반복형 명령 블록", 0, 56, 676, 671],
+        ["glow_squid_spawn_egg", "발광 오징어 생성 알", 0, 19, 677, 678],
+        ["barrier", "방벽", 0, 37, 146, 1],
+        ["infested_cracked_stone_bricks", "벌레 먹은 금 간 석재 벽돌", 0, 40, 8, 10],
+        ["infested_stone", "벌레 먹은 돌", 0, 21, 8, 10],
+        ["infested_stone_bricks", "벌레 먹은 석재 벽돌", 0, 75, 8, 10],
+        ["infested_deepslate", "벌레 먹은 심층암", 0, 21, 47, 10],
+        ["infested_mossy_stone_bricks", "벌레 먹은 이끼 낀 석재 벽돌", 0, 75, 260, 10],
+        ["infested_chiseled_stone_bricks", "벌레 먹은 조각된 석재 벽돌", 0, 95, 8, 10],
+        ["infested_cobblestone", "벌레 먹은 조약돌", 0, 77, 263, 252],
+        ["vex_spawn_egg", "벡스 생성 알", 0, 19, 679, 680],
+        ["vindicator_spawn_egg", "변명자 생성 알", 0, 19, 681, 682],
+        ["reinforced_deepslate", "보강된 심층암", 0, 21, 47, 10],
+        ["bogged_spawn_egg", "보그드 생성 알", 0, 19, 683, 684],
+        ["pufferfish_spawn_egg", "복어 생성 알", 0, 19, 685, 686],
+        ["polar_bear_spawn_egg", "북극곰 생성 알", 0, 19, 651, 687],
+        ["breeze_spawn_egg", "브리즈 생성 알", 0, 19, 688, 689],
+        ["blaze_spawn_egg", "블레이즈 생성 알", 0, 19, 690, 691],
+        ["light", "빛", 0, 81, 692, 693],
+        ["trader_llama_spawn_egg", "상인 라마 생성 알", 0, 19, 694, 695],
+        ["shulker_spawn_egg", "셜커 생성 알", 0, 19, 696, 697],
+        ["cow_spawn_egg", "소 생성 알", 0, 19, 698, 699],
+        ["evoker_spawn_egg", "소환사 생성 알", 0, 19, 700, 701],
+        ["suspicious_sand", "수상한 모래", 0, 77, 357, 702],
+        ["suspicious_gravel", "수상한 자갈", 0, 77, 406, 702],
+        ["sniffer_spawn_egg", "스니퍼 생성 알", 0, 19, 703, 704],
+        ["skeleton_horse_spawn_egg", "스켈레톤 말 생성 알", 0, 19, 694, 705],
+        ["skeleton_spawn_egg", "스켈레톤 생성 알", 0, 19, 706, 707],
+        ["strider_spawn_egg", "스트라이더 생성 알", 0, 19, 708, 709],
+        ["stray_spawn_egg", "스트레이 생성 알", 0, 19, 649, 710],
+        ["slime_spawn_egg", "슬라임 생성 알", 0, 19, 711, 712],
+        ["trial_spawner", "시련 생성기", 0, 56, 632, 633],
+        ["budding_amethyst", "싹 틔우는 자수정", 0, 21, 58, 10],
+        ["armadillo_spawn_egg", "아르마딜로 생성 알", 0, 19, 713, 714],
+        ["axolotl_spawn_egg", "아홀로틀 생성 알", 0, 19, 647, 715],
+        ["allay_spawn_egg", "알레이 생성 알", 0, 19, 716, 717],
+        ["parrot_spawn_egg", "앵무새 생성 알", 0, 19, 718, 628],
+        ["nautilus_spawn_egg", "앵무조개 생성 알", 0, 19, 719, 642],
+        ["pillager_spawn_egg", "약탈자 생성 알", 0, 19, 720, 721],
+        ["sheep_spawn_egg", "양 생성 알", 0, 19, 722, 723],
+        ["ender_dragon_spawn_egg", "엔더 드래곤 생성 알", 0, 19, 724, 725],
+        ["endermite_spawn_egg", "엔더마이트 생성 알", 0, 19, 726, 727],
+        ["enderman_spawn_egg", "엔더맨 생성 알", 0, 19, 728, 729],
+        ["end_portal_frame", "엔드 차원문 틀", 0, 122, 254, 730],
+        ["elder_guardian_spawn_egg", "엘더 가디언 생성 알", 0, 19, 731, 691],
+        ["fox_spawn_egg", "여우 생성 알", 0, 19, 732, 733],
+        ["chain_command_block", "연쇄형 명령 블록", 0, 56, 734, 671],
+        ["salmon_spawn_egg", "연어 생성 알", 0, 19, 735, 736],
+        ["tropical_fish_spawn_egg", "열대어 생성 알", 0, 19, 737, 738],
+        ["goat_spawn_egg", "염소 생성 알", 0, 19, 739, 740],
+        ["ocelot_spawn_egg", "오실롯 생성 알", 0, 19, 694, 741],
+        ["squid_spawn_egg", "오징어 생성 알", 0, 19, 742, 743],
+        ["tadpole_spawn_egg", "올챙이 생성 알", 0, 19, 688, 744],
+        ["warden_spawn_egg", "워든 생성 알", 0, 19, 745, 746],
+        ["wither_spawn_egg", "위더 생성 알", 0, 19, 747, 748],
+        ["wither_skeleton_spawn_egg", "위더 스켈레톤 생성 알", 0, 19, 749, 750],
+        ["sulfur_cube_spawn_egg", "유황 큐브 생성 알", 0, 19, 751, 752],
+        ["zoglin_spawn_egg", "조글린 생성 알", 0, 19, 753, 754],
+        ["silverfish_spawn_egg", "좀벌레 생성 알", 0, 19, 755, 691],
+        ["zombie_horse_spawn_egg", "좀비 말 생성 알", 0, 19, 659, 756],
+        ["zombie_spawn_egg", "좀비 생성 알", 0, 19, 683, 757],
+        ["zombie_nautilus_spawn_egg", "좀비 앵무조개 생성 알", 0, 19, 758, 656],
+        ["zombie_villager_spawn_egg", "좀비 주민 생성 알", 0, 19, 759, 721],
+        ["zombified_piglin_spawn_egg", "좀비화 피글린 생성 알", 0, 19, 760, 761],
+        ["villager_spawn_egg", "주민 생성 알", 0, 19, 762, 763],
+        ["knowledge_book", "지식의 책", 0, 66, 544, 64],
+        ["jigsaw", "직소 블록", 0, 56, 764, 765],
+        ["iron_golem_spawn_egg", "철 골렘 생성 알", 0, 19, 766, 767],
+        ["creaking_spawn_egg", "크리킹 생성 알", 0, 19, 768, 769],
+        ["creeper_spawn_egg", "크리퍼 생성 알", 0, 19, 770, 680],
+        ["test_block", "테스트 블록", 0, 56, 67, 771],
+        ["test_instance_block", "테스트 인스턴스 블록", 0, 56, 772, 771],
+        ["rabbit_spawn_egg", "토끼 생성 알", 0, 19, 773, 684],
+        ["ravager_spawn_egg", "파괴수 생성 알", 0, 19, 774, 775],
+        ["parched_spawn_egg", "파치트 생성 알", 0, 19, 663, 776],
+        ["panda_spawn_egg", "판다 생성 알", 0, 19, 679, 777],
+        ["phantom_spawn_egg", "팬텀 생성 알", 0, 19, 778, 779],
+        ["frostbite_spawn_egg", "프로스트바이트 생성 알", 0, 19, 639, 727],
+        ["player_head", "플레이어 머리", 0, 120, 136, 396],
+        ["piglin_spawn_egg", "피글린 생성 알", 0, 19, 780, 781],
+        ["happy_ghast_spawn_egg", "행복한 가스트 생성 알", 0, 19, 782, 783],
+        ["husk_spawn_egg", "허스크 생성 알", 0, 19, 784, 785],
+        ["hoglin_spawn_egg", "호글린 생성 알", 0, 19, 786, 787],
+        ["chorus_plant", "후렴초", 0, 97, 788, 1],
+        ["dirt_path", "흙 길", 0, 122, 317, 789]
+      ]
+    };
+
+    const DIA = '<svg viewBox="0 0 48 48" style="--a:#5FD8E0" role="img" aria-label="다이아"><use href="#s125"/></svg>';
+    const price = n =>
+      n > 0 ? `<span class="price">${DIA}1 = <b>${n}</b>개</span>` :
+      n < 0 ? `<span class="price">1개 = ${DIA}<b>${-n}</b></span>` :
+              '<span class="price none">비매품</span>';
+
+    const list = document.getElementById('list');
+    list.innerHTML = Object.entries(ITEMS).map(([c, items]) => `
+      <section data-cat="${c}">
+        <h2>${CATS[c]} <span>${items.length}</span></h2>
+        <ul class="items">${items.map(([id, name, n, s, a, b]) => `
+          <li class="item" data-key="${(name + id).replace(/[\s_]/g, '').toLowerCase()}">
+            <span class="slot"><svg viewBox="0 0 48 48" style="--a:${COLORS[a]};--b:${COLORS[b]}" aria-hidden="true"><use href="#s${s}"/></svg></span>
+            <span class="name">${name}</span>
+            ${price(n)}
+          </li>`).join('')}</ul>
+      </section>`).join('');
+
+    const q = document.getElementById('q');
+    const chips = document.getElementById('chips');
+    const empty = document.getElementById('empty');
+    const sections = [...list.children].map(el => ({
+      el, cat: el.dataset.cat, count: el.querySelector('h2 span'),
+      cards: [...el.querySelectorAll('.item')].map(card => ({ card, key: card.dataset.key }))
+    }));
+    let current = 'all';
+
+    chips.innerHTML = [['all', '전체'], ...Object.entries(CATS)]
+      .map(([c, t]) => `<button class="chip" type="button" data-cat="${c}" aria-pressed="${c === 'all'}">${t}</button>`).join('');
+
+    function filter() {
+      const key = q.value.replace(/[\s_]/g, '').toLowerCase();
+      let total = 0;
+      for (const s of sections) {
+        let n = 0;
+        const on = current === 'all' || current === s.cat;
+        for (const { card, key: k } of s.cards) {
+          const show = on && k.includes(key);
+          card.hidden = !show;
+          if (show) n++;
+        }
+        s.el.hidden = !n;
+        s.count.textContent = n;
+        total += n;
+      }
+      empty.hidden = total > 0;
+    }
+
+    const toTop = () => {
+      const y = document.querySelector('.tools').offsetTop;
+      if (window.scrollY > y) window.scrollTo({ top: y, behavior: 'instant' });
+    };
+    q.addEventListener('input', () => { filter(); toTop(); });
+    chips.addEventListener('click', e => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      current = chip.dataset.cat;
+      for (const c of chips.children) c.setAttribute('aria-pressed', c === chip);
+      filter();
+      toTop();
+    });
+  </script>
+</body>
+</html>
