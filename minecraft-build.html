@@ -166,7 +166,9 @@
     }
     .plans a:hover { border-color: var(--border-hover); }
     .plans img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+    .candidates img { aspect-ratio: 16 / 9; }
     .plans figcaption { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+    .candidates figcaption { font-size: 15px; font-weight: 700; color: var(--fg); }
 
     table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
     th, td { padding: 12px 12px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
@@ -253,8 +255,9 @@
 
     /* ── 건축 기록은 여기만 수정하면 됩니다. 건축을 추가하려면 { } 블록을 하나 더 넣으세요. ──
        concept   : 컨셉 설명. 줄바꿈은 \n
-       refs      : 컨셉 참고 이미지. { src: 'builds/gbti-world.jpg', caption: '설명 (없으면 빈칸)' }
+       refs      : 컨셉 참고 이미지. { src: 'builds/christmas-1.jpg', caption: '설명 (없으면 빈칸)' }
        links     : 참고 링크.    { url: 'https://...', label: '표시할 이름' }
+       candidates: 메인 건축물 후보 (없으면 생략). { src: 'builds/main-tree.jpg', caption: '3. 트리' }
        plans     : 도안 이미지.  { src: 'builds/castle-front.png', caption: '정면' }
        materials : 필요 재료.    { name: '참나무 원목', count: 320, note: '기둥용' }
                    64개씩 안 쌓이는 아이템은 stack: 16 (또는 1) 추가                    */
@@ -262,8 +265,17 @@
       {
         title: '크리스마스',
         concept: '메인 건축물 하나를 중앙에 두고, 그 주위에 각자 원하는 건축물을 컨셉에 맞게 짓는 마을',
-        refs: [],
+        refs: [
+          { src: 'builds/christmas-1.jpg', caption: '' },
+          { src: 'builds/christmas-2.jpg', caption: '' },
+          { src: 'builds/christmas-3.jpg', caption: '' },
+        ],
         links: [],
+        candidates: [
+          { src: 'builds/main-bigben.jpg', caption: '1. 빅벤' },
+          { src: 'builds/main-mansion.jpg', caption: '2. 저택' },
+          { src: 'builds/main-tree.jpg', caption: '3. 트리' },
+        ],
         plans: [],
         materials: [],
       },
@@ -318,6 +330,10 @@
           <h3>건축 컨셉</h3>
           ${conceptHtml(b) || empty('아직 정해진 컨셉이 없어요.')}
         </section>
+        ${b.candidates?.length ? `<section class="part candidates">
+          <h3>메인 건축물 후보</h3>
+          ${imagesHtml(b.candidates, b.title, '메인 건축물 후보')}
+        </section>` : ''}
         <section class="part">
           <h3>도안</h3>
           ${imagesHtml(b.plans, b.title, '도안') || empty('아직 올라온 도안이 없어요.')}
