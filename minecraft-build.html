@@ -110,7 +110,7 @@
     .board h2 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
     .board ul { padding-left: 18px; font-size: 14px; line-height: 1.65; }
     .board li { white-space: pre-line; overflow-wrap: anywhere; }
-    .board li + li { margin-top: 6px; }
+    .board li + li { margin-top: 14px; }
     .board li::marker { color: var(--muted); }
     .board .done { color: var(--muted); text-decoration: line-through; }
     .board p { font-size: 14px; color: var(--muted); }
@@ -153,6 +153,7 @@
     }
 
     .concept + .plans { margin-top: 16px; }
+    .part h3 + .links { margin-top: 0; }
     .links { margin-top: 16px; list-style: none; font-size: 14px; line-height: 1.6; }
     .links a { display: inline-block; padding: 6px 0; color: var(--fg); text-underline-offset: 4px; }
     .plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
@@ -166,15 +167,30 @@
     }
     .plans a:hover { border-color: var(--border-hover); }
     .plans img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
-    .candidates img { aspect-ratio: 16 / 9; }
+    .main-build img, .blueprints img { aspect-ratio: 16 / 9; }
     .plans figcaption { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--muted); }
-    .candidates figcaption { font-size: 15px; font-weight: 700; color: var(--fg); }
+    .main-build figcaption { font-size: 15px; font-weight: 700; color: var(--fg); }
 
-    table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
-    th, td { padding: 12px 12px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
-    th { font-size: 12px; font-weight: 600; color: var(--muted); }
-    .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    td small { display: block; font-size: 12px; color: var(--muted); }
+    /* 재료 카드: minecraft.html 의 아이템 카드와 같은 모양 */
+    .items { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px; }
+    .item {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .slot { width: 64px; height: 64px; border-radius: 10px; background: #484842; display: grid; place-items: center; }
+    .slot svg { width: 48px; height: 48px; }
+    .name { flex: 1; margin: 10px 0 6px; font-size: 13px; font-weight: 600; line-height: 1.4; color: #B9B9B4; word-break: keep-all; overflow-wrap: anywhere; }
+    .count { font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .count b { font-size: 17px; font-weight: 700; }
+    .item small { display: block; min-height: 18px; font-size: 12px; font-weight: 400; line-height: 1.5; color: var(--muted); }
+    .item .name small { min-height: 0; }
+    @media (max-width: 400px) { .items { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     #viewer {
       margin: auto;
@@ -211,6 +227,21 @@
   </style>
 </head>
 <body>
+  <!-- 재료 아이콘 모양: minecraft.html 에서 필요한 것만 복사 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="s2" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 19L34 24.0 24.0 29.0 14 24.0z"/><path fill="#fff" opacity="0.16" d="M24.0 19L34 24.0 24.0 29.0 14 24.0z"/><path fill="var(--a)" d="M14 24.0L24.0 29.0v7L14 31.0z"/><path fill="#000" opacity="0.12" d="M14 24.0L24.0 29.0v7L14 31.0z"/><path fill="var(--a)" d="M34 24.0L24.0 29.0v7L34 31.0z"/><path fill="#000" opacity="0.36" d="M34 24.0L24.0 29.0v7L34 31.0z"/></symbol>
+    <symbol id="s5" viewBox="0 0 48 48"><rect x="4" y="15" width="40" height="5" rx="0" fill="var(--a)"/><rect x="4" y="27" width="40" height="5" rx="0" fill="var(--a)"/><path fill="#000" opacity="0.25" d="M4 18h40v2H4zM4 30h40v2H4z"/><rect x="9" y="7" width="7" height="35" rx="1" fill="var(--a)"/><rect x="32" y="7" width="7" height="35" rx="1" fill="var(--a)"/><path fill="#000" opacity="0.25" d="M14 7h2v35h-2zM37 7h2v35h-2z"/></symbol>
+    <symbol id="s9" viewBox="0 0 48 48"><path fill="var(--a)" d="M14 10l24 8v19l-24-8z"/><path fill="#000" opacity="0.25" d="M14 22l24 8v7l-24-8z"/><path fill="none" stroke="#000" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M22 17l12 4M20 24l15 5" opacity=".35"/><ellipse cx="14" cy="19.5" rx="7.5" ry="9.5" fill="var(--b)"/><g fill="none" stroke="#000" stroke-width="1.200" opacity=".35"><ellipse cx="14" cy="19.500" rx="5" ry="6.500"/><ellipse cx="14" cy="19.500" rx="2.200" ry="3"/></g></symbol>
+    <symbol id="s10" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="#fff" opacity="0.16" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="var(--a)" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="#000" opacity="0.12" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="var(--a)" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="#000" opacity="0.36" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="none" stroke="#000" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M7 20l17 8.500L41 20M7 27l17 8.500L41 27M15.500 9.500l17 8.500" opacity=".35"/></symbol>
+    <symbol id="s15" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 15L41 23.5 24.0 32.0 7 23.5z"/><path fill="#fff" opacity="0.16" d="M24.0 15L41 23.5 24.0 32.0 7 23.5z"/><path fill="var(--a)" d="M7 23.5L24.0 32.0v9L7 32.5z"/><path fill="#000" opacity="0.12" d="M7 23.5L24.0 32.0v9L7 32.5z"/><path fill="var(--a)" d="M41 23.5L24.0 32.0v9L41 32.5z"/><path fill="#000" opacity="0.36" d="M41 23.5L24.0 32.0v9L41 32.5z"/></symbol>
+    <symbol id="s16" viewBox="0 0 48 48"><path fill="var(--a)" d="M7 24l8.500-4 17 8.500-8.500 4z"/><path fill="var(--a)" d="M15.500 10L24 5.800 41 14.300 32.500 18.500z"/><path fill="#fff" opacity="0.16" d="M15.500 10L24 5.800 41 14.300 32.500 18.500zM7 24l8.500-4 17 8.500-8.500 4z"/><path fill="var(--a)" d="M15.500 10l17 8.500v10l-17-8.500zM7 24l17 8.500v9.500L7 33.500z"/><path fill="#000" opacity="0.12" d="M15.500 10l17 8.500v10l-17-8.500zM7 24l17 8.500v9.500L7 33.500z"/><path fill="var(--a)" d="M41 14.300l-8.500 4.200v10L24 32.500V42l17-8.500z"/><path fill="#000" opacity="0.36" d="M41 14.300l-8.500 4.200v10L24 32.500V42l17-8.500z"/></symbol>
+    <symbol id="s21" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="#fff" opacity="0.16" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="var(--a)" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="#000" opacity="0.12" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="var(--a)" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="#000" opacity="0.36" d="M41 13.5L24.0 22.0v20L41 33.5z"/></symbol>
+    <symbol id="s24" viewBox="0 0 48 48"><path fill="var(--a)" d="M12.0 20L21 24.5 12.0 29.0 3 24.5z"/><path fill="#fff" opacity="0.16" d="M12.0 20L21 24.5 12.0 29.0 3 24.5z"/><path fill="var(--a)" d="M3 24.5L12.0 29.0v14L3 38.5z"/><path fill="#000" opacity="0.12" d="M3 24.5L12.0 29.0v14L3 38.5z"/><path fill="var(--a)" d="M21 24.5L12.0 29.0v14L21 38.5z"/><path fill="#000" opacity="0.36" d="M21 24.5L12.0 29.0v14L21 38.5z"/><path fill="var(--a)" d="M36.0 20L45 24.5 36.0 29.0 27 24.5z"/><path fill="#fff" opacity="0.16" d="M36.0 20L45 24.5 36.0 29.0 27 24.5z"/><path fill="var(--a)" d="M27 24.5L36.0 29.0v14L27 38.5z"/><path fill="#000" opacity="0.12" d="M27 24.5L36.0 29.0v14L27 38.5z"/><path fill="var(--a)" d="M45 24.5L36.0 29.0v14L45 38.5z"/><path fill="#000" opacity="0.36" d="M45 24.5L36.0 29.0v14L45 38.5z"/><path fill="var(--a)" d="M24.0 5L34 10.0 24.0 15.0 14 10.0z"/><path fill="#fff" opacity="0.16" d="M24.0 5L34 10.0 24.0 15.0 14 10.0z"/><path fill="var(--a)" d="M14 10.0L24.0 15.0v28L14 38.0z"/><path fill="#000" opacity="0.12" d="M14 10.0L24.0 15.0v28L14 38.0z"/><path fill="var(--a)" d="M34 10.0L24.0 15.0v28L34 38.0z"/><path fill="#000" opacity="0.36" d="M34 10.0L24.0 15.0v28L34 38.0z"/></symbol>
+    <symbol id="s60" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="#fff" opacity="0.16" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="var(--a)" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="#000" opacity="0.12" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="var(--a)" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="#000" opacity="0.36" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M10 19q3 0 4 3t4 2M10 27q3 0 4 3t4 2M38 19q-3 0-4 3t-4 2M38 27q-3 0-4 3t-4 2M18 11q4 3 8 1" opacity=".3"/></symbol>
+    <symbol id="s75" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="#fff" opacity="0.16" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="var(--a)" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="#000" opacity="0.12" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="var(--a)" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="#000" opacity="0.36" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="none" stroke="#000" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M7 20l17 8.500L41 20M7 27l17 8.500L41 27M15 18v6M12 23v6M19 27v6M15 31v6M33 18v6M36 23v6M29 27v6M33 31v6" opacity=".35"/></symbol>
+    <symbol id="s77" viewBox="0 0 48 48"><path fill="var(--a)" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="#fff" opacity="0.16" d="M24.0 5L41 13.5 24.0 22.0 7 13.5z"/><path fill="var(--a)" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="#000" opacity="0.12" d="M7 13.5L24.0 22.0v20L7 33.5z"/><path fill="var(--a)" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="#000" opacity="0.36" d="M41 13.5L24.0 22.0v20L41 33.5z"/><path fill="var(--b)" d="M11 20l4 2v4l-4-2z"/><path fill="var(--b)" d="M17 30l4 2v4l-4-2z"/><path fill="var(--b)" d="M29 27l4-2v4l-4 2z"/><path fill="var(--b)" d="M35 18l3-1.500v4L35 22z"/><path fill="var(--b)" d="M33 33l3-1.500v3L33 36z"/><path fill="var(--b)" d="M22 10l4 2-3 1.500-4-2z"/><path fill="var(--b)" d="M31 13l3 1.500-3 1.500-3-1.500z"/></symbol>
+    <symbol id="s156" viewBox="0 0 48 48"><path fill="var(--a)" d="M6 8l30 4 4 11L10 19z"/><rect x="20" y="20" width="8" height="18" rx="0" fill="var(--a)"/><rect x="11" y="37" width="26" height="6" rx="0" fill="var(--a)"/><path fill="#000" opacity="0.3" d="M20 20h8v5h-8zM11 41h26v2H11z"/></symbol>
+  </svg>
   <main>
     <header class="hero">
       <h1>마크 2팀</h1>
@@ -235,6 +266,12 @@
        끝난 일은 { text: '내용', done: true } 로 바꾸면 취소선이 그어집니다. */
     const BOARD = [
       { title: '2팀 전달사항', empty: '아직 전달사항이 없어요.', items: [
+        `메인건축물 빅벤을 기준으로 주변으로 각자 원하는 건축물 짓는건 무방하나 메인건축물 크기보다 압도적으로 크면 안됩니다.
+서브가 주가 되어서는 안됩니다!
+
+메인 건축물을 건축하기 시작할때는 다같이 짓는 건축물이기에 각자 책임감을 가지고 임해주시기 바랍니다. 그 외 뭘 하던간 사냥에 맛들려서 사냥을 하던, 농사에 맛들려서 농사를 하던 방해할 생각은 없습니다.
+
+메인 건축물 짓고 서브 건축물은 안지어도 됩니다! 이정도로 자유라 생각하시면 될 것 같습니다.`,
         `사랑하는 여러분
 
 게임 플레이전까지 회의시간이 짧고 컨셉 발의안이 많이 안나온 현상황이기에 즉흥적으로 회의를 열었구요, 그 회의를 통해 만장일치로 컨셉을 정하게 되었습니다.
@@ -249,18 +286,44 @@
 혹, 메인 상징 건물을 제시하고자 할때, 영상, 이미지, 도면 등 자료까지 같이 첨부해주세요
 그래야 이해가 편합니당 ㅎㅎ`,
       ] },
-      { title: '현재 진행상황', empty: '아직 적힌 진행상황이 없어요.', items: ['테마: 크리스마스 테마 픽스'] },
-      { title: '해야할 것', empty: '아직 정해진 할 일이 없어요.', items: ['메인 건축물 투표'] },
+      { title: '현재 진행상황', empty: '아직 적힌 진행상황이 없어요.', items: ['테마: 크리스마스 테마 픽스', '메인건축물 빅벤'] },
+      { title: '해야할 것', empty: '아직 정해진 일이 없어요.', items: [] },
     ];
 
     /* ── 건축 기록은 여기만 수정하면 됩니다. 건축을 추가하려면 { } 블록을 하나 더 넣으세요. ──
        concept   : 컨셉 설명. 줄바꿈은 \n
        refs      : 컨셉 참고 이미지. { src: 'builds/christmas-1.jpg', caption: '설명 (없으면 빈칸)' }
        links     : 참고 링크.    { url: 'https://...', label: '표시할 이름' }
-       candidates: 메인 건축물 후보 (없으면 생략). { src: 'builds/main-tree.jpg', caption: '3. 트리' }
+       main      : 메인 건축물 (없으면 생략). { src: 'builds/main-bigben.jpg', caption: '빅벤' }
        plans     : 도안 이미지.  { src: 'builds/castle-front.png', caption: '정면' }
+       planLinks : 도안 참고 링크 (없으면 생략). links 와 같은 형식
        materials : 필요 재료.    { name: '참나무 원목', count: 320, note: '기둥용' }
                    64개씩 안 쌓이는 아이템은 stack: 16 (또는 1) 추가                    */
+    // 재료 아이콘: 이름 → [모양, 색 a, 색 b]. minecraft.html 의 ITEMS / COLORS 와 같은 값. 없는 재료는 빈 칸으로 나옵니다.
+    const ICONS = {
+      '껍질 벗긴 참나무 원목': ['s9', '#B08D55', '#B08D55'],
+      '참나무 판자': ['s10', '#B08D55', '#E3E3DE'],
+      '참나무 계단': ['s16', '#B08D55', '#E3E3DE'],
+      '참나무 반 블록': ['s15', '#B08D55', '#E3E3DE'],
+      '참나무 울타리': ['s5', '#B08D55', '#E3E3DE'],
+      '자작나무 판자': ['s10', '#CDB87C', '#E3E3DE'],
+      '자작나무 계단': ['s16', '#CDB87C', '#E3E3DE'],
+      '발광석': ['s77', '#C99A52', '#FFE5A0'],
+      '독서대': ['s156', '#A07C4B', '#666'],
+      '윤나는 흑암 벽돌': ['s75', '#34303A', '#222'],
+      '윤나는 흑암 버튼': ['s2', '#34303A', '#E3E3DE'],
+      '청록색 양털': ['s60', '#2A9199', '#F0F0EC'],
+      '하얀색 양털': ['s60', '#E8E9E6', '#F0F0EC'],
+      '회색 양털': ['s60', '#55595C', '#F0F0EC'],
+      '매끄러운 석영 계단': ['s16', '#EAE4DC', '#E3E3DE'],
+      '매끄러운 석영 반 블록': ['s15', '#EAE4DC', '#E3E3DE'],
+      '석영 반 블록': ['s15', '#EAE4DC', '#E3E3DE'],
+      '검은색 콘크리트': ['s21', '#25252A', '#222'],
+      '섬록암 담장': ['s24', '#C6C6C4', '#E3E3DE'],
+      '뒤틀린 계단': ['s16', '#3A8E8A', '#E3E3DE'],
+      '뒤틀린 반 블록': ['s15', '#3A8E8A', '#E3E3DE'],
+    };
+
     const BUILDS = [
       {
         title: '크리스마스',
@@ -271,13 +334,52 @@
           { src: 'builds/christmas-3.jpg', caption: '' },
         ],
         links: [],
-        candidates: [
-          { src: 'builds/main-bigben.jpg', caption: '1. 빅벤' },
-          { src: 'builds/main-mansion.jpg', caption: '2. 저택' },
-          { src: 'builds/main-tree.jpg', caption: '3. 트리' },
+        main: [{ src: 'builds/main-bigben.jpg', caption: '빅벤' }],
+        plans: [
+          { src: 'builds/bigben-a-1.png', caption: 'A-1' },
+          { src: 'builds/bigben-a-2.png', caption: 'A-2' },
+          { src: 'builds/bigben-a-3.png', caption: 'A-3' },
+          { src: 'builds/bigben-a-4.png', caption: 'A-4' },
+          { src: 'builds/bigben-a-5.png', caption: 'A-5' },
+          { src: 'builds/bigben-a-6.png', caption: 'A-6' },
+          { src: 'builds/bigben-a-7.png', caption: 'A-7' },
+          { src: 'builds/bigben-a-8.png', caption: 'A-8' },
+          { src: 'builds/bigben-a-9.png', caption: 'A-9' },
+          { src: 'builds/bigben-a-10.png', caption: 'A-10' },
+          { src: 'builds/bigben-a-11.png', caption: 'A-11' },
+          { src: 'builds/bigben-a-12.png', caption: 'A-12' },
+          { src: 'builds/bigben-a-13.png', caption: 'A-13' },
+          { src: 'builds/bigben-a-14.png', caption: 'A-14' },
+          { src: 'builds/bigben-b-1.png', caption: 'B-1' },
         ],
-        plans: [],
-        materials: [],
+        planLinks: [
+          { url: 'https://www.youtube.com/watch?v=UgzV-qkGzYw&t=737s', label: '빅벤 건축강좌 - Story Fox (유튜브)' },
+          { url: 'https://blog.naver.com/mine_storyfox/223449913888', label: '도면 출처: Story Fox (네이버 블로그)' },
+        ],
+        // 빅벤 재료: 위 영상 0:07~0:13 의 재료 목록
+        materials: [
+          { name: '껍질 벗긴 참나무 원목', count: 8492 },
+          { name: '참나무 판자', count: 1594 },
+          { name: '참나무 계단', count: 3176 },
+          { name: '참나무 반 블록', count: 695 },
+          { name: '참나무 울타리', count: 2868 },
+          { name: '자작나무 판자', count: 32 },
+          { name: '자작나무 계단', count: 64 },
+          { name: '발광석', count: 308 },
+          { name: '독서대', count: 100 },
+          { name: '윤나는 흑암 벽돌', count: 140 },
+          { name: '윤나는 흑암 버튼', count: 32 },
+          { name: '청록색 양털', count: 1060 },
+          { name: '하얀색 양털', count: 544 },
+          { name: '회색 양털', count: 64 },
+          { name: '매끄러운 석영 계단', count: 136 },
+          { name: '매끄러운 석영 반 블록', count: 40 },
+          { name: '석영 반 블록', count: 4 },
+          { name: '검은색 콘크리트', count: 88 },
+          { name: '섬록암 담장', count: 104 },
+          { name: '뒤틀린 계단', count: 24 },
+          { name: '뒤틀린 반 블록', count: 8 },
+        ],
       },
     ];
 
@@ -297,11 +399,20 @@
         ${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}
       </figure>`;
 
+    function iconHtml(name) {
+      const icon = ICONS[name];
+      if (!icon) return '';
+      const [shape, a, b] = icon;
+      return `<svg viewBox="0 0 48 48" style="--a:${a};--b:${b}" aria-hidden="true"><use href="#${shape}"/></svg>`;
+    }
+
     const materialHtml = m => `
-      <tr>
-        <td>${esc(m.name)}${m.note ? `<small>${esc(m.note)}</small>` : ''}</td>
-        <td class="num">${m.count.toLocaleString()}개<small>${inStacks(m.count, m.stack)}</small></td>
-      </tr>`;
+      <li class="item">
+        <span class="slot">${iconHtml(m.name)}</span>
+        <span class="name">${esc(m.name)}${m.note ? `<small>${esc(m.note)}</small>` : ''}</span>
+        <span class="count"><b>${m.count.toLocaleString()}</b>개</span>
+        <small>${inStacks(m.count, m.stack)}</small>
+      </li>`;
 
     const imagesHtml = (list, title, kind) =>
       list.length ? `<div class="plans">${list.map(p => imageHtml(p, `${title} ${kind}`)).join('')}</div>` : '';
@@ -330,20 +441,17 @@
           <h3>건축 컨셉</h3>
           ${conceptHtml(b) || empty('아직 정해진 컨셉이 없어요.')}
         </section>
-        ${b.candidates?.length ? `<section class="part candidates">
-          <h3>메인 건축물 후보</h3>
-          ${imagesHtml(b.candidates, b.title, '메인 건축물 후보')}
+        ${b.main?.length ? `<section class="part main-build">
+          <h3>메인 건축물</h3>
+          ${imagesHtml(b.main, b.title, '메인 건축물')}
         </section>` : ''}
-        <section class="part">
+        <section class="part blueprints">
           <h3>도안</h3>
-          ${imagesHtml(b.plans, b.title, '도안') || empty('아직 올라온 도안이 없어요.')}
+          ${imagesHtml(b.plans, b.title, '도안') + linksHtml(b.planLinks || []) || empty('아직 올라온 도안이 없어요.')}
         </section>
         <section class="part">
           <h3>필요 재료</h3>
-          ${b.materials.length ? `<table>
-            <thead><tr><th scope="col">재료</th><th scope="col" class="num">수량</th></tr></thead>
-            <tbody>${b.materials.map(materialHtml).join('')}</tbody>
-          </table>` : empty('아직 정리된 재료가 없어요.')}
+          ${b.materials.length ? `<ul class="items">${b.materials.map(materialHtml).join('')}</ul>` : empty('아직 정리된 재료가 없어요.')}
         </section>
       </article>`).join('');
 
